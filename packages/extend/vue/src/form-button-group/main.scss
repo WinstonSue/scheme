@@ -1,0 +1,16 @@
+.ant-schema-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  &-sticky {
+    z-index: 10;
+  }
+
+  &-sticky-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 0;
+  }
+}

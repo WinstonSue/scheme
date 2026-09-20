@@ -1,0 +1,28 @@
+{
+  "name": "@apps/schema-vue",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:deps": "pnpm --filter @sue/schema-core-path run build",
+    "build": "pnpm run build:deps && vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "start": "pnpm dev"
+  },
+  "dependencies": {
+    "@sue/schema-core": "workspace:*",
+    "@sue/schema-view-vue": "workspace:*",
+    "@sue/schema-extend-vue": "workspace:*",
+    "@sue/design-spec": "0.0.6",
+    "@sue/design-web-vue": "0.0.6",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.3",
+    "vue-tsc": "^2.1.10"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@sue/schema-skill",
+  "version": "0.0.3",
+  "description": "Cursor / AI agent skill for writing @sue/schema-* compatible JSON Schema",
+  "keywords": [
+    "sue",
+    "schema",
+    "json-schema",
+    "cursor",
+    "skill",
+    "ai"
+  ],
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">18"
+  },
+  "bin": {
+    "sue-schema-skill": "./bin/install.js"
+  },
+  "files": [
+    "bin",
+    "skill",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

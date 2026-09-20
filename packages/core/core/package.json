@@ -1,0 +1,28 @@
+{
+  "name": "@sue/schema-core",
+  "version": "0.0.1",
+  "main": "lib",
+  "module": "esm",
+  "jsnext:main": "esm",
+  "types": "esm/index.d.ts",
+  "engines": {
+    "npm": ">=3.0.0"
+  },
+  "scripts": {
+    "build": "rimraf -rf lib esm && npm run build:cjs && npm run build:esm",
+    "build:cjs": "tsc --project tsconfig.build.json",
+    "build:esm": "tsc --project tsconfig.build.json --module es2015 --outDir esm"
+  },
+  "dependencies": {
+    "@sue/schema-core-engine": "workspace:*",
+    "@sue/schema-core-path": "workspace:*",
+    "@sue/schema-core-reactive": "workspace:*",
+    "@sue/schema-core-schema": "workspace:*",
+    "@sue/schema-core-shared": "workspace:*",
+    "@sue/schema-core-validator": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "UNLICENSED"
+}

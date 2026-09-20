@@ -1,0 +1,34 @@
+{
+  "name": "@designable/core",
+  "version": "0.0.1",
+  "main": "lib",
+  "types": "lib/index.d.ts",
+  "engines": {
+    "npm": ">=3.0.0"
+  },
+  "module": "esm",
+  "scripts": {
+    "build": "rimraf -rf lib esm dist && npm run build:cjs && npm run build:esm",
+    "build:cjs": "tsc --project tsconfig.build.json",
+    "build:esm": "tsc --project tsconfig.build.json --module es2015 --outDir esm",
+    "build:umd": "rollup --config"
+  },
+  "devDependencies": {
+    "@sue/schema-core-schema": "workspace:*",
+    "@sue/schema-core-path": "workspace:*",
+    "@sue/schema-core-reactive": "workspace:*"
+  },
+  "peerDependencies": {
+    "@sue/schema-core-schema": "^0.0.1",
+    "@sue/schema-core-path": "^0.0.1",
+    "@sue/schema-core-reactive": "^0.0.1"
+  },
+  "dependencies": {
+    "@designable/shared": "workspace:*",
+    "@juggle/resize-observer": "^3.3.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "UNLICENSED"
+}

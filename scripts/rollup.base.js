@@ -1,0 +1,145 @@
+import path from 'path'
+import resolve from 'rollup-plugin-node-resolve'
+import commonjs from '@rollup/plugin-commonjs'
+import externalGlobals from 'rollup-plugin-external-globals'
+import injectProcessEnv from 'rollup-plugin-inject-process-env'
+import dts from 'rollup-plugin-dts'
+import { terser } from 'rollup-plugin-terser'
+
+const presets = () => {
+  const externals = {
+    vue: 'Vue',
+    react: 'React',
+    'react-is': 'ReactIs',
+    'react-dom': 'ReactDOM',
+    '@sue/design-web-react': 'SueDesignWebReact',
+    '@sue/design-web-vue': 'SueDesignWebVue',
+    '@sue/design-spec': 'SueDesignSpec',
+    '@sue/schema-extend-react': 'Sue.Schema.ReactAdapter',
+    '@sue/schema-extend-vue': 'Sue.Schema.VueAdapter',
+    '@sue/schema-core-reactive': 'Sue.Schema.Reactive',
+    '@sue/schema-core-path': 'Sue.Schema.Path',
+    '@sue/schema-core-shared': 'Sue.Schema.Shared',
+    '@sue/schema-core-validator': 'Sue.Schema.Validator',
+    '@sue/schema-core': 'Sue.Schema.Core',
+    '@sue/schema-core-engine': 'Sue.Schema.CoreEngine',
+    '@sue/schema-core-schema': 'Sue.Schema.JSONSchema',
+    '@sue/schema-view-react': 'Sue.Schema.React',
+    '@sue/schema-view-vue': 'Sue.Schema.Vue',
+    'vue-demi': 'VueDemi'
+  }
+  return [
+    resolve({
+      extensions: ['.mjs', '.js', '.json', '.node'],
+    }),
+    commonjs(),
+    externalGlobals(externals, {
+      exclude: ['**/*.{less,sass,scss,ts,tsx}'],
+    }),
+  ]
+}
+
+const createEnvPlugin = (env) => {
+  return injectProcessEnv(
+    {
+      NODE_ENV: env,
+    },
+    {
+      exclude: '**/*.{css,less,sass,scss}',
+      verbose: false,
+    }
+  )
+}
+
+const inputFilePath = path.join(process.cwd(), 'esm/index.js')
+
+const noUIDtsPackages = [
+  'schema.core',
+  'schema.validator',
+  'schema.shared',
+  'schema.path',
+  'schema.json-schema',
+  'schema.reactive',
+]
+
+export const removeImportStyleFromInputFilePlugin = () => ({
+  name: 'remove-import-style-from-input-file',
+  transform(code, id) {
+    // 样式由 build:style 进行打包，所以要删除入口文件上的 `import './style'`
+    if (inputFilePath === id) {
+      return code.replace(`import './style';`, '')
+    }
+
+    return code
+  },
+})
+
+export default (filename, targetName, ...plugins) => {
+  const base = [
+    {
+      input: 'esm/index.js',
+      output: {
+        format: 'umd',
+        file: `dist/${filename}.umd.development.js`,
+        name: targetName,
+        sourcemap: true,
+        amd: {
+          id: filename,
+        },
+        globals: {
+          '@sue/schema-core-schema': 'Sue.Schema.JSONSchema',
+        },
+      },
+      external: ['react', 'react-dom', 'react-is', '@sue/schema-core-schema'],
+      plugins: [...presets(), ...plugins, createEnvPlugin('development')],
+    },
+    {
+      input: 'esm/index.js',
+      output: {
+        format: 'umd',
+        file: `dist/${filename}.umd.production.js`,
+        name: targetName,
+        sourcemap: true,
+        amd: {
+          id: filename,
+        },
+        globals: {
+          '@sue/schema-core-schema': 'Sue.Schema.JSONSchema',
+        },
+      },
+      external: ['react', 'react-dom', 'react-is', '@sue/schema-core-schema'],
+      plugins: [
+        ...presets(),
+        terser(),
+        ...plugins,
+        createEnvPlugin('production'),
+      ],
+    },
+  ]
+
+  if (noUIDtsPackages.includes(filename)) {
+    base.push({
+      input: 'esm/index.d.ts',
+      output: {
+        format: 'es',
+        file: `dist/${filename}.d.ts`,
+      },
+      plugins: [dts(), ...plugins],
+    })
+    base.push({
+      input: 'esm/index.d.ts',
+      output: {
+        format: 'es',
+        file: `dist/${filename}.all.d.ts`,
+      },
+      plugins: [
+        dts({
+          respectExternal: true,
+        }),
+        ...plugins,
+      ],
+    })
+  }
+
+  return base
+}

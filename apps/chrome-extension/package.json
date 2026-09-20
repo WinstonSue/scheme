@@ -1,0 +1,26 @@
+{
+  "name": "@sue/schema-chrome-extension",
+  "version": "0.0.1",
+  "private": true,
+  "types": "esm/index.d.ts",
+  "engines": {
+    "npm": ">=3.0.0"
+  },
+  "scripts": {
+    "build:devtools": "cross-env NODE_OPTIONS=--openssl-legacy-provider webpack-cli --config config/webpack.prod.js",
+    "build:zip": "rimraf package.zip && zip -r package.zip package",
+    "start": "cross-env NODE_OPTIONS=--openssl-legacy-provider webpack-dev-server --config config/webpack.dev.js"
+  },
+  "dependencies": {
+    "@sue/schema-core": "workspace:*",
+    "@sue/schema-core-shared": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-json-view": "^1.19.1",
+    "react-treebeard": "^3.2.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "UNLICENSED"
+}

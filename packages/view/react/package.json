@@ -1,0 +1,47 @@
+{
+  "name": "@sue/schema-view-react",
+  "version": "0.0.1",
+  "main": "lib",
+  "module": "esm",
+  "umd:main": "dist/schema.react.umd.production.js",
+  "jsnext:main": "esm",
+  "types": "esm/index.d.ts",
+  "engines": {
+    "npm": ">=3.0.0"
+  },
+  "scripts": {
+    "build": "rimraf -rf lib esm dist && npm run build:cjs && npm run build:esm && npm run build:umd",
+    "build:cjs": "tsc --project tsconfig.build.json",
+    "build:esm": "tsc --project tsconfig.build.json --module es2015 --outDir esm",
+    "build:umd": "rollup --config"
+  },
+  "peerDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-is": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    },
+    "@types/react-dom": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@sue/schema-core": "workspace:*",
+    "@sue/schema-core-engine": "workspace:*",
+    "@sue/schema-core-reactive": "workspace:*",
+    "@sue/schema-core-schema": "workspace:*",
+    "@sue/schema-core-shared": "workspace:*",
+    "@sue/schema-core-validator": "workspace:*",
+    "@sue/schema-view-grid": "workspace:*",
+    "hoist-non-react-statics": "^3.3.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,136 @@
+.ant-schema-item {
+  display: flex;
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+  margin-bottom: 16px;
+
+  &-layout-horizontal {
+    flex-direction: row;
+  }
+
+  &-layout-vertical {
+    flex-direction: column;
+
+    .ant-schema-item-label {
+      text-align: left;
+    }
+  }
+
+  &-layout-inline {
+    flex-direction: row;
+    display: inline-flex;
+    margin-right: 16px;
+    margin-bottom: 0;
+  }
+
+  &-label {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    white-space: nowrap;
+    height: 32px;
+    box-sizing: border-box;
+    padding-right: 8px;
+  }
+
+  &-label-align-right {
+    .ant-schema-item-label {
+      justify-content: flex-end;
+    }
+  }
+
+  &-label-align-left {
+    .ant-schema-item-label {
+      justify-content: flex-start;
+    }
+  }
+
+  &-label-wrap {
+    .ant-schema-item-label {
+      white-space: pre-wrap;
+      height: auto;
+    }
+  }
+
+  &-asterisk {
+    color: #ff4d4f;
+    margin-right: 4px;
+  }
+
+  &-colon {
+    margin-left: 2px;
+    margin-right: 8px;
+  }
+
+  &-control {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &-control-content {
+    display: flex;
+    align-items: center;
+  }
+
+  &-control-content-component {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &-help {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #ff4d4f;
+  }
+
+  &-error-help {
+    color: #ff4d4f;
+  }
+
+  &-warning-help {
+    color: #faad14;
+  }
+
+  &-success-help {
+    color: #52c41a;
+  }
+
+  &-extra {
+    margin-top: 4px;
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.45);
+  }
+
+  &-bordered-none {
+    .ant-input,
+    .ant-select-selector,
+    .ant-picker {
+      border: none;
+      background: transparent;
+    }
+  }
+
+  &-error {
+    .ant-input,
+    .ant-select-selector,
+    .ant-picker {
+      border-color: #ff4d4f;
+    }
+  }
+
+  &-warning {
+    .ant-input,
+    .ant-select-selector,
+    .ant-picker {
+      border-color: #faad14;
+    }
+  }
+
+  &-success {
+    .ant-input,
+    .ant-select-selector,
+    .ant-picker {
+      border-color: #52c41a;
+    }
+  }
+}

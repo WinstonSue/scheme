@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react",
+    "lib": ["ES2019", "DOM"],
+    "esModuleInterop": true,
+    "moduleResolution": "node",
+    "allowJs": true,
+    "module": "commonjs",
+    "target": "es5",
+    "paths": {
+      "@sue/schema-core": ["./packages/core/core/src"],
+      "@sue/schema-core-*": ["./packages/core/*/src"],
+      "@sue/schema-view-*": ["./packages/view/*/src"],
+      "@sue/schema-extend-react": ["./packages/extend/react/src"],
+      "@sue/schema-extend-vue": ["./packages/extend/vue/src"],
+      "@sue/schema-extend-*": ["./packages/extend/*/src"],
+      "@sue/schema-tools-*": ["./packages/tools/*/src"],
+      "@sue/schema-*": ["./packages/*/src"]
+    }
+  },
+  "exclude": ["./packages/*/esm", "./packages/*/lib"]
+}

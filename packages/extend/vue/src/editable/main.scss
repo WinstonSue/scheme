@@ -1,0 +1,25 @@
+.ant-schema-editable {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &-edit-btn,
+  &-close-btn {
+    cursor: pointer;
+    color: rgba(0, 0, 0, 0.45);
+
+    &:hover {
+      color: rgba(0, 0, 0, 0.85);
+    }
+  }
+
+  &-content {
+    display: flex;
+    align-items: center;
+  }
+
+  &-popover {
+    cursor: pointer;
+    color: rgba(0, 0, 0, 0.45);
+  }
+}

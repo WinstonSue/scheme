@@ -1,0 +1,15 @@
+@root-entry-name: 'default';
+@import '../theme.less';
+
+@array-base-prefix-cls: ~'@{ant-prefix}-schema-array-base';
+@array-cards-prefix-cls: ~'@{ant-prefix}-schema-array-cards';
+
+.@{array-cards-prefix-cls}-item {
+  margin-bottom: 10px !important;
+}
+
+.ant-card-extra {
+  .@{array-base-prefix-cls}-copy {
+    margin-left: 6px;
+  }
+}

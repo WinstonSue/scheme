@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {},
+    "rootDir": "./src",
+    "outDir": "./lib",
+    "declaration": false
+  },
+  "exclude": ["**/__tests__/**", "./esm", "./lib", "./dist", "./type-artefacts"]
+}

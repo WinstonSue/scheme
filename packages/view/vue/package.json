@@ -1,0 +1,39 @@
+{
+  "name": "@sue/schema-view-vue",
+  "version": "0.0.1",
+  "main": "lib",
+  "module": "esm",
+  "umd:main": "dist/schema.vue.umd.production.js",
+  "jsnext:main": "esm",
+  "types": "type-artefacts/index.d.ts",
+  "engines": {
+    "npm": ">=3.0.0"
+  },
+  "scripts": {
+    "build": "rimraf -rf lib esm dist type-artefacts && npm run build:cjs && npm run build:esm && npm run build:umd && npm run build:types",
+    "build:cjs": "tsc --project tsconfig.build.json",
+    "build:esm": "tsc --project tsconfig.build.json --module es2015 --outDir esm",
+    "build:umd": "rollup --config",
+    "build:types": "tsc --project tsconfig.types.json --outDir type-artefacts && rimraf type-artefacts/**/*.js type-artefacts/**/**/*.js"
+  },
+  "devDependencies": {
+    "vue": "3.5.43"
+  },
+  "dependencies": {
+    "@sue/schema-core": "workspace:*",
+    "@sue/schema-core-engine": "workspace:*",
+    "@sue/schema-core-reactive": "workspace:*",
+    "@sue/schema-core-schema": "workspace:*",
+    "@sue/schema-core-shared": "workspace:*",
+    "@sue/schema-core-validator": "workspace:*",
+    "@sue/schema-view-grid": "workspace:*",
+    "fs-extra": "^10.0.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "UNLICENSED"
+}

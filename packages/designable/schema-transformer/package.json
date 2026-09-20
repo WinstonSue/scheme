@@ -1,0 +1,31 @@
+{
+  "name": "@designable/schema-transformer",
+  "version": "0.0.1",
+  "main": "lib",
+  "engines": {
+    "npm": ">=3.0.0"
+  },
+  "module": "esm",
+  "types": "esm/index.d.ts",
+  "scripts": {
+    "build": "rimraf -rf lib esm dist && npm run build:cjs && npm run build:esm",
+    "build:cjs": "tsc --project tsconfig.build.json",
+    "build:esm": "tsc --project tsconfig.build.json --module es2015 --outDir esm"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@sue/schema-core": "workspace:*",
+    "@sue/schema-core-schema": "workspace:*"
+  },
+  "peerDependencies": {
+    "@sue/schema-core": "^0.0.1",
+    "@sue/schema-core-schema": "^0.0.1"
+  },
+  "dependencies": {
+    "@designable/core": "workspace:*",
+    "@designable/shared": "workspace:*"
+  },
+  "license": "UNLICENSED"
+}
