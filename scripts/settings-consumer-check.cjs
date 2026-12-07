@@ -3,8 +3,10 @@ const path = require('node:path')
 const os = require('node:os')
 const assert = require('node:assert/strict')
 const { execFileSync } = require('node:child_process')
+const { stripVTControlCharacters } = require('node:util')
 const { chromium } = require('@playwright/test')
 const root = path.resolve(__dirname, '..')
+const { packageManager } = require(path.join(root, 'package.json'))
 const manifestPath = process.argv[2]
 if (!manifestPath)
   throw new Error(
@@ -40,6 +42,7 @@ async function main() {
           name: 'settings-consumer',
           private: true,
           type: 'module',
+          packageManager,
           dependencies: {
             ...archives,
             react: major === '18' ? '18.3.1' : '19.2.0',
@@ -147,12 +150,16 @@ createRoot(document.getElementById('root')!).render(<App/>);
     )
     try {
       const url = await new Promise((resolve, reject) => {
+        let previewOutput = ''
         const timer = setTimeout(
-          () => reject(new Error('Vite preview timeout')),
+          () => reject(new Error(`Vite preview timeout\n${previewOutput}`)),
           15000
         )
         server.stdout.on('data', (chunk) => {
-          const match = String(chunk).match(/http:\/\/127\.0\.0\.1:\d+\//)
+          previewOutput += String(chunk)
+          const match = stripVTControlCharacters(previewOutput).match(
+            /http:\/\/127\.0\.0\.1:\d+\//
+          )
           if (match) {
             clearTimeout(timer)
             resolve(match[0])
