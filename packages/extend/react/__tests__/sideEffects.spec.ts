@@ -2,6 +2,10 @@ import SideEffectsFlagPlugin from 'webpack/lib/optimize/SideEffectsFlagPlugin'
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { sideEffects, name: baseName } = require('../package.json')
 
+const cache = new Map()
+const hasSideEffects = (moduleName: string, flagValue: any) =>
+  SideEffectsFlagPlugin.moduleHasSideEffects(moduleName, flagValue, cache)
+
 test('sideEffects should be controlled manually', () => {
   expect(sideEffects).toStrictEqual([
     'dist/*',
@@ -15,16 +19,16 @@ test('sideEffects should be controlled manually', () => {
 
 test('dist/*', () => {
   expect(
-    SideEffectsFlagPlugin.moduleHasSideEffects('dist/sue.css', 'dist/*')
+    hasSideEffects('dist/sue.css', 'dist/*')
   ).toBeTruthy()
   expect(
-    SideEffectsFlagPlugin.moduleHasSideEffects(
+    hasSideEffects(
       'dist/schema.react.adapter.umd.development.js',
       'dist/*'
     )
   ).toBeTruthy()
   expect(
-    SideEffectsFlagPlugin.moduleHasSideEffects(
+    hasSideEffects(
       'dist/schema.react.adapter.umd.production.js',
       'dist/*'
     )
@@ -33,28 +37,28 @@ test('dist/*', () => {
 
 test('esm/*.js & lib/*.js', () => {
   expect(
-    SideEffectsFlagPlugin.moduleHasSideEffects('esm/index.js', 'esm/*.js')
+    hasSideEffects('esm/index.js', 'esm/*.js')
   ).toBeTruthy()
   expect(
-    SideEffectsFlagPlugin.moduleHasSideEffects('lib/index.js', 'lib/*.js')
+    hasSideEffects('lib/index.js', 'lib/*.js')
   ).toBeTruthy()
   expect(
-    SideEffectsFlagPlugin.moduleHasSideEffects('esm/input/index.js', 'esm/*.js')
+    hasSideEffects('esm/input/index.js', 'esm/*.js')
   ).toBeFalsy()
   expect(
-    SideEffectsFlagPlugin.moduleHasSideEffects(
+    hasSideEffects(
       'esm/array-base/index.js',
       'esm/*.js'
     )
   ).toBeFalsy()
   expect(
-    SideEffectsFlagPlugin.moduleHasSideEffects('lib/input/index.js', 'lib/*.js')
+    hasSideEffects('lib/input/index.js', 'lib/*.js')
   ).toBeFalsy()
 })
 
 test('*.less', () => {
   expect(
-    SideEffectsFlagPlugin.moduleHasSideEffects(
+    hasSideEffects(
       `${baseName}/lib/input/style.less`,
       '*.less'
     )
@@ -69,10 +73,6 @@ test('**/*/style.js', () => {
   ]
 
   modulePathArr.forEach((modulePath) => {
-    const hasSideEffects = SideEffectsFlagPlugin.moduleHasSideEffects(
-      modulePath,
-      '**/*/style.js'
-    )
-    expect(hasSideEffects).toBeTruthy()
+    expect(hasSideEffects(modulePath, '**/*/style.js')).toBeTruthy()
   })
 })

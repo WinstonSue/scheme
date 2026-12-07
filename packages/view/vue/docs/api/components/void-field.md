@@ -6,7 +6,7 @@ order: 3
 
 ## 描述
 
-作为@sue/schema-core 的 createVoidField Vue 实现，它是专门用于将 ViewModel 与虚拟布局控件做绑定的桥接组件，可以用来控制数据型字段的显示隐藏，交互模式等，VoidField 组件属性参考IVoidFieldFactoryProps
+作为@w-sue/schema-core 的 createVoidField Vue 实现，它是专门用于将 ViewModel 与虚拟布局控件做绑定的桥接组件，可以用来控制数据型字段的显示隐藏，交互模式等，VoidField 组件属性参考IVoidFieldFactoryProps
 
 ::: warning
 我们在使用 VoidField 组件的时候，一定要记得传 name 属性。

@@ -1,6 +1,6 @@
-import { createForm, Field } from '@sue/schema-core'
+import { createForm, Field } from '@w-sue/schema-core'
 import { observer } from '../reactive-vue'
-import { Schema } from '@sue/schema-core-schema'
+import { Schema } from '@w-sue/schema-core-schema'
 import { fireEvent, render, waitFor } from '@testing-library/vue'
 import { mount } from '@vue/test-utils'
 import {

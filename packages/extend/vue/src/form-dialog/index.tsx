@@ -1,8 +1,8 @@
-// @ts-nocheck
+import { createPortalProvider, createPortalRoot } from '../__builtins__/portal'
 import { defineComponent, createApp, ref, h, PropType, Component } from 'vue'
-import { createForm, IFormProps, Form } from '@sue/schema-core'
-import { toJS } from '@sue/schema-core-reactive'
-import { FormProvider } from '@sue/schema-view-vue'
+import { createForm, IFormProps, Form } from '@w-sue/schema-core'
+import { toJS } from '@w-sue/schema-core-reactive'
+import { FormProvider } from '@w-sue/schema-view-vue'
 import {
   isNum,
   isStr,
@@ -10,8 +10,8 @@ import {
   isFn,
   applyMiddleware,
   IMiddleware,
-} from '@sue/schema-core-shared'
-import { Button, Modal } from '@sue/design-web-vue'
+} from '@w-sue/schema-core-shared'
+import { Button, Modal } from '@w-sue/design-web-vue'
 import { loading } from '../__builtins__'
 
 export interface IFormDialog {
@@ -61,7 +61,7 @@ export function FormDialog(
     form: null as Form | null,
     resolve: null as ((v: any) => void) | null,
     reject: null as ((e: any) => void) | null,
-    app: null as ReturnType<typeof createApp> | null,
+    app: null as ReturnType<typeof createPortalRoot> | null,
     host: null as HTMLElement | null,
   }
 
@@ -151,8 +151,8 @@ export function FormDialog(
           },
         })
 
-        env.app = createApp(DialogComponent)
-        env.app.mount(container)
+        env.app = createPortalRoot(container, id as string)
+        env.app.render(() => h(DialogComponent))
       })
     },
     close() {
@@ -170,5 +170,7 @@ export function FormDialog(
 
   return formDialog
 }
+
+FormDialog.Portal = createPortalProvider('form-dialog')
 
 export default FormDialog

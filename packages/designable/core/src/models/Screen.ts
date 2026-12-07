@@ -1,5 +1,5 @@
 import { Engine } from './Engine'
-import { action, define, observable } from '@sue/schema-core-reactive'
+import { action, define, observable } from '@w-sue/schema-core-reactive'
 
 export enum ScreenType {
   PC = 'PC',

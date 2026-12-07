@@ -1,46 +1,48 @@
-import { App, Component, createApp, h } from 'vue'
-import { observable } from '@sue/schema-core-reactive'
+import {
+  Component,
+  defineComponent,
+  Fragment,
+  h,
+  onUnmounted,
+  shallowReactive,
+  Teleport,
+  VNode,
+} from 'vue'
 import { render as vueRender, unmount as vueUnmount } from './render'
 
-const PortalMap = observable(new Map<string | symbol, Component | null>())
-
+const PortalMap = shallowReactive(new Map<string | symbol, VNode | null>())
 export interface IPortalProps {
   id?: string | symbol
 }
 
-export const createPortalProvider = (id: string | symbol) => {
-  if (!PortalMap.has(id)) {
-    PortalMap.set(id, null)
-  }
-
-  return {
-    id,
-    getPortal() {
-      return PortalMap.get(id)
+/** Mount beneath the caller's ConfigProvider to retain theme and application context. */
+export const createPortalProvider = (id: string | symbol) =>
+  defineComponent({
+    name: 'SchemaPortal',
+    props: { id: [String, Symbol] },
+    setup(props, { slots }) {
+      const portalId = props.id ?? id
+      PortalMap.set(portalId, null)
+      onUnmounted(() => PortalMap.delete(portalId))
+      return () =>
+        h(Fragment, [
+          slots.default?.(),
+          PortalMap.get(portalId)
+            ? h(Teleport, { to: 'body' }, [PortalMap.get(portalId)])
+            : null,
+        ])
     },
-  }
-}
+  })
 
 export function createPortalRoot(host: HTMLElement, id: string) {
-  function render(renderer?: () => Component) {
-    if (PortalMap.has(id)) {
-      PortalMap.set(id, renderer?.() ?? null)
-    } else if (host && renderer) {
-      vueRender(renderer(), {}, host)
-    }
+  function render(renderer?: () => Component | VNode) {
+    if (PortalMap.has(id)) PortalMap.set(id, (renderer?.() as VNode) ?? null)
+    else if (host && renderer) vueRender(renderer(), {}, host)
   }
-
   function unmount() {
-    if (PortalMap.has(id)) {
-      PortalMap.set(id, null)
-    }
-    if (host) {
-      vueUnmount(host)
-      if (host.parentNode) {
-        host.parentNode.removeChild(host)
-      }
-    }
+    if (PortalMap.has(id)) PortalMap.set(id, null)
+    else if (host) vueUnmount(host)
+    host?.parentNode?.removeChild(host)
   }
-
   return { render, unmount }
 }

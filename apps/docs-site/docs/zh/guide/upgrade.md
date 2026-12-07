@@ -8,7 +8,7 @@
 
 ## 内核差异
 
-> 这里主要指@sue/schema-core 的差异
+> 这里主要指@w-sue/schema-core 的差异
 
 因为 Schema1.x 用户在使用内核 API 的时候，主要是使用 setFieldState/setFormState 与 getFieldState/getFormState，在 V2 中保留了这些 API，但是内部的模型属性是有语义上的差别的，差别如下：
 
@@ -84,7 +84,7 @@
 **createFormActions/createAsyncFormActions**
 
 - V1 创建一个 Form 操作器，可以调用 setFieldState/setFormState 方法
-- V2 移除，统一使用@sue/schema-core 中的createForm创建出来的 Form 实例操作状态
+- V2 移除，统一使用@w-sue/schema-core 中的createForm创建出来的 Form 实例操作状态
 
 **Form**
 
@@ -174,7 +174,7 @@
 **FormEffectHooks**
 
 - V1 RxJS 生命周期钩子
-- V2 移除，统一从@sue/schema-core 中导出，且不会返回 RxJS Observable 对象
+- V2 移除，统一从@w-sue/schema-core 中导出，且不会返回 RxJS Observable 对象
 
 **effects**
 
@@ -231,8 +231,8 @@
 
 在 V2 中，我们有以下几个改变：
 
-- @sue/schema-extend-react 与@sue/schema-extend-react-components 合并成@sue/schema-extend-react，同时目录结构全部改成纯组件库的目录结构了。
+- @sue/schema-extend-react 与@sue/schema-extend-react-components 合并成@w-sue/schema-extend-react，同时目录结构全部改成纯组件库的目录结构了。
 
-- 不会再导出@sue/schema-react @sue/schema-core 的内部 API
+- 不会再导出@w-sue/schema-view-react @w-sue/schema-core 的内部 API
 - 所有组件几乎都做了重写，无法平滑升级
 - 移除 styled-components

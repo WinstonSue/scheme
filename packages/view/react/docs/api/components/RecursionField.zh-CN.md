@@ -31,9 +31,9 @@ type RecursionField = React.FC<React.PropsWithChildren<IRecursionFieldProps>>
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField, RecursionField } from '@sue/schema-react'
-import { Input } from '@sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField, RecursionField } from '@w-sue/schema-view-react'
+import { Input } from '@w-sue/design-web-react'
 
 const form = createForm()
 
@@ -77,7 +77,7 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
+import { createForm } from '@w-sue/schema-core'
 import {
   FormProvider,
   createSchemaField,
@@ -85,8 +85,8 @@ import {
   useField,
   useFieldSchema,
   observer,
-} from '@sue/schema-react'
-import { Input, Space, Button } from '@sue/design-web-react'
+} from '@w-sue/schema-view-react'
+import { Input, Space, Button } from '@w-sue/design-web-react'
 
 const form = createForm()
 

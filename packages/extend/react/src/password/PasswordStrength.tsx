@@ -1,13 +1,13 @@
 import React, { Fragment } from 'react'
-import { ReactFC } from '@sue/schema-view-react'
-import { isFn } from '@sue/schema-core-shared'
+import { ReactFC } from '@w-sue/schema-view-react'
+import { isFn } from '@w-sue/schema-core-shared'
 
 type ReactRenderPropsChildren<T = any> =
   | React.ReactNode
   | ((props: T) => React.ReactElement)
 
 interface IPasswordStrengthProps {
-  value?: React.ReactText
+  value?: string | number
   children?: ReactRenderPropsChildren<number>
 }
 

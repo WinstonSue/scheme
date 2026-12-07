@@ -1,5 +1,5 @@
 import React from 'react'
-import { Card as AntdCard } from '@sue/design-web-react'
+import { Card as AntdCard } from '@w-sue/design-web-react'
 
 import { createBehavior, createResource } from '@designable/core'
 import { DnFC } from '@designable/react'

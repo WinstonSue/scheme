@@ -5,8 +5,8 @@ import {
   isArr,
   toArr,
   FormPath,
-} from '@sue/schema-core-shared'
-import { isObservable, untracked } from '@sue/schema-core-reactive'
+} from '@w-sue/schema-core-shared'
+import { isObservable, untracked } from '@w-sue/schema-core-reactive'
 import { Schema } from './schema'
 import type { ISchema } from './types'
 

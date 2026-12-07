@@ -2,6 +2,10 @@ import { GlobalRegistry } from '@designable/core'
 import {
   Form,
   Field,
+  AutoComplete,
+  Mentions,
+  Segmented,
+  ColorPicker,
   Input,
   Select,
   TreeSelect,
@@ -33,6 +37,10 @@ import {
 export const designableComponents = {
   Form,
   Field,
+  AutoComplete,
+  Mentions,
+  Segmented,
+  ColorPicker,
   Input,
   Select,
   TreeSelect,
@@ -62,6 +70,10 @@ export const designableComponents = {
 
 /** ResourceWidget 分组，顺序与 playground 一致 */
 export const resourceInputSources = [
+  AutoComplete,
+  Mentions,
+  Segmented,
+  ColorPicker,
   Input,
   Password,
   NumberPicker,

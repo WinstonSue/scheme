@@ -12,7 +12,7 @@ import {
   isField,
   isVoidField,
   onFieldChange,
-} from '@sue/schema-core'
+} from '@w-sue/schema-core'
 import { useField, useFormEffects, connect, mapProps, mapReadPretty } from '../'
 import {
   FormProvider,

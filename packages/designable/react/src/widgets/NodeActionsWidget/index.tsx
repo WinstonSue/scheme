@@ -1,6 +1,6 @@
 import React from 'react'
-import { Space, Divider } from '@sue/design-web-react'
-import { observer } from '@sue/schema-view-react'
+import { Space, Divider } from '@w-sue/design-web-react'
+import { observer } from '@w-sue/schema-view-react'
 import { usePrefix, useTreeNode, useSelected } from '../../hooks'
 import { IconWidget } from '../IconWidget'
 import { TextWidget } from '../TextWidget'

@@ -15,7 +15,7 @@ interface hasCollected {
 ## Example
 
 ```ts
-import { observable, autorun } from '@sue/schema-reactive'
+import { observable, autorun } from '@w-sue/schema-core-reactive'
 
 const obs = observable({
   aa: 11,

@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { ConfigProvider } from '@sue/design-web-react'
+import { ConfigProvider } from '@w-sue/design-web-react'
 
 export const usePrefixCls = (
   tag?: string,

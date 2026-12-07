@@ -1,6 +1,6 @@
 import { defineComponent, computed, ref, PropType } from 'vue'
-import { Table, Input } from '@sue/design-web-vue'
-import { connect, mapProps } from '@sue/schema-view-vue'
+import { Table, Input } from '@w-sue/design-web-vue'
+import { connect, mapProps } from '@w-sue/schema-view-vue'
 
 export interface SelectTableProps {
   value?: any[]

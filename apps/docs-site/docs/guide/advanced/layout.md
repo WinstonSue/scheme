@@ -1,6 +1,6 @@
 # Form Layout
 
-The form layout mainly uses [@sue/schema-extend-react](/guide/quick-start) or [@sue/schema-extend-vue](/guide/quick-start):
+The form layout mainly uses [@w-sue/schema-extend-react](/guide/quick-start) or [@w-sue/schema-extend-vue](/guide/quick-start):
 
 - `FormLayout`
 - `FormItem`

@@ -1,13 +1,10 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "baseUrl": ".",
+    "rootDir": "./src",
     "outDir": "./lib",
-    "paths": {
-      "@sue/schema-*": ["packages/*", "devtools/*"],
-      "vue": ["../../../node_modules/vue"],
-      "dayjs": ["../../../node_modules/dayjs"]
-    },
+    "baseUrl": ".",
+    "paths": {},
     "declaration": true
   }
 }

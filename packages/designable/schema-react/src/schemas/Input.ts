@@ -1,6 +1,10 @@
-import { ISchema } from '@sue/schema-view-react'
+import { ISchema } from '@w-sue/schema-view-react'
 
-export const Input: ISchema & { TextArea?: ISchema } = {
+export const Input: ISchema & {
+  TextArea?: ISchema
+  Search?: ISchema
+  OTP?: ISchema
+} = {
   type: 'object',
   properties: {
     addonBefore: {
@@ -48,11 +52,11 @@ export const Input: ISchema & { TextArea?: ISchema } = {
     },
     size: {
       type: 'string',
-      enum: ['large', 'small', 'middle', null],
+      enum: ['large', 'small', 'medium', null],
       'x-decorator': 'FormItem',
       'x-component': 'Select',
       'x-component-props': {
-        defaultValue: 'middle',
+        defaultValue: 'medium',
       },
     },
   },
@@ -85,6 +89,34 @@ Input.TextArea = {
       'x-component': 'Switch',
     },
     showCount: {
+      'x-decorator': 'FormItem',
+      'x-component': 'Switch',
+    },
+  },
+}
+
+Input.Search = {
+  ...Input,
+  properties: {
+    ...(Input.properties as Record<string, ISchema>),
+    enterButton: {
+      type: 'boolean',
+      'x-decorator': 'FormItem',
+      'x-component': 'Switch',
+    },
+  },
+}
+Input.OTP = {
+  type: 'object',
+  properties: {
+    length: {
+      type: 'number',
+      'x-decorator': 'FormItem',
+      'x-component': 'NumberPicker',
+      'x-component-props': { min: 1, max: 32 },
+    },
+    mask: {
+      type: 'boolean',
       'x-decorator': 'FormItem',
       'x-component': 'Switch',
     },

@@ -1,6 +1,6 @@
 import type { InjectionKey, Ref } from 'vue'
-import { Form, GeneralField } from '@sue/schema-core'
-import { Schema } from '@sue/schema-core-schema'
+import { Form, GeneralField } from '@w-sue/schema-core'
+import { Schema } from '@w-sue/schema-core-schema'
 import { ISchemaFieldVueFactoryOptions } from '../types'
 export const FormSymbol: InjectionKey<Ref<Form>> = Symbol('form')
 export const FieldSymbol: InjectionKey<Ref<GeneralField>> = Symbol('field')

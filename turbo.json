@@ -5,6 +5,28 @@
       "dependsOn": ["^build"],
       "outputs": ["lib/**", "esm/**", "dist/**", "type-artefacts/**"]
     },
+    "lint": {
+      "outputs": []
+    },
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "outputs": ["coverage/**"]
+    },
+    "test:e2e": {
+      "cache": false,
+      "outputs": []
+    },
+    "build:docs": {
+      "outputs": ["dist/**"]
+    },
+    "pack:check": {
+      "dependsOn": ["build"],
+      "outputs": []
+    },
     "dev": {
       "cache": false,
       "persistent": true

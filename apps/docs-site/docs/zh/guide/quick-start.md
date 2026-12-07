@@ -4,10 +4,10 @@
 
 ### 安装内核库
 
-使用 Schema 必须要用到 @sue/schema-core，它负责管理表单的状态、校验与联动。
+使用 Schema 必须要用到 @w-sue/schema-core，它负责管理表单的状态、校验与联动。
 
 ```bash
-$ npm install --save @sue/schema-core
+$ npm install --save @w-sue/schema-core
 ```
 
 ### 安装 UI 桥接库
@@ -15,42 +15,43 @@ $ npm install --save @sue/schema-core
 **React 用户**
 
 ```bash
-$ npm install --save @sue/schema-view-react
+$ npm install --save @w-sue/schema-view-react
 ```
 
 **Vue 用户**
 
 ```bash
-$ npm install --save @sue/schema-view-vue
+$ npm install --save @w-sue/schema-view-vue
 ```
 
 ### 安装组件库
 
-Schema 适配层封装 [Sue Design Web](https://www.npmjs.com/package/@sue/design-web-react)，保留 Schema 的 `x-component` 名称。适配层 **不兼容** Ant Design API。
+Schema 适配层封装 [Sue Design Web](https://www.npmjs.com/package/@w-sue/design-web-react)，保留 Schema 的 `x-component` 名称。适配层 **不兼容** Ant Design API。
 
 **React 用户**
 
 ```bash
-$ npm install --save @sue/design-web-react @sue/design-spec @sue/schema-extend-react
+$ npm install --save @w-sue/design-web-react @w-sue/design-spec @w-sue/schema-extend-react
 ```
 
 **Vue 用户**
 
 ```bash
-$ npm install --save @sue/design-web-vue @sue/design-spec @sue/schema-extend-vue
+$ npm install --save @w-sue/design-web-vue @w-sue/design-spec @w-sue/schema-extend-vue
 ```
 
-对等依赖范围：Vue `^3.5.0`，React `^19.0.0`，`@sue/design-web-*@^0.0.6`。
+对等依赖范围：Vue `^3.5.0`，React `^19.0.0`，`@w-sue/design-web-*@^0.2.0`。
+
+需要 **Node.js >= 20.19** 与 pnpm 9。`@w-sue` 公开包从 [npm 官方仓库](/zh/guide/private-registry) 安装。
 
 ## 导入依赖
 
 ```ts
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, Field } from '@sue/schema-view-react'
-import { FormItem, Input } from '@sue/schema-extend-react'
-import '@sue/design-spec/reset.css'
-import '@sue/design-web-react/dist/sue.css'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, Field } from '@w-sue/schema-view-react'
+import { FormItem, Input } from '@w-sue/schema-extend-react'
+import '@w-sue/design-spec/reset.css'
 ```
 
 ## 具体用例
@@ -58,17 +59,16 @@ import '@sue/design-web-react/dist/sue.css'
 ```tsx
 import React from 'react'
 import { createRoot } from 'react-dom/client'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, FormConsumer, Field } from '@sue/schema-view-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, FormConsumer, Field } from '@w-sue/schema-view-react'
 import {
   FormItem,
   FormLayout,
   Input,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import '@sue/design-spec/reset.css'
-import '@sue/design-web-react/dist/sue.css'
+} from '@w-sue/schema-extend-react'
+import '@w-sue/design-spec/reset.css'
 
 const form = createForm()
 

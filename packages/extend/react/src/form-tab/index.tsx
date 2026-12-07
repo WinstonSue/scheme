@@ -1,6 +1,6 @@
 import React, { Fragment, useMemo } from 'react'
-import { Tabs, Badge, TabsProps } from '@sue/design-web-react'
-import { model, markRaw } from '@sue/schema-core-reactive'
+import { Tabs, Badge, TabsProps } from '@w-sue/design-web-react'
+import { model, markRaw } from '@w-sue/schema-core-reactive'
 import { TabPaneProps } from '../sue-types'
 import {
   useField,
@@ -8,8 +8,8 @@ import {
   observer,
   useFieldSchema,
   RecursionField,
-} from '@sue/schema-view-react'
-import { Schema, SchemaKey } from '@sue/schema-core-schema'
+} from '@w-sue/schema-view-react'
+import { Schema, SchemaKey } from '@w-sue/schema-core-schema'
 import cls from 'classnames'
 import { usePrefixCls } from '../__builtins__'
 export interface IFormTab {
@@ -85,11 +85,10 @@ const createFormTab = (defaultActiveKey?: string) => {
 export const FormTab: ComposedFormTab = observer(
   ({ formTab, ...props }: IFormTabProps) => {
     const tabs = useTabs()
-    const _formTab = useMemo(() => {
-      return formTab ? formTab : createFormTab()
-    }, [])
+    const fallbackTab = useMemo(() => createFormTab(), [])
+    const _formTab = formTab ?? fallbackTab
     const prefixCls = usePrefixCls('schema-tab', props)
-    const activeKey = props.activeKey || _formTab?.activeKey
+    const activeKey = props.activeKey ?? _formTab?.activeKey
 
     return (
       <Tabs

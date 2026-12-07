@@ -4,7 +4,7 @@
  */
 import React from 'react'
 import { createPolyInput } from '../PolyInput'
-import { Input, Button, Popover, InputNumber, Select } from '@sue/design-web-react'
+import { Input, Button, Popover, InputNumber, Select } from '@w-sue/design-web-react'
 import { MonacoInput } from '../MonacoInput'
 import { TextWidget } from '@designable/react'
 

@@ -6,7 +6,7 @@ order: 1
 
 ## Description
 
-As @sue/schema-core's createArrayField React implementation, it is a bridge component specifically used to bind ViewModel and input controls, ArrayField component Property reference IFieldFactoryProps
+As @w-sue/schema-core's createArrayField React implementation, it is a bridge component specifically used to bind ViewModel and input controls, ArrayField component Property reference IFieldFactoryProps
 
 <Alert>
 When we use the ArrayField component, we must remember to pass the name attribute. At the same time, use render props to organize sub-components
@@ -22,15 +22,15 @@ type ArrayField = React.FC<React.PropsWithChildren<IFieldFactoryProps>>
 
 ```tsx
 import React from 'react'
-import { createForm, ArrayField as ArrayFieldType } from '@sue/schema-core'
+import { createForm, ArrayField as ArrayFieldType } from '@w-sue/schema-core'
 import {
   FormProvider,
   Field,
   ArrayField,
   useField,
   observer,
-} from '@sue/schema-react'
-import { Input, Button, Space } from '@sue/design-web-react'
+} from '@w-sue/schema-view-react'
+import { Input, Button, Space } from '@w-sue/design-web-react'
 
 const form = createForm()
 
@@ -90,9 +90,9 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, Field, ArrayField } from '@sue/schema-react'
-import { Input, Button, Space } from '@sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, Field, ArrayField } from '@w-sue/schema-view-react'
+import { Input, Button, Space } from '@w-sue/design-web-react'
 
 const form = createForm()
 

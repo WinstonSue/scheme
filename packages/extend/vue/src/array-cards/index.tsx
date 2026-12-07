@@ -1,8 +1,7 @@
-// @ts-nocheck
 import { defineComponent } from 'vue'
-import { Card, Space } from '@sue/design-web-vue'
-import { ArrayField } from '@sue/schema-core'
-import { useField, useFieldSchema, RecursionField } from '@sue/schema-view-vue'
+import { Card, Space } from '@w-sue/design-web-vue'
+import { ArrayField } from '@w-sue/schema-core'
+import { useField, useFieldSchema, RecursionField } from '@w-sue/schema-view-vue'
 import cls from 'classnames'
 import { usePrefixCls } from '../__builtins__'
 import { ArrayBase } from '../array-base'

@@ -1,5 +1,5 @@
 import { inject, provide, computed, shallowRef, watch } from 'vue'
-import { ISchema, Schema, SchemaTypes } from '@sue/schema-core-schema'
+import { ISchema, Schema, SchemaTypes } from '@w-sue/schema-core-schema'
 import { RecursionField } from '../components'
 import {
   SchemaMarkupSymbol,
@@ -17,7 +17,7 @@ import { resolveSchemaProps } from '../utils/resolveSchemaProps'
 import { h } from '../shared/h'
 import { Fragment } from '../shared/fragment'
 import type { DefineComponent } from '../types'
-import { lazyMerge } from '@sue/schema-core-shared'
+import { lazyMerge } from '@w-sue/schema-core-shared'
 
 type SchemaFieldComponents = {
   SchemaField: DefineComponent<ISchemaFieldProps>

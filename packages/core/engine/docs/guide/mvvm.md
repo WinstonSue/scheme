@@ -10,7 +10,7 @@ To explain, the View (view layer) is responsible for maintaining the UI structur
 
 So, what should the Schema solution be positioned in MVVM?
 
-Obviously, Schema provides two tiers of View and ViewModel capabilities. View is @sue/schema-react @sue/schema-vue, which is specifically used to bridge communication with @sue/schema-core. Therefore, @sue/schema-core is positioned at the ViewModel layer. ,
+Obviously, Schema provides two tiers of View and ViewModel capabilities. View is @w-sue/schema-view-react @w-sue/schema-view-vue, which is specifically used to bridge communication with @w-sue/schema-core. Therefore, @w-sue/schema-core is positioned at the ViewModel layer. ,
 
 Where is the Model layer?
 

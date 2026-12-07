@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrayField as ArrayFieldType } from '@sue/schema-core-engine'
+import { ArrayField as ArrayFieldType } from '@w-sue/schema-core-engine'
 import { useForm, useField } from '../hooks'
 import { useAttach } from '../hooks/useAttach'
 import { FieldContext } from '../shared'

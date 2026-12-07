@@ -1,5 +1,5 @@
-import { define, batch } from '@sue/schema-core-reactive'
-import { each, FormPath } from '@sue/schema-core-shared'
+import { define, batch } from '@w-sue/schema-core-reactive'
+import { each, FormPath } from '@w-sue/schema-core-shared'
 import { IFormGraph } from '../types'
 import { Form } from './Form'
 import {

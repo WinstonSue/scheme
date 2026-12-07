@@ -1,5 +1,5 @@
 import { inject, ref, type Ref } from 'vue'
-import { GeneralField } from '@sue/schema-core'
+import { GeneralField } from '@w-sue/schema-core'
 import { FieldSymbol } from '../shared/context'
 
 export const useField = <T = GeneralField>(): Ref<T> => {

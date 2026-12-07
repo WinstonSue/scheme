@@ -1,6 +1,6 @@
 import React, { useContext } from 'react'
-import { InputProps } from '@sue/design-web-react'
-import { Input, Upload } from '@sue/design-web-react'
+import { InputProps } from '@w-sue/design-web-react'
+import { Input, Upload } from '@w-sue/design-web-react'
 import { usePrefix, IconWidget } from '@designable/react'
 import { SettingsFormContext } from '../../shared/context'
 import cls from 'classnames'

@@ -4,31 +4,48 @@
   "main": "lib",
   "types": "lib/index.d.ts",
   "engines": {
-    "npm": ">=3.0.0"
+    "node": ">=20.19.0"
   },
   "module": "esm",
   "scripts": {
-    "build": "rimraf -rf lib esm dist && npm run build:cjs && npm run build:esm",
+    "build": "rimraf -rf lib esm dist && pnpm run build:cjs && pnpm run build:esm",
     "build:cjs": "tsc --project tsconfig.build.json",
     "build:esm": "tsc --project tsconfig.build.json --module es2015 --outDir esm",
-    "build:umd": "rollup --config"
+    "build:umd": "rollup --config",
+    "typecheck": "tsc --project tsconfig.build.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "pack:check": "npm pack --dry-run"
   },
   "devDependencies": {
-    "@sue/schema-core-schema": "workspace:*",
-    "@sue/schema-core-path": "workspace:*",
-    "@sue/schema-core-reactive": "workspace:*"
+    "@w-sue/schema-core-schema": "workspace:*",
+    "@w-sue/schema-core-path": "workspace:*",
+    "@w-sue/schema-core-reactive": "workspace:*"
   },
   "peerDependencies": {
-    "@sue/schema-core-schema": "^0.0.1",
-    "@sue/schema-core-path": "^0.0.1",
-    "@sue/schema-core-reactive": "^0.0.1"
+    "@w-sue/schema-core-schema": "^0.0.1",
+    "@w-sue/schema-core-path": "^0.0.1",
+    "@w-sue/schema-core-reactive": "^0.0.1"
   },
   "dependencies": {
     "@designable/shared": "workspace:*",
     "@juggle/resize-observer": "^3.3.1"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "restricted",
+    "registry": "https://packages.aliyun.com/69f800449b7ce0afb00bda0e/npm/npm-registry/"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "files": [
+    "README.md",
+    "esm",
+    "lib"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./esm/index.js",
+      "require": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  }
 }

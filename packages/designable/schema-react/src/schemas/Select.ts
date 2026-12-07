@@ -1,4 +1,4 @@
-import { ISchema } from '@sue/schema-view-react'
+import { ISchema } from '@w-sue/schema-view-react'
 
 export const Select: ISchema = {
   type: 'object',
@@ -26,7 +26,7 @@ export const Select: ISchema = {
         defaultChecked: true,
       },
     },
-    dropdownMatchSelectWidth: {
+    popupMatchSelectWidth: {
       type: 'boolean',
       'x-decorator': 'FormItem',
       'x-component': 'Switch',
@@ -39,13 +39,11 @@ export const Select: ISchema = {
       'x-decorator': 'FormItem',
       'x-component': 'Switch',
     },
-    bordered: {
-      type: 'boolean',
+    variant: {
+      type: 'string',
+      enum: ['outlined', 'borderless', 'filled', 'underlined'],
       'x-decorator': 'FormItem',
-      'x-component': 'Switch',
-      'x-component-props': {
-        defaultChecked: true,
-      },
+      'x-component': 'Select',
     },
     defaultActiveFirstOption: {
       type: 'boolean',
@@ -65,10 +63,10 @@ export const Select: ISchema = {
       'x-decorator': 'FormItem',
       'x-component': 'Switch',
     },
-    showArrow: {
-      type: 'boolean',
+    suffixIcon: {
       'x-decorator': 'FormItem',
-      'x-component': 'Switch',
+      'x-component': 'ValueInput',
+      'x-component-props': { include: ['EXPRESSION'] },
     },
     showSearch: {
       type: 'boolean',
@@ -138,11 +136,11 @@ export const Select: ISchema = {
 
     size: {
       type: 'string',
-      enum: ['large', 'small', 'middle', null],
+      enum: ['large', 'small', 'medium', null],
       'x-decorator': 'FormItem',
       'x-component': 'Select',
       'x-component-props': {
-        defaultValue: 'middle',
+        defaultValue: 'medium',
       },
     },
   },

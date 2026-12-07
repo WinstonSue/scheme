@@ -19,9 +19,9 @@ import {
   FormButtonGroup,
   Radio,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm, onFieldValueChange } from '@sue/schema-core'
-import { createSchemaField, FormConsumer } from '@sue/schema-react'
+} from '@w-sue/schema-extend-react'
+import { createForm, onFieldValueChange } from '@w-sue/schema-core'
+import { createSchemaField, FormConsumer } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -96,9 +96,9 @@ import {
   FormButtonGroup,
   Radio,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { createSchemaField, FormConsumer } from '@sue/schema-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { createSchemaField, FormConsumer } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -178,9 +178,9 @@ import {
   FormButtonGroup,
   Radio,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { Field, FormConsumer } from '@sue/schema-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { Field, FormConsumer } from '@w-sue/schema-view-react'
 
 const form = createForm()
 

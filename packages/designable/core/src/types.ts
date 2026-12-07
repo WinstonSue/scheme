@@ -1,5 +1,5 @@
 import { IEventProps, Event } from '@designable/shared'
-import { ISchema } from '@sue/schema-core-schema'
+import { ISchema } from '@w-sue/schema-core-schema'
 import {
   Engine,
   ITreeNode,

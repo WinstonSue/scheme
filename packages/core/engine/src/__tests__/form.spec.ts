@@ -1,4 +1,4 @@
-import { createForm } from '../'
+import { createForm, FormValidateError } from '../'
 import {
   onFieldValidateStart,
   onFieldValueChange,
@@ -7,7 +7,7 @@ import {
 } from '../effects'
 import { attach, sleep } from './shared'
 import { LifeCycleTypes } from '../types'
-import { observable, batch } from '@sue/schema-core-reactive'
+import { observable, batch } from '@w-sue/schema-core-reactive'
 
 test('create form', () => {
   const form = attach(createForm())
@@ -1298,7 +1298,7 @@ test('validate will skip display none', async () => {
   try {
     await form.validate()
   } catch (e) {
-    expect(e).toEqual([
+    expect(e.feedbacks).toEqual([
       {
         triggerType: 'onInput',
         type: 'error',
@@ -1326,7 +1326,7 @@ test('validate will skip display none', async () => {
   try {
     await form.validate()
   } catch (e) {
-    expect(e).toEqual([
+    expect(e.feedbacks).toEqual([
       {
         triggerType: 'onInput',
         type: 'error',
@@ -1384,7 +1384,7 @@ test('validate will skip unmounted', async () => {
   try {
     await form.validate()
   } catch (e) {
-    expect(e).toEqual([
+    expect(e.feedbacks).toEqual([
       {
         triggerType: 'onInput',
         type: 'error',
@@ -1412,7 +1412,7 @@ test('validate will skip unmounted', async () => {
   try {
     await form.validate()
   } catch (e) {
-    expect(e).toEqual([
+    expect(e.feedbacks).toEqual([
       {
         triggerType: 'onInput',
         type: 'error',
@@ -1478,7 +1478,7 @@ test('validate will skip uneditable', async () => {
   try {
     await form.validate()
   } catch (e) {
-    expect(e).toEqual([
+    expect(e.feedbacks).toEqual([
       {
         triggerType: 'onInput',
         type: 'error',
@@ -1506,7 +1506,7 @@ test('validate will skip uneditable', async () => {
   try {
     await form.validate()
   } catch (e) {
-    expect(e).toEqual([
+    expect(e.feedbacks).toEqual([
       {
         triggerType: 'onInput',
         type: 'error',
@@ -1720,4 +1720,32 @@ test('form query undefined query should not throw error', () => {
   ;(form.fields as any)['a'] = undefined
   expect(() => form.query('*').take()).not.toThrowError()
   expect(Object.keys(form.fields)).toEqual([])
+})
+
+test('submit throws FormValidateError instead of swallowing unexpected errors', async () => {
+  const form = attach(createForm())
+  attach(
+    form.createField({
+      name: 'aa',
+      required: true,
+    })
+  )
+  try {
+    await form.submit()
+    throw new Error('should fail')
+  } catch (error) {
+    expect(error).toBeInstanceOf(FormValidateError)
+    expect(error.length).toBeGreaterThan(0)
+    expect(error.feedbacks.length).toBeGreaterThan(0)
+    expect(Array.from(error).length).toBeGreaterThan(0)
+  }
+
+  form.setValues({ aa: 'ok' })
+  const originalValidate = form.validate.bind(form)
+  form.validate = async () => {
+    throw new Error('boom')
+  }
+  await expect(form.submit()).rejects.toThrow('boom')
+  form.validate = originalValidate
+  await originalValidate()
 })

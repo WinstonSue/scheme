@@ -1,7 +1,7 @@
 import { defineComponent, PropType } from 'vue'
-import { Button } from '@sue/design-web-vue'
-import { IFormFeedback } from '@sue/schema-core'
-import { useParentForm } from '@sue/schema-view-vue'
+import { Button } from '@w-sue/design-web-vue'
+import { IFormFeedback } from '@w-sue/schema-core'
+import { useParentForm } from '@w-sue/schema-view-vue'
 
 export interface ISubmitProps {
   onClick?: (e: MouseEvent) => any
@@ -47,7 +47,9 @@ export const Submit = defineComponent({
             if (props.onSubmit) {
               ;(form as any)?.submit(props.onSubmit)
                 ?.then(props.onSubmitSuccess)
-                ?.catch(props.onSubmitFailed)
+                ?.catch((error: any) => {
+                  props.onSubmitFailed?.(error?.feedbacks ?? error)
+                })
             }
           }}
         >

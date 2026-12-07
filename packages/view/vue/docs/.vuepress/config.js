@@ -106,14 +106,15 @@ module.exports = {
     return {
       resolve: {
         alias: {
-          '@sue/schema-vue': path.resolve(__dirname, '../../src'),
-          '@sue/schema-json-schema': path.resolve(
+          '@w-sue/schema-core-schema': path.resolve(
             __dirname,
-            '../../../json-schema/src'
+            '../../../../core/schema/src'
           ),
-          '@sue/schema-path': path.resolve(__dirname, '../../../path/src'),
-          '@sue/schema-view-vue': path.resolve(__dirname, '../../src'),
-          '@sue/schema-element': path.resolve(__dirname, '../../../element/src'),
+          '@w-sue/schema-core-path': path.resolve(
+            __dirname,
+            '../../../../core/path/src'
+          ),
+          '@w-sue/schema-view-vue': path.resolve(__dirname, '../../src'),
         },
       },
     }

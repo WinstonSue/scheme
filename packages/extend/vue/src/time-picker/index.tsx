@@ -1,5 +1,5 @@
-import { connect, mapProps, mapReadPretty } from '@sue/schema-view-vue'
-import { TimePicker as SueTimePicker } from '@sue/design-web-vue'
+import { connect, mapProps, mapReadPretty } from '@w-sue/schema-view-vue'
+import { TimePicker as SueTimePicker } from '@w-sue/design-web-vue'
 import { PreviewText } from '../preview-text'
 import { formatMomentValue } from '../__builtins__/moment'
 

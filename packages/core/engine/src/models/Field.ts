@@ -3,13 +3,13 @@ import {
   isEmpty,
   toArr,
   isArr,
-} from '@sue/schema-core-shared'
-import type { FormPathPattern } from '@sue/schema-core-shared'
+} from '@w-sue/schema-core-shared'
+import type { FormPathPattern } from '@w-sue/schema-core-shared'
 import {
   ValidatorTriggerType,
   parseValidatorDescriptions,
-} from '@sue/schema-core-validator'
-import { define, observable, batch, toJS, action } from '@sue/schema-core-reactive'
+} from '@w-sue/schema-core-validator'
+import { define, observable, batch, toJS, action } from '@w-sue/schema-core-reactive'
 import {
   JSXComponent,
   LifeCycleTypes,
@@ -25,6 +25,7 @@ import {
   IFieldState,
   IModelSetter,
   IModelGetter,
+  FieldValidateStatus,
 } from '../types'
 import {
   updateFeedback,
@@ -50,6 +51,7 @@ import {
   initializeEnd,
   createChildrenFeedbackFilter,
   createReaction,
+  updateFieldProps,
 } from '../shared/internals'
 import { Form } from './Form'
 import { BaseField } from './BaseField'
@@ -214,6 +216,7 @@ export class Field<
       onUnmount: batch,
       onFocus: batch,
       onBlur: batch,
+      updateFieldProps: action,
     })
   }
 
@@ -338,11 +341,12 @@ export class Field<
     return validators.some((desc) => !!desc?.['required'])
   }
 
-  get validateStatus() {
+  get validateStatus(): FieldValidateStatus {
     if (this.validating) return 'validating'
     if (this.selfInvalid) return 'error'
     if (this.selfWarnings.length) return 'warning'
     if (this.selfSuccesses.length) return 'success'
+    return ''
   }
 
   set required(required: boolean) {
@@ -457,6 +461,12 @@ export class Field<
   setState: IModelSetter<IFieldState> = createStateSetter(this)
 
   getState: IModelGetter<IFieldState> = createStateGetter(this)
+
+  updateFieldProps = (
+    props: Partial<IFieldProps<Decorator, Component, TextType, ValueType>> = {}
+  ) => {
+    updateFieldProps(this, props)
+  }
 
   onInput = async (...args: any[]) => {
     const isHTMLInputEventFromSelf = (args: any[]) =>

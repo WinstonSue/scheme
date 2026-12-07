@@ -1,8 +1,8 @@
 import React, { startTransition, useState } from 'react'
 import ReactDOM from 'react-dom'
 import MySlowList from './MySlowList'
-import { observable } from '@sue/schema-reactive'
-import { observer } from '@sue/schema-view-react'
+import { observable } from '@w-sue/schema-core-reactive'
+import { observer } from '@w-sue/schema-view-react'
 
 const App = observer(function App() {
   const [text, setText] = useState('hello')

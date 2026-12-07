@@ -1,5 +1,5 @@
 import React from 'react'
-import { Select as SchemaSelect } from '@sue/schema-extend-react'
+import { Select as SchemaSelect } from '@w-sue/schema-extend-react'
 import { createBehavior, createResource } from '@designable/core'
 import { DnFC } from '@designable/react'
 import { createFieldSchema } from '../Field'

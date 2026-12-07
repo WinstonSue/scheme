@@ -13,7 +13,7 @@ The core concept of Designable is to turn the designer into a modular combinatio
 ## Install
 
 ```bash
-npm install --save @designable/schema-react @sue/schema-extend-react @sue/design-web-react
+npm install --save @designable/schema-react @w-sue/schema-extend-react @w-sue/design-web-react
 ```
 
 ## Get started quickly
@@ -21,7 +21,6 @@ npm install --save @designable/schema-react @sue/schema-extend-react @sue/design
 See the `apps/designable` playground in this repository.
 
 ```tsx pure
-import '@sue/design-web-react/dist/sue.css'
 import React, { useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
 import {

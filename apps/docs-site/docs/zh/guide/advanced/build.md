@@ -1,10 +1,10 @@
 # 按需打包
 
-Sue Design Web 使用全局样式，在应用入口引入一次即可。`@sue/schema-extend-react` / `@sue/schema-extend-vue` 如需组件级样式，再用 `babel-plugin-import` 做按需打包。
+Sue Design Web 使用全局样式，在应用入口引入一次即可。`@w-sue/schema-extend-react` / `@w-sue/schema-extend-vue` 如需组件级样式，再用 `babel-plugin-import` 做按需打包。
 
 ```ts
-import '@sue/design-spec/reset.css'
-import '@sue/design-web-react/dist/sue.css' // 或 @sue/design-web-vue/dist/sue.css
+import '@w-sue/design-spec/reset.css'
+import '@w-sue/design-web-react/runtime component styles' // 或 @w-sue/design-web-vue/runtime component styles
 ```
 
 ## 基于 Umi 开发
@@ -31,11 +31,11 @@ export default {
     [
       'babel-plugin-import',
       {
-        libraryName: '@sue/schema-extend-react',
+        libraryName: '@w-sue/schema-extend-react',
         libraryDirectory: 'esm',
         style: true,
       },
-      '@sue/schema-extend-react',
+      '@w-sue/schema-extend-react',
     ],
   ],
 }
@@ -100,8 +100,8 @@ yarn add babel-plugin-import --dev
 -   return config;
 - };
 + module.exports = override(
-+   fixBabelImports('@sue/schema-extend-react', {
-+     libraryName: '@sue/schema-extend-react',
++   fixBabelImports('@w-sue/schema-extend-react', {
++     libraryName: '@w-sue/schema-extend-react',
 +     libraryDirectory: 'esm',
 +     style: true
 +   }),
@@ -130,11 +130,11 @@ yarn add babel-plugin-import --dev
     [
       "import",
       {
-        "libraryName": "@sue/schema-extend-react",
+        "libraryName": "@w-sue/schema-extend-react",
         "libraryDirectory": "esm",
         "style": true
       },
-      "@sue/schema-extend-react"
+      "@w-sue/schema-extend-react"
     ]
   ]
 }

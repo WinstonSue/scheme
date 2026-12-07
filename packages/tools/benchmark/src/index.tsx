@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { createForm } from '@sue/schema-core'
-import { Field, createSchemaField } from '@sue/schema-react'
-import { Input, Form, FormItem } from '@sue/schema-extend-react'
-import { Form as AntdForm, Input as AntdInput } from '@sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { Field, createSchemaField } from '@w-sue/schema-view-react'
+import { Input, Form, FormItem } from '@w-sue/schema-extend-react'
+import { Form as AntdForm, Input as AntdInput } from '@w-sue/design-web-react'
 const SchemaField = createSchemaField({
   components: {
     Input,

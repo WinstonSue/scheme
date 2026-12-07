@@ -1,4 +1,4 @@
-import { isStr, isArr, Subscribable } from '@sue/schema-core-shared'
+import { isStr, isArr, Subscribable } from '@w-sue/schema-core-shared'
 import { LifeCycle } from './LifeCycle'
 import { IHeartProps } from '../types'
 export class Heart<Payload = any, Context = any> extends Subscribable {

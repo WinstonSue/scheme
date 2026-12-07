@@ -1,9 +1,9 @@
 import React from 'react'
-import { Breadcrumb } from '@sue/design-web-react'
+import { Breadcrumb } from '@w-sue/design-web-react'
 import { useSelectedNode, useSelection, usePrefix, useHover } from '../../hooks'
 import { IconWidget } from '../IconWidget'
 import { NodeTitleWidget } from '../NodeTitleWidget'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import './styles.less'
 
 export interface INodePathWidgetProps {

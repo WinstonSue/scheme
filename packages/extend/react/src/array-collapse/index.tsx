@@ -6,16 +6,16 @@ import {
   CollapsePanelProps,
   CollapseProps,
   Empty,
-} from '@sue/design-web-react'
-import { ArrayField } from '@sue/schema-core'
+} from '@w-sue/design-web-react'
+import { ArrayField } from '@w-sue/schema-core'
 import {
   RecursionField,
   useField,
   useFieldSchema,
   observer,
   ISchema,
-} from '@sue/schema-view-react'
-import { toArr } from '@sue/schema-core-shared'
+} from '@w-sue/schema-view-react'
+import { toArr } from '@w-sue/schema-core-shared'
 import cls from 'classnames'
 import ArrayBase, { ArrayBaseMixins, IArrayBaseProps } from '../array-base'
 import { usePrefixCls } from '../__builtins__'

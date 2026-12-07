@@ -1,12 +1,13 @@
-import { toArr } from '@sue/schema-core-shared'
-import type { FormPathPattern } from '@sue/schema-core-shared'
-import { define, observable, batch, action } from '@sue/schema-core-reactive'
+import { toArr } from '@w-sue/schema-core-shared'
+import type { FormPathPattern } from '@w-sue/schema-core-shared'
+import { define, observable, batch, action } from '@w-sue/schema-core-reactive'
 import {
   createReactions,
   createStateSetter,
   createStateGetter,
   initializeStart,
   initializeEnd,
+  updateFieldProps,
 } from '../shared/internals'
 import {
   IModelSetter,
@@ -105,6 +106,7 @@ export class VoidField<
       onInit: batch,
       onMount: batch,
       onUnmount: batch,
+      updateFieldProps: action,
     })
   }
 
@@ -116,4 +118,10 @@ export class VoidField<
   setState: IModelSetter<IVoidFieldState> = createStateSetter(this)
 
   getState: IModelGetter<IVoidFieldState> = createStateGetter(this)
+
+  updateFieldProps = (
+    props: Partial<IVoidFieldProps<Decorator, Component>> = {}
+  ) => {
+    updateFieldProps(this, props)
+  }
 }

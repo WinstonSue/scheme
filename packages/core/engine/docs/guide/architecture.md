@@ -8,9 +8,9 @@ Schema's kernel architecture is very complicated, because it is necessary to sol
 
 ## Description
 
-From the above figure, we can see that the Schema kernel is actually a @sue/schema-reactive domain model.
+From the above figure, we can see that the Schema kernel is actually a @w-sue/schema-core-reactive domain model.
 
-The actual consumption domain model mainly relies on the @sue/schema-reactive responder mechanism for dependency tracking to consume.
+The actual consumption domain model mainly relies on the @w-sue/schema-core-reactive responder mechanism for dependency tracking to consume.
 
 We can consume any attribute in the Form/Field/ArrayField/ObjectField/VoidField model in the responder (Reactions). When the dependent attribute changes, the responder will execute repeatedly.
 

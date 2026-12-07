@@ -14,10 +14,10 @@ import {
   ArrayCollapse,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
-import { Button } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -166,9 +166,9 @@ import {
   ArrayCollapse,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -346,9 +346,9 @@ import {
   ArrayCollapse,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm, onFieldChange, onFieldReact } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm, onFieldChange, onFieldReact } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -451,9 +451,9 @@ import {
   ArrayCollapse,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -558,11 +558,11 @@ export default () => {
 
 ### ArrayCollapse
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API
 
 ### ArrayCollapse.CollapsePanel
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API
 
 ### ArrayCollapse.Addition
 
@@ -576,7 +576,7 @@ Extended attributes
 | method        | `'push' \|'unshift'` | add method    | `'push'`      |
 | defaultValue  | `any`                | Default value |               |
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API
 
 Note: The title attribute can receive the title mapping in the Field model, that is, uploading the title in the Field is also effective
 
@@ -590,7 +590,7 @@ Note: You can disable default behavior with `onClick={e => e.preventDefault()}` 
 | ------------- | --------- | ----------- | ------------- |
 | title         | ReactText | Copywriting |               |
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API
 
 Note: The title attribute can receive the title mapping in the Field model, that is, uploading the title in the Field is also effective
 
@@ -604,7 +604,7 @@ Note: You can disable default behavior with `onClick={e => e.preventDefault()}` 
 | ------------- | --------- | ----------- | ------------- |
 | title         | ReactText | Copywriting |               |
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API
 
 Note: The title attribute can receive the title mapping in the Field model, that is, uploading the title in the Field is also effective
 
@@ -618,7 +618,7 @@ Note: You can disable default behavior with `onClick={e => e.preventDefault()}` 
 | ------------- | --------- | ----------- | ------------- |
 | title         | ReactText | Copywriting |               |
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API
 
 Note: The title attribute can receive the title mapping in the Field model, that is, uploading the title in the Field is also effective
 

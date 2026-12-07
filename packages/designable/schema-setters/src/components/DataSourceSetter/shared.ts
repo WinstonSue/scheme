@@ -1,4 +1,4 @@
-import { uid, clone, toArr } from '@sue/schema-core-shared'
+import { uid, clone, toArr } from '@w-sue/schema-core-shared'
 import { IDataSourceItem, INodeItem } from './types'
 
 export interface INode {

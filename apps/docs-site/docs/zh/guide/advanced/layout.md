@@ -1,6 +1,6 @@
 # 实现表单布局
 
-表单布局主要是使用 [@sue/schema-extend-react](/zh/guide/quick-start) 或 [@sue/schema-extend-vue](/zh/guide/quick-start) 中的：
+表单布局主要是使用 [@w-sue/schema-extend-react](/zh/guide/quick-start) 或 [@w-sue/schema-extend-vue](/zh/guide/quick-start) 中的：
 
 - `FormLayout`
 - `FormItem`

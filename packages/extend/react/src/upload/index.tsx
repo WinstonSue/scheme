@@ -1,15 +1,15 @@
 import React, { useEffect } from 'react'
-import { Field } from '@sue/schema-core'
-import { connect, mapProps, useField } from '@sue/schema-view-react'
-import { Upload as AntdUpload, Button } from '@sue/design-web-react'
+import { Field } from '@w-sue/schema-core'
+import { connect, mapProps, useField } from '@w-sue/schema-view-react'
+import { Upload as AntdUpload, Button } from '@w-sue/design-web-react'
 import {
   UploadProps as AntdUploadProps,
-} from '@sue/design-web-react'
+} from '@w-sue/design-web-react'
 import { UploadChangeParam, DraggerProps as AntdDraggerProps } from '../sue-types'
 import { InboxOutlined, UploadOutlined } from '../__builtins__/icons'
-import { reaction } from '@sue/schema-core-reactive'
-import { UploadFile } from '@sue/design-web-react'
-import { isArr, toArr } from '@sue/schema-core-shared'
+import { reaction } from '@w-sue/schema-core-reactive'
+import { UploadFile } from '@w-sue/design-web-react'
+import { isArr, toArr } from '@w-sue/schema-core-shared'
 import { UPLOAD_PLACEHOLDER } from './placeholder'
 import { usePrefixCls } from '../__builtins__'
 

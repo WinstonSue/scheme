@@ -18,8 +18,8 @@ Schema Reference [Schema](/api/shared/schema)
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField, useFieldSchema } from '@sue/schema-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField, useFieldSchema } from '@w-sue/schema-view-react'
 
 const form = createForm()
 

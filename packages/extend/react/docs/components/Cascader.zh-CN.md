@@ -6,10 +6,10 @@
 
 ```tsx
 import React from 'react'
-import { Cascader, FormItem, FormButtonGroup, Submit } from '@sue/schema-extend-react'
-import { createForm, onFieldReact, FormPathPattern } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
-import { action } from '@sue/schema-core-reactive'
+import { Cascader, FormItem, FormButtonGroup, Submit } from '@w-sue/schema-extend-react'
+import { createForm, onFieldReact, FormPathPattern } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { action } from '@w-sue/schema-core-reactive'
 
 const SchemaField = createSchemaField({
   components: {
@@ -86,10 +86,10 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { Cascader, FormItem, FormButtonGroup, Submit } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
-import { action } from '@sue/schema-core-reactive'
+import { Cascader, FormItem, FormButtonGroup, Submit } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { action } from '@w-sue/schema-core-reactive'
 
 const SchemaField = createSchemaField({
   components: {
@@ -172,10 +172,10 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { Cascader, FormItem, FormButtonGroup, Submit } from '@sue/schema-extend-react'
-import { createForm, onFieldReact, FormPathPattern } from '@sue/schema-core'
-import { FormProvider, Field } from '@sue/schema-view-react'
-import { action } from '@sue/schema-core-reactive'
+import { Cascader, FormItem, FormButtonGroup, Submit } from '@w-sue/schema-extend-react'
+import { createForm, onFieldReact, FormPathPattern } from '@w-sue/schema-core'
+import { FormProvider, Field } from '@w-sue/schema-view-react'
+import { action } from '@w-sue/schema-core-reactive'
 
 const useAddress = (pattern: FormPathPattern) => {
   const transform = (data = {}) => {
@@ -242,4 +242,4 @@ export default () => (
 
 ## API
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件

@@ -1,9 +1,8 @@
-// @ts-nocheck
-import { defineComponent, computed, PropType } from 'vue'
-import { define, observable, action, markRaw, model } from '@sue/schema-core-reactive'
-import { Form, VoidField } from '@sue/schema-core'
-import { connect, useField, useFieldSchema, RecursionField } from '@sue/schema-view-vue'
-import { Schema, SchemaKey } from '@sue/schema-core-schema'
+import { defineComponent, PropType } from 'vue'
+import { define, observable, action, markRaw, model } from '@w-sue/schema-core-reactive'
+import { Form, VoidField, isFormValidateError } from '@w-sue/schema-core'
+import { connect, useField, useFieldSchema, RecursionField } from '@w-sue/schema-view-vue'
+import { Schema, SchemaKey } from '@w-sue/schema-core-schema'
 import cls from 'classnames'
 import { usePrefixCls } from '../__builtins__'
 
@@ -14,8 +13,8 @@ export interface IFormStep {
   allowBack: boolean
   setCurrent(key: number): void
   submit: Form['submit']
-  next(): void
-  back(): void
+  next(): Promise<boolean>
+  back(): Promise<boolean>
 }
 
 export interface IFormStepProps {
@@ -64,6 +63,7 @@ export const createFormStep = (defaultCurrent = 0): IFormStep => {
 
   const setDisplay = action.bound((target: number) => {
     const currentStep = env.steps[target]
+    if (!currentStep) return
     env.steps.forEach(({ name }) => {
       env.form?.query(`${env.field?.address}.${name}`).take((field: any) => {
         field.setDisplay(name === currentStep.name ? 'visible' : 'hidden')
@@ -71,7 +71,12 @@ export const createFormStep = (defaultCurrent = 0): IFormStep => {
     })
   })
 
-  const formStep: IFormStep = model({
+  const clamp = (key: number) => {
+    if (!env.steps.length) return 0
+    return Math.min(Math.max(key, 0), env.steps.length - 1)
+  }
+
+  const formStep = model({
     connect(steps: SchemaStep[], field: VoidField) {
       env.steps = steps
       env.form = field?.form as Form
@@ -79,8 +84,9 @@ export const createFormStep = (defaultCurrent = 0): IFormStep => {
     },
     current: defaultCurrent,
     setCurrent(key: number) {
-      setDisplay(key)
-      formStep.current = key
+      const nextIndex = clamp(key)
+      setDisplay(nextIndex)
+      formStep.current = nextIndex
     },
     get allowNext() {
       return formStep.current < env.steps.length - 1
@@ -91,18 +97,24 @@ export const createFormStep = (defaultCurrent = 0): IFormStep => {
     async next() {
       try {
         await env.form?.validate()
-        if (env.form?.valid) {
-          if (formStep.allowNext) formStep.setCurrent(formStep.current + 1)
-        }
-      } catch {}
+      } catch (error) {
+        if (!isFormValidateError(error)) throw error
+      }
+      if (env.form?.valid && formStep.allowNext) {
+        formStep.setCurrent(formStep.current + 1)
+        return true
+      }
+      return false
     },
     async back() {
-      if (formStep.allowBack) formStep.setCurrent(formStep.current - 1)
+      if (!formStep.allowBack) return false
+      formStep.setCurrent(formStep.current - 1)
+      return true
     },
     async submit(onSubmit: any) {
       return env.form?.submit?.(onSubmit)
     },
-  })
+  }) as IFormStep
   return markRaw(formStep)
 }
 
@@ -120,9 +132,12 @@ export const FormStep = connect(
       const schema = useFieldSchema()
 
       return () => {
-        const prefixCls = usePrefixCls('schema-step', props)
+        const prefixCls = usePrefixCls('schema-step', props as { prefixCls?: string })
         const steps = parseSteps(schema.value)
         const current = props.current ?? props.formStep?.current ?? 0
+        const bounded = steps.length
+          ? Math.min(Math.max(current, 0), steps.length - 1)
+          : 0
         props.formStep?.connect?.(steps, field.value)
 
         const stepItems = steps.map(({ props: stepProps }) => ({
@@ -139,7 +154,7 @@ export const FormStep = connect(
                 <li
                   key={key}
                   class={cls(`${prefixCls}-item`, {
-                    [`${prefixCls}-item-active`]: key === current,
+                    [`${prefixCls}-item-active`]: key === bounded,
                   })}
                 >
                   <span class={`${prefixCls}-item-index`}>{key + 1}</span>
@@ -148,7 +163,7 @@ export const FormStep = connect(
               ))}
             </ol>
             {steps.map(({ name, schema: s }, key) => {
-              if (key !== current) return null
+              if (key !== bounded) return null
               return <RecursionField key={key} name={name} schema={s} />
             })}
           </div>

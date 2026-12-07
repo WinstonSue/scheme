@@ -1,6 +1,6 @@
 import React from 'react'
 import { useTree, usePrefix } from '../../hooks'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { IconWidget } from '../IconWidget'
 import { useDesigner } from '../../hooks'
 import './styles.less'

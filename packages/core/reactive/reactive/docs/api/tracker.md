@@ -17,7 +17,7 @@ class Tracker {
 ## Example
 
 ```ts
-import { observable, Tracker } from '@sue/schema-reactive'
+import { observable, Tracker } from '@w-sue/schema-core-reactive'
 
 const obs = observable({
   aa: 11,

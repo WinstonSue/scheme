@@ -1,6 +1,6 @@
 import { defineComponent, provide, inject, ref, onMounted, onUnmounted, computed, PropType } from 'vue'
-import { markRaw } from '@sue/schema-core-reactive'
-import { Grid, IGridOptions } from '@sue/schema-view-grid'
+import { markRaw } from '@w-sue/schema-core-reactive'
+import { Grid, IGridOptions } from '@w-sue/schema-view-grid'
 import { usePrefixCls, pickDataProps } from '../__builtins__'
 import { useFormLayout } from '../form-layout'
 import cls from 'classnames'

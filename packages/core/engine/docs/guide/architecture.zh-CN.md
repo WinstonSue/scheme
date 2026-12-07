@@ -8,9 +8,9 @@ Schema 内核架构非常复杂，因为要解决一个领域级的问题，而�
 
 ## 说明
 
-从上图中我们可以看到 Schema 内核其实是一个 @sue/schema-reactive 领域模型。
+从上图中我们可以看到 Schema 内核其实是一个 @w-sue/schema-core-reactive 领域模型。
 
-实际消费领域模型则主要是依赖 @sue/schema-reactive 的 响应器 机制做依赖追踪来消费。
+实际消费领域模型则主要是依赖 @w-sue/schema-core-reactive 的 响应器 机制做依赖追踪来消费。
 
 我们可以在响应器(Reactions)中消费 Form/Field/ArrayField/ObjectField/VoidField 模型中的任意属性，依赖的属性发生变化，响应器就会重复执行。
 

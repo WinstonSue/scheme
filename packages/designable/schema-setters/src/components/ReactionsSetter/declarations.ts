@@ -20,7 +20,7 @@ const loadDependencies = async (deps: IDependency[]) => {
 export const initDeclaration = async () => {
   return MonacoInput.loader.init().then(async (monaco) => {
     const deps = await loadDependencies([
-      { name: '@sue/schema-core', path: 'dist/schema.core.all.d.ts' },
+      { name: '@w-sue/schema-core', path: 'dist/schema.core.all.d.ts' },
     ])
     deps?.forEach(({ name, library }) => {
       monaco.languages.typescript.typescriptDefaults.addExtraLib(
@@ -30,7 +30,7 @@ export const initDeclaration = async () => {
     })
     monaco.languages.typescript.typescriptDefaults.addExtraLib(
       `
-    import { Form, Field } from '@sue/schema-core'
+    import { Form, Field } from '@w-sue/schema-core'
     declare global {
       /*
        * Form Model

@@ -25,7 +25,7 @@ footer: Proprietary | Copyright © 2019-present<br />Powered by self
 ## Installation
 
 ```bash
-$ npm install --save @sue/schema-reactive
+$ npm install --save @w-sue/schema-core-reactive
 
 ```
 
@@ -36,8 +36,8 @@ $ npm install --save @sue/schema-reactive
  * defaultShowCode: true
  */
 import React from 'react'
-import { observable } from '@sue/schema-reactive'
-import { observer } from '@sue/schema-view-react'
+import { observable } from '@w-sue/schema-core-reactive'
+import { observer } from '@w-sue/schema-view-react'
 
 const obs = observable({
   value: 'Hello world',

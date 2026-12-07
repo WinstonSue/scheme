@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react'
-import { isArr, isValid } from '@sue/schema-core-shared'
+import { isArr, isValid } from '@w-sue/schema-core-shared'
 
 interface IProps {
   breakpoints?: number[]

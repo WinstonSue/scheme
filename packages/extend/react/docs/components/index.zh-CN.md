@@ -2,7 +2,7 @@
 
 ## 介绍
 
-@sue/schema-extend-react 是基于 Ant Design 封装的针对表单场景专业级(Professional)组件库，它主要有以下几个特点：
+@w-sue/schema-extend-react 是基于 Ant Design 封装的针对表单场景专业级(Professional)组件库，它主要有以下几个特点：
 
 - 仅支持 Schema2.x
   - 大部分组件无法向后兼容
@@ -60,8 +60,8 @@
 ## 安装
 
 ```bash
-$ npm install --save @sue/design-web-react @sue/design-spec
-$ npm install --save @sue/schema-core @sue/schema-view-react @sue/schema-extend-react
+$ npm install --save @w-sue/design-web-react @w-sue/design-spec
+$ npm install --save @w-sue/schema-core @w-sue/schema-view-react @w-sue/schema-extend-react
 
 ```
 

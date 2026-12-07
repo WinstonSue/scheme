@@ -1,5 +1,5 @@
-import { Switch as AntdSwitch } from '@sue/design-web-react'
-import { connect, mapProps } from '@sue/schema-view-react'
+import { Switch as AntdSwitch } from '@w-sue/design-web-react'
+import { connect, mapProps } from '@w-sue/schema-view-react'
 
 export const Switch = connect(
   AntdSwitch,

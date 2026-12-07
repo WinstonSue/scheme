@@ -1,8 +1,8 @@
 import React from 'react'
-import { Button } from '@sue/design-web-react'
-import { ButtonProps } from '@sue/design-web-react'
-import { IFieldResetOptions, IFormFeedback, isForm } from '@sue/schema-core'
-import { useParentForm } from '@sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
+import { ButtonProps } from '@w-sue/design-web-react'
+import { IFieldResetOptions, IFormFeedback, isForm } from '@w-sue/schema-core'
+import { useParentForm } from '@w-sue/schema-view-react'
 
 export interface IResetProps extends IFieldResetOptions, ButtonProps {
   onClick?: (e: React.MouseEvent<Element, MouseEvent>) => any

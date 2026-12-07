@@ -15,9 +15,9 @@ import {
   FormItem,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -106,9 +106,9 @@ import {
   FormItem,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -202,9 +202,9 @@ import {
   FormItem,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, Field, VoidField, ObjectField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, Field, VoidField, ObjectField } from '@w-sue/schema-view-react'
 
 const form = createForm()
 
@@ -284,4 +284,4 @@ See the Schema `FormItem` decorator API in this package.
 
 > Floating layer editing
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API

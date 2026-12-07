@@ -1,5 +1,5 @@
 import React from 'react'
-import { Radio as SchemaRadio } from '@sue/schema-extend-react'
+import { Radio as SchemaRadio } from '@w-sue/schema-extend-react'
 import { createBehavior, createResource } from '@designable/core'
 import { DnFC } from '@designable/react'
 import { createFieldSchema } from '../Field'

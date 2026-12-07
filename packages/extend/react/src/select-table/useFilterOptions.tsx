@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { isFn, isArr } from '@sue/schema-core-shared'
+import { isFn, isArr } from '@w-sue/schema-core-shared'
 
 type IFilterOption = boolean | ((option: any, keyword: string) => boolean)
 

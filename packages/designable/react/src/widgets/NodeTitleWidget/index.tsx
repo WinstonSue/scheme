@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { TreeNode } from '@designable/core'
 export interface INodeTitleWidgetProps {
   node: TreeNode

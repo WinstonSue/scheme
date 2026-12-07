@@ -6,9 +6,9 @@
 
 ```tsx
 import React from 'react'
-import { Input, FormItem, FormButtonGroup, Submit } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { Input, FormItem, FormButtonGroup, Submit } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -49,9 +49,9 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { Input, FormItem, FormButtonGroup, Submit } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { Input, FormItem, FormButtonGroup, Submit } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -102,7 +102,7 @@ export default () => (
 
 ## API
 
-按钮相关的 API 属性，我们其余 API 参考 `@sue/design-web-react` 对应组件 即可，剩下是 Submit 组件独有的 API 属性
+按钮相关的 API 属性，我们其余 API 参考 `@w-sue/design-web-react` 对应组件 即可，剩下是 Submit 组件独有的 API 属性
 
 | 属性名          | 类型                                                                                                   | 描述                                  | 默认值 |
 | --------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------- | ------ |

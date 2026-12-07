@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { usePrefix } from '@designable/react'
 import './styles.less'
 

@@ -31,7 +31,7 @@ interface define<Target extends object> {
 ## 用例
 
 ```ts
-import { define, observable, action, autorun } from '@sue/schema-reactive'
+import { define, observable, action, autorun } from '@w-sue/schema-core-reactive'
 
 class DomainModel {
   deep = { aa: 1 }

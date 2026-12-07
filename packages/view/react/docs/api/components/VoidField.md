@@ -6,7 +6,7 @@ order: 3
 
 ## Description
 
-As @sue/schema-core's createVoidField React implementation, it is a bridge component specifically used to bind ViewModel and virtual layout controls. Used to control the display and hide of data type fields, interactive mode, etc., VoidField component properties refer to IVoidFieldFactoryProps
+As @w-sue/schema-core's createVoidField React implementation, it is a bridge component specifically used to bind ViewModel and virtual layout controls. Used to control the display and hide of data type fields, interactive mode, etc., VoidField component properties refer to IVoidFieldFactoryProps
 
 <Alert>
 When we use the VoidField component, we must remember to pass the name attribute.
@@ -22,9 +22,9 @@ type VoidField = React.FC<React.PropsWithChildren<IVoidFieldFactoryProps>>
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, FormConsumer, Field, VoidField } from '@sue/schema-react'
-import { Input, Button, Space } from '@sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, FormConsumer, Field, VoidField } from '@w-sue/schema-view-react'
+import { Input, Button, Space } from '@w-sue/design-web-react'
 
 const form = createForm()
 

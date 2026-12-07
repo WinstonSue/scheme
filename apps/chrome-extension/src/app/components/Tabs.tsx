@@ -1,6 +1,6 @@
 import React from 'react'
 import styled from 'styled-components'
-import { toArr } from '@sue/schema-core-shared'
+import { toArr } from '@w-sue/schema-core-shared'
 
 export const Tabs = styled(({ className, dataSource, current, onChange }) => {
   current = current || 0

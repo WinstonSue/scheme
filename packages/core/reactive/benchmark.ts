@@ -28,7 +28,7 @@ b.suite(
     func(obs, 1e3)
   }),
 
-  b.add('Case @sue/schema-reactive', () => {
+  b.add('Case @w-sue/schema-core-reactive', () => {
     const obs = schemaReactive.observable({})
     func(obs, 1e3)
   }),

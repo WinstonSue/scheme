@@ -1,6 +1,6 @@
 import React from 'react'
-import { isFn, isStr, FormPath, each, isValid } from '@sue/schema-core-shared'
-import { isVoidField } from '@sue/schema-core-engine'
+import { isFn, isStr, FormPath, each, isValid } from '@w-sue/schema-core-shared'
+import { isVoidField } from '@w-sue/schema-core-engine'
 import { observer, Observer } from '../reactive-react'
 import {
   JSXComponent,

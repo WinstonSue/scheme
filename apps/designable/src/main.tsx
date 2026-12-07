@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Designer,
@@ -18,12 +18,14 @@ import {
   SettingsPanel,
   HistoryWidget,
 } from '@designable/react'
-import { SettingsForm, setNpmCDNRegistry } from '@designable/react-settings-form'
-import { observer } from '@sue/schema-view-react'
+import {
+  SettingsForm,
+  setNpmCDNRegistry,
+} from '@designable/react-settings-form'
+import { observer } from '@w-sue/schema-view-react'
 import { createDesigner, GlobalRegistry } from '@designable/core'
-import { Space, Button, Radio } from '@sue/design-web-react'
-import '@sue/design-spec/reset.css'
-import '@sue/design-web-react/dist/sue.css'
+import { Space, Button, Radio } from '@w-sue/design-web-react'
+import '@w-sue/design-spec/reset.css'
 import {
   designableComponents,
   registerDesignableSourceLocales,
@@ -33,7 +35,11 @@ import {
   resourceDisplaySources,
 } from './designableComponents'
 import { Content } from './content'
-import { MarkupSchemaWidget, PreviewWidget, SchemaEditorWidget } from './widgets'
+import {
+  MarkupSchemaWidget,
+  PreviewWidget,
+  SchemaEditorWidget,
+} from './widgets'
 
 setNpmCDNRegistry('//unpkg.com')
 registerDesignableSourceLocales()
@@ -68,6 +74,7 @@ const Actions = observer(() => (
 ))
 
 const App = () => {
+  const [appearance, setAppearance] = useState<'light' | 'dark'>('light')
   const engine = useMemo(
     () =>
       createDesigner({
@@ -77,9 +84,23 @@ const App = () => {
   )
 
   return (
-    <Designer engine={engine}>
+    <Designer engine={engine} theme={appearance}>
       <Workbench>
-        <StudioPanel logo={<Logo />} actions={<Actions />}>
+        <StudioPanel
+          logo={<Logo />}
+          actions={
+            <>
+              <Button
+                onClick={() =>
+                  setAppearance(appearance === 'dark' ? 'light' : 'dark')
+                }
+              >
+                切换明暗主题
+              </Button>
+              <Actions />
+            </>
+          }
+        >
           <CompositePanel>
             <CompositePanel.Item title="panels.Component" icon="Component">
               <ResourceWidget
@@ -110,12 +131,12 @@ const App = () => {
             <WorkspacePanel>
               <ToolbarPanel>
                 <DesignerToolsWidget />
-                <ViewToolsWidget use={['DESIGNABLE', 'JSONTREE', 'MARKUP', 'PREVIEW']} />{' '}
+                <ViewToolsWidget
+                  use={['DESIGNABLE', 'JSONTREE', 'MARKUP', 'PREVIEW']}
+                />{' '}
               </ToolbarPanel>
               <ViewportPanel>
-                <ViewPanel type="DESIGNABLE">
-                  {() => <Content />}
-                </ViewPanel>
+                <ViewPanel type="DESIGNABLE">{() => <Content />}</ViewPanel>
                 <ViewPanel type="JSONTREE" scrollable={false}>
                   {(tree, onChange) => (
                     <SchemaEditorWidget tree={tree} onChange={onChange} />

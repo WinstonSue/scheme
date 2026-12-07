@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react'
-import { Button } from '@sue/design-web-react'
+import { Button } from '@w-sue/design-web-react'
 import { usePrefix, IconWidget } from '@designable/react'
 import cls from 'classnames'
 import './styles.less'

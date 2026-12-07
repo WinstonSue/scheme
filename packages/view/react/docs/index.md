@@ -34,7 +34,7 @@ footer: Proprietary | Copyright © 2019-present<br />Powered by self
 ## Installation
 
 ```bash
-$ npm install --save @sue/schema-core @sue/schema-react
+$ npm install --save @w-sue/schema-core @w-sue/schema-view-react
 
 ```
 
@@ -45,15 +45,15 @@ $ npm install --save @sue/schema-core @sue/schema-react
  * defaultShowCode: true
  */
 import React, { useMemo } from 'react'
-import { createForm, setValidateLanguage } from '@sue/schema-core'
+import { createForm, setValidateLanguage } from '@w-sue/schema-core'
 import {
   FormProvider,
   FormConsumer,
   Field,
   useField,
   observer,
-} from '@sue/schema-react'
-import { Input, Form } from '@sue/design-web-react'
+} from '@w-sue/schema-view-react'
+import { Input, Form } from '@w-sue/design-web-react'
 
 // FormItem UI component
 const FormItem = observer(({ children }) => {
@@ -71,7 +71,7 @@ const FormItem = observer(({ children }) => {
 })
 
 /*
- * The above logic has been implemented in @sue/schema-extend-react, and there is no need to rewrite it in actual use
+ * The above logic has been implemented in @w-sue/schema-extend-react, and there is no need to rewrite it in actual use
  */
 
 //Switch the built-in check internationalization copy to English

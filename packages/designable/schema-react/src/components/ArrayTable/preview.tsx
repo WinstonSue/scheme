@@ -1,5 +1,5 @@
 import React from 'react'
-import { Table, TableProps } from '@sue/design-web-react'
+import { Table, TableProps } from '@w-sue/design-web-react'
 import { TreeNode, createBehavior, createResource } from '@designable/core'
 import {
   useTreeNode,
@@ -8,8 +8,8 @@ import {
   useNodeIdProps,
   DnFC,
 } from '@designable/react'
-import { ArrayBase } from '@sue/schema-extend-react'
-import { observer } from '@sue/schema-view-react'
+import { ArrayBase } from '@w-sue/schema-extend-react'
+import { observer } from '@w-sue/schema-view-react'
 import { LoadTemplate } from '../../common/LoadTemplate'
 import cls from 'classnames'
 import {

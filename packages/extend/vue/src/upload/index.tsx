@@ -1,14 +1,11 @@
-import { connect, mapProps } from '@sue/schema-view-vue'
-import { Upload as AntdUpload } from '@sue/design-web-vue'
+import { connect, mapProps } from '@w-sue/schema-view-vue'
+import { Upload as SueUpload } from '@w-sue/design-web-vue'
 
-export const Upload = connect(
-  AntdUpload,
-  mapProps({ value: 'fileList', onInput: 'onChange' })
-) as any
+const mapFileList = () => mapProps({ value: 'fileList' }, (props: any) => {
+  const onChange = props.onChange
+  return { ...props, onChange: (info: any) => onChange?.(info.fileList) }
+})
 
-;(Upload as any).Dragger = connect(
-  AntdUpload.Dragger,
-  mapProps({ value: 'fileList', onInput: 'onChange' })
-)
-
+export const Upload = connect(SueUpload, mapFileList()) as any
+Upload.Dragger = connect(SueUpload.Dragger, mapFileList())
 export default Upload

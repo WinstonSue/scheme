@@ -1,5 +1,5 @@
 import React from 'react'
-import { isVoidField, onFieldReact } from '@sue/schema-core'
+import { isVoidField, onFieldReact } from '@w-sue/schema-core'
 import { TreeNode, GlobalRegistry } from '@designable/core'
 import { isStr } from '@designable/shared'
 import { IconWidget } from '@designable/react'

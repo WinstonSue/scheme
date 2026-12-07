@@ -75,4 +75,4 @@ In conclusion, the way we manage business logic has the following priorities:
   - There is no asynchronous logic, structured reactions are preferred to define logic.
   - There is asynchronous logic, or a large number of calculations, the functional state reactions are preferred to define logic.
 
-For how to play with effects in effects, we mainly look at the @sue/schema-core document.
+For how to play with effects in effects, we mainly look at the @w-sue/schema-core document.

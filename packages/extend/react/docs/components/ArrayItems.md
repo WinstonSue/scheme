@@ -18,9 +18,9 @@ import {
   FormButtonGroup,
   Submit,
   Space,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -207,9 +207,9 @@ import {
   FormButtonGroup,
   Submit,
   Space,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -437,9 +437,9 @@ import {
   FormButtonGroup,
   Submit,
   Space,
-} from '@sue/schema-extend-react'
-import { createForm, onFieldChange, onFieldReact } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm, onFieldChange, onFieldReact } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -569,9 +569,9 @@ import {
   FormButtonGroup,
   Submit,
   Space,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -730,7 +730,7 @@ Extended attributes
 
 > Drag handle
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API
 
 ### ArrayItems.Addition
 
@@ -744,7 +744,7 @@ Extended attributes
 | method        | `'push' \|'unshift'` | add method    | `'push'`      |
 | defaultValue  | `any`                | Default value |               |
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API
 
 Note: The title attribute can receive the title mapping in the Field model, that is, uploading the title in the Field is also effective
 
@@ -761,7 +761,7 @@ Extended attributes
 | title         | ReactText            | Copywriting |               |
 | method        | `'push' \|'unshift'` | Copy method | `'push'`      |
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API
 
 Note: The title attribute can receive the title mapping in the Field model, that is, uploading the title in the Field is also effective
 
@@ -775,7 +775,7 @@ Note: You can disable default behavior with `onClick={e => e.preventDefault()}` 
 | ------------- | --------- | ----------- | ------------- |
 | title         | ReactText | Copywriting |               |
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API
 
 Note: The title attribute can receive the title mapping in the Field model, that is, uploading the title in the Field is also effective
 
@@ -789,7 +789,7 @@ Note: You can disable default behavior with `onClick={e => e.preventDefault()}` 
 | ------------- | --------- | ----------- | ------------- |
 | title         | ReactText | Copywriting |               |
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API
 
 Note: The title attribute can receive the title mapping in the Field model, that is, uploading the title in the Field is also effective
 
@@ -803,7 +803,7 @@ Note: You can disable default behavior with `onClick={e => e.preventDefault()}` 
 | ------------- | --------- | ----------- | ------------- |
 | title         | ReactText | Copywriting |               |
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API
 
 Note: The title attribute can receive the title mapping in the Field model, that is, uploading the title in the Field is also effective
 

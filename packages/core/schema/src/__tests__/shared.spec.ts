@@ -1,5 +1,5 @@
 import { isNoNeedCompileObject, createDataSource } from '../shared'
-import { observable } from '@sue/schema-core-reactive'
+import { observable } from '@w-sue/schema-core-reactive'
 import { Schema } from '../schema'
 
 test('isNoNeedCompileObject', () => {

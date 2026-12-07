@@ -1,5 +1,5 @@
 import React from 'react'
-import { Switch } from '@sue/design-web-react'
+import { Switch } from '@w-sue/design-web-react'
 
 export interface IFormItemSwitcherProps {
   value?: string

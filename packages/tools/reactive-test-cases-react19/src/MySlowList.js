@@ -1,5 +1,5 @@
 import React from 'react'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 
 // Note: this file is exactly the same in both examples.
 

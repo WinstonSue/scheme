@@ -1,5 +1,5 @@
 {
-  "name": "@sue/schema-extend-vue",
+  "name": "@w-sue/schema-extend-vue",
   "version": "0.0.1",
   "main": "lib",
   "module": "esm",
@@ -15,34 +15,57 @@
   ],
   "types": "esm/index.d.ts",
   "engines": {
-    "npm": ">=3.0.0"
+    "node": ">=20.19.0"
   },
   "scripts": {
-    "build": "rimraf -rf lib esm dist && npm run create:style && npm run build:cjs && npm run build:esm && npm run build:umd && npm run build:style",
+    "build": "rimraf -rf lib esm dist && pnpm run create:style && pnpm run build:cjs && pnpm run build:esm && pnpm run build:umd && pnpm run build:style",
     "create:style": "ts-node create-style.ts",
     "build:style": "ts-node build-style.ts",
     "build:cjs": "tsc --project tsconfig.build.json",
     "build:esm": "tsc --project tsconfig.build.json --module es2015 --outDir esm",
-    "build:umd": "rollup --config"
+    "build:umd": "rollup --config",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "pack:check": "npm pack --dry-run"
   },
   "peerDependencies": {
-    "@sue/design-spec": "^0.0.6",
-    "@sue/design-web-vue": "^0.0.6",
+    "@w-sue/design-spec": "^0.3.0",
+    "@w-sue/design-web-vue": "^0.3.0",
     "vue": "^3.5.0"
   },
   "dependencies": {
-    "@sue/schema-core": "workspace:*",
-    "@sue/schema-core-reactive": "workspace:*",
-    "@sue/schema-core-schema": "workspace:*",
-    "@sue/schema-core-shared": "workspace:*",
-    "@sue/schema-view-grid": "workspace:*",
-    "@sue/schema-view-vue": "workspace:*",
+    "@w-sue/schema-core": "workspace:*",
+    "@w-sue/schema-core-reactive": "workspace:*",
+    "@w-sue/schema-core-schema": "workspace:*",
+    "@w-sue/schema-core-shared": "workspace:*",
+    "@w-sue/schema-view-grid": "workspace:*",
+    "@w-sue/schema-view-vue": "workspace:*",
     "classnames": "^2.2.6",
     "dayjs": "^1.11.0",
     "vuedraggable": "^4.1.0"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "files": [
+    "README.md",
+    "dist",
+    "esm",
+    "lib"
+  ],
+  "exports": {
+    ".": {
+      "types": "./esm/index.d.ts",
+      "import": "./esm/index.js",
+      "require": "./lib/index.js"
+    },
+    "./package.json": "./package.json",
+    "./dist/*": "./dist/*",
+    "./style": {
+      "style": "./lib/style.js",
+      "default": "./lib/style.js"
+    }
+  }
 }

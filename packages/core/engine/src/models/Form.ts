@@ -1,15 +1,16 @@
-import { define, observable, batch, action, observe } from '@sue/schema-core-reactive'
+import { define, observable, batch, action, observe } from '@w-sue/schema-core-reactive'
 import {
   FormPath,
   isValid,
   uid,
   globalThisPolyfill,
   merge,
+  assign,
   isPlainObj,
   isArr,
   isObj,
-} from '@sue/schema-core-shared'
-import type { FormPathPattern } from '@sue/schema-core-shared'
+} from '@w-sue/schema-core-shared'
+import type { FormPathPattern } from '@w-sue/schema-core-shared'
 import { Heart } from './Heart'
 import { Field } from './Field'
 import {
@@ -297,11 +298,14 @@ export class Form<ValueType extends object = any> {
     const address = FormPath.parse(props.basePath).concat(props.name)
     const identifier = address.toString()
     if (!identifier) return
-    if (!this.fields[identifier] || this.props.designable) {
+    const existing = this.fields[identifier]
+    if (!existing || this.props.designable) {
       batch(() => {
         new Field(address, props, this, this.props.designable)
       })
       this.notify(LifeCycleTypes.ON_FORM_GRAPH_CHANGE)
+    } else if (existing.displayName === 'Field') {
+      existing.updateFieldProps(props)
     }
     return this.fields[identifier] as any
   }
@@ -315,7 +319,8 @@ export class Form<ValueType extends object = any> {
     const address = FormPath.parse(props.basePath).concat(props.name)
     const identifier = address.toString()
     if (!identifier) return
-    if (!this.fields[identifier] || this.props.designable) {
+    const existing = this.fields[identifier]
+    if (!existing || this.props.designable) {
       batch(() => {
         new ArrayField(
           address,
@@ -328,6 +333,8 @@ export class Form<ValueType extends object = any> {
         )
       })
       this.notify(LifeCycleTypes.ON_FORM_GRAPH_CHANGE)
+    } else if (existing.displayName === 'ArrayField') {
+      existing.updateFieldProps(props)
     }
     return this.fields[identifier] as any
   }
@@ -341,7 +348,8 @@ export class Form<ValueType extends object = any> {
     const address = FormPath.parse(props.basePath).concat(props.name)
     const identifier = address.toString()
     if (!identifier) return
-    if (!this.fields[identifier] || this.props.designable) {
+    const existing = this.fields[identifier]
+    if (!existing || this.props.designable) {
       batch(() => {
         new ObjectField(
           address,
@@ -354,6 +362,8 @@ export class Form<ValueType extends object = any> {
         )
       })
       this.notify(LifeCycleTypes.ON_FORM_GRAPH_CHANGE)
+    } else if (existing.displayName === 'ObjectField') {
+      existing.updateFieldProps(props)
     }
     return this.fields[identifier] as any
   }
@@ -367,11 +377,14 @@ export class Form<ValueType extends object = any> {
     const address = FormPath.parse(props.basePath).concat(props.name)
     const identifier = address.toString()
     if (!identifier) return
-    if (!this.fields[identifier] || this.props.designable) {
+    const existing = this.fields[identifier]
+    if (!existing || this.props.designable) {
       batch(() => {
         new VoidField(address, props, this, this.props.designable)
       })
       this.notify(LifeCycleTypes.ON_FORM_GRAPH_CHANGE)
+    } else if (existing.displayName === 'VoidField') {
+      existing.updateFieldProps(props)
     }
     return this.fields[identifier] as any
   }
@@ -387,7 +400,7 @@ export class Form<ValueType extends object = any> {
         assign: true,
       })
     } else if (strategy === 'shallowMerge') {
-      Object.assign(this.values, values)
+      assign(this.values, values)
     } else {
       this.values = values as any
     }
@@ -405,7 +418,7 @@ export class Form<ValueType extends object = any> {
         assign: true,
       })
     } else if (strategy === 'shallowMerge') {
-      Object.assign(this.initialValues, initialValues)
+      assign(this.initialValues, initialValues)
     } else {
       this.initialValues = initialValues as any
     }

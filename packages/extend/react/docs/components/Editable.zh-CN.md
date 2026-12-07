@@ -15,9 +15,9 @@ import {
   FormItem,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -106,9 +106,9 @@ import {
   FormItem,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -202,9 +202,9 @@ import {
   FormItem,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, Field, VoidField, ObjectField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, Field, VoidField, ObjectField } from '@w-sue/schema-view-react'
 
 const form = createForm()
 
@@ -278,10 +278,10 @@ export default () => (
 
 > 内联编辑
 
-其余 API 参考 `@sue/design-web-react` 对应组件 中的 FormItem 属性
+其余 API 参考 `@w-sue/design-web-react` 对应组件 中的 FormItem 属性
 
 ### Editable.Popover
 
 > 浮层编辑
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件

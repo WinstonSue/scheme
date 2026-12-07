@@ -10,10 +10,10 @@ import {
   FormPatternTypes,
   FieldDisplayTypes,
   FieldValidator,
-} from '@sue/schema-core-engine'
-import { Schema } from '@sue/schema-core-schema'
-import type { ISchema, SchemaKey } from '@sue/schema-core-schema'
-import type { FormPathPattern } from '@sue/schema-core-shared'
+} from '@w-sue/schema-core-engine'
+import { Schema } from '@w-sue/schema-core-schema'
+import type { ISchema, SchemaKey } from '@w-sue/schema-core-schema'
+import type { FormPathPattern } from '@w-sue/schema-core-shared'
 
 export type JSXComponent =
   | keyof React.JSX.IntrinsicElements

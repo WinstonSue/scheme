@@ -1,6 +1,6 @@
 import React from 'react'
-import { clone, toArr } from '@sue/schema-core-shared'
-import { observer } from '@sue/schema-view-react'
+import { clone, toArr } from '@w-sue/schema-core-shared'
+import { observer } from '@w-sue/schema-view-react'
 import { IconWidget, TextWidget, usePrefix } from '@designable/react'
 import { INodeItem, ITreeDataSource } from './types'
 import { traverseTree } from './shared'

@@ -3,29 +3,46 @@
   "version": "0.0.1",
   "main": "lib",
   "engines": {
-    "npm": ">=3.0.0"
+    "node": ">=20.19.0"
   },
   "module": "esm",
   "types": "esm/index.d.ts",
   "scripts": {
-    "build": "rimraf -rf lib esm dist && npm run build:cjs && npm run build:esm",
+    "build": "rimraf -rf lib esm dist && pnpm run build:cjs && pnpm run build:esm",
     "build:cjs": "tsc --project tsconfig.build.json",
-    "build:esm": "tsc --project tsconfig.build.json --module es2015 --outDir esm"
+    "build:esm": "tsc --project tsconfig.build.json --module es2015 --outDir esm",
+    "typecheck": "tsc --project tsconfig.build.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "pack:check": "npm pack --dry-run"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "restricted",
+    "registry": "https://packages.aliyun.com/69f800449b7ce0afb00bda0e/npm/npm-registry/"
   },
   "devDependencies": {
-    "@sue/schema-core": "workspace:*",
-    "@sue/schema-core-schema": "workspace:*"
+    "@w-sue/schema-core": "workspace:*",
+    "@w-sue/schema-core-schema": "workspace:*"
   },
   "peerDependencies": {
-    "@sue/schema-core": "^0.0.1",
-    "@sue/schema-core-schema": "^0.0.1"
+    "@w-sue/schema-core": "^0.0.1",
+    "@w-sue/schema-core-schema": "^0.0.1"
   },
   "dependencies": {
     "@designable/core": "workspace:*",
     "@designable/shared": "workspace:*"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "files": [
+    "README.md",
+    "esm",
+    "lib"
+  ],
+  "exports": {
+    ".": {
+      "types": "./esm/index.d.ts",
+      "import": "./esm/index.js",
+      "require": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  }
 }

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Rate as AntdRate } from '@sue/design-web-react'
+import { Rate as AntdRate } from '@w-sue/schema-extend-react'
 import { createBehavior, createResource } from '@designable/core'
 import { DnFC } from '@designable/react'
 import { createFieldSchema } from '../Field'

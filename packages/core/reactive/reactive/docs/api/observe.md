@@ -49,7 +49,7 @@ interface observe {
 ## Example
 
 ```ts
-import { observable, observe } from '@sue/schema-reactive'
+import { observable, observe } from '@w-sue/schema-core-reactive'
 
 const obs = observable({
   aa: 11,

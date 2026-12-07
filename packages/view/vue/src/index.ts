@@ -1,4 +1,4 @@
-export * from '@sue/schema-core-schema'
+export * from '@w-sue/schema-core-schema'
 export * from './components'
 export * from './shared'
 export * from './hooks'

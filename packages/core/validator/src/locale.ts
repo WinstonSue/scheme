@@ -38,7 +38,7 @@ export default {
     maxProperties:
       'The number of field properties cannot be greater than {{maxProperties}}',
     minProperties:
-      'The number of field properties cannot be less than {{maxProperties}}',
+      'The number of field properties cannot be less than {{minProperties}}',
     uniqueItems: 'Array elements are not unique',
   },
   zh: {
@@ -72,7 +72,7 @@ export default {
     whitespace: '不能为纯空白字符串',
     enum: '字段值必须为{{enum}}其中一个',
     const: '字段值必须等于{{const}}',
-    multipleOf: '字段值不能被{{multipleOf}}整除',
+    multipleOf: '字段值必须能被{{multipleOf}}整除',
     maxProperties: '字段属性数量不能大于{{maxProperties}}',
     minProperties: '字段属性数量不能小于{{minProperties}}',
     uniqueItems: '数组元素不唯一',
@@ -115,7 +115,7 @@ export default {
     maxProperties:
       'The number of field properties cannot be greater than {{maxProperties}}',
     minProperties:
-      'The number of field properties cannot be less than {{maxProperties}}',
+      'The number of field properties cannot be less than {{minProperties}}',
     uniqueItems: 'Array elements are not unique',
   },
   'zh-CN': {
@@ -149,7 +149,7 @@ export default {
     whitespace: '不能为纯空白字符串',
     enum: '字段值必须为{{enum}}其中一个',
     const: '字段值必须等于{{const}}',
-    multipleOf: '字段值不能被{{multipleOf}}整除',
+    multipleOf: '字段值必须能被{{multipleOf}}整除',
     maxProperties: '字段属性数量不能大于{{maxProperties}}',
     minProperties: '字段属性数量不能小于{{minProperties}}',
     uniqueItems: '数组元素不唯一',
@@ -185,7 +185,7 @@ export default {
     whitespace: '不能為純空白字符串',
     enum: '字段值必須為{{enum}}其中一個',
     const: '字段值必須等於{{const}}',
-    multipleOf: '字段值不能被{{multipleOf}}整除',
+    multipleOf: '字段值必須能被{{multipleOf}}整除',
     maxProperties: '字段屬性數量不能大於{{maxProperties}}',
     minProperties: '字段屬性數量不能小於{{minProperties}}',
     uniqueItems: '數組元素不唯一',
@@ -207,7 +207,7 @@ export default {
     max: 'エントリの長さまたは数は最大{{max}}でなければなりません',
     maxItems: 'エントリの長さまたは数は最大{{maxItems}}でなければなりません',
     maxLength: 'エントリの長さまたは数は最大{{maxLength}}でなければなりません',
-    maximum: '値は{{最大}}を超えることはできません',
+    maximum: '値は{{maximum}}を超えることはできません',
     min: 'エントリの長さまたは数は、少なくとも{{min}}である必要があります',
     minItems:
       'エントリの長さまたは数は、少なくとも{{minItems}}である必要があります',
@@ -222,8 +222,8 @@ export default {
     qq: 'このフィールドはqq数値形式ではありません',
     required: 'この項目は必須です',
     enum: 'フィールド値は{{enum}}のいずれかである必要があります',
-    cons: 'フィールド値は{{const}}と等しくなければなりません',
-    multipleOf: 'フィールド値を{{multipleOf}}で割り切れない',
+    const: 'フィールド値は{{const}}と等しくなければなりません',
+    multipleOf: 'フィールド値は{{multipleOf}}で割り切れる必要があります',
     maxProperties:
       'フィールドプロパティの数は{{maxProperties}}を超えることはできません',
     minProperties:

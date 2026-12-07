@@ -16,9 +16,9 @@ interface useForm {
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, Field, useForm, observer } from '@sue/schema-react'
-import { Input } from '@sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, Field, useForm, observer } from '@w-sue/schema-view-react'
+import { Input } from '@w-sue/design-web-react'
 
 const form = createForm()
 

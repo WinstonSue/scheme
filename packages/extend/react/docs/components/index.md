@@ -2,7 +2,7 @@
 
 ## Introduction
 
-@sue/schema-extend-react is a professional component library for form scenarios based on Ant Design encapsulation. It has the following characteristics:
+@w-sue/schema-extend-react is a professional component library for form scenarios based on Ant Design encapsulation. It has the following characteristics:
 
 - Only Schema 2.x is supported
   - Most components are not backward compatible
@@ -60,8 +60,8 @@
 ## Installation
 
 ```bash
-$ npm install --save @sue/design-web-react @sue/design-spec
-$ npm install --save @sue/schema-core @sue/schema-view-react @sue/schema-extend-react
+$ npm install --save @w-sue/design-web-react @w-sue/design-spec
+$ npm install --save @w-sue/schema-core @w-sue/schema-view-react @w-sue/schema-extend-react
 
 ```
 

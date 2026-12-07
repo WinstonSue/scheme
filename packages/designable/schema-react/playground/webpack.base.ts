@@ -7,11 +7,16 @@ import autoprefixer from 'autoprefixer'
 
 const getWorkspaceAlias = () => {
   const basePath = path.resolve(__dirname, '../../../../')
-  const rootPkg = fs.readJSONSync(path.resolve(basePath, 'package.json')) || {}
   const results: Record<string, string> = {}
-  const workspaces = rootPkg.workspaces
-  if (Array.isArray(workspaces)) {
-    workspaces.forEach((pattern: string) => {
+  const workspaceFile = path.resolve(basePath, 'pnpm-workspace.yaml')
+  const text = fs.existsSync(workspaceFile)
+    ? fs.readFileSync(workspaceFile, 'utf8')
+    : ''
+  const patterns = [...text.matchAll(/-\s*['"]([^'"]+)['"]/g)].map(
+    (match) => match[1]
+  )
+  ;(patterns.length ? patterns : ['packages/*', 'packages/*/*', 'apps/*']).forEach(
+    (pattern: string) => {
       const { found } = new GlobSync(pattern, { cwd: basePath })
       found.forEach((name: string) => {
         const pkgJson = path.resolve(basePath, name, './package.json')
@@ -24,8 +29,8 @@ const getWorkspaceAlias = () => {
           results[wsPkg.name] = srcDir
         }
       })
-    })
-  }
+    }
+  )
   return results
 }
 
@@ -41,7 +46,7 @@ export default {
   },
   output: {
     path: path.resolve(__dirname, '../build'),
-    filename: '[name].[hash].bundle.js',
+    filename: '[name].[contenthash].bundle.js',
   },
   resolve: {
     modules: ['node_modules'],
@@ -52,7 +57,7 @@ export default {
   externals: {
     react: 'React',
     'react-dom': 'ReactDOM',
-    '@sue/design-web-react': 'SueDesignWebReact',
+    '@w-sue/design-web-react': 'SueDesignWebReact',
   },
   module: {
     rules: [

@@ -1,4 +1,3 @@
-import '@sue/design-web-react/dist/sue.css'
 import React, { useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -39,6 +38,10 @@ import { saveSchema } from './service'
 import {
   Form,
   Field,
+  AutoComplete,
+  Mentions,
+  Segmented,
+  ColorPicker,
   Input,
   Select,
   TreeSelect,
@@ -122,7 +125,11 @@ const App = () => {
             <ResourceWidget
               title="sources.Inputs"
               sources={[
-                Input,
+                AutoComplete,
+  Mentions,
+  Segmented,
+  ColorPicker,
+  Input,
                 Password,
                 NumberPicker,
                 Rate,
@@ -179,7 +186,11 @@ const App = () => {
                     components={{
                       Form,
                       Field,
-                      Input,
+                      AutoComplete,
+  Mentions,
+  Segmented,
+  ColorPicker,
+  Input,
                       Select,
                       TreeSelect,
                       Cascader,

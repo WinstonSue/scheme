@@ -1,5 +1,5 @@
 import React from 'react'
-import { FormLayout as SchemaFormLayout } from '@sue/schema-extend-react'
+import { FormLayout as SchemaFormLayout } from '@w-sue/schema-extend-react'
 import { createBehavior, createResource } from '@designable/core'
 import { DnFC } from '@designable/react'
 import { withContainer } from '../../common/Container'

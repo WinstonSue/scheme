@@ -31,12 +31,12 @@
 
 <script>
 import { defineComponent, h } from 'vue'
-import { Form, Input, Button } from '@sue/design-web-vue'
-import { createForm, setValidateLanguage } from '@sue/schema-core'
-import { FormProvider, FormConsumer, Field, useField } from '@sue/schema-view-vue'
-import { observer } from '@sue/schema-view-vue'
-import '@sue/design-spec/reset.css'
-import '@sue/design-web-vue/dist/sue.css'
+import { Form, Input, Button } from '@w-sue/design-web-vue'
+import { createForm, setValidateLanguage } from '@w-sue/schema-core'
+import { FormProvider, FormConsumer, Field, useField } from '@w-sue/schema-view-vue'
+import { observer } from '@w-sue/schema-view-vue'
+import '@w-sue/design-spec/reset.css'
+import '@w-sue/design-web-vue/dist/sue.css'
 
 setValidateLanguage('en')
 

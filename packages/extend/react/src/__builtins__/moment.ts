@@ -1,4 +1,4 @@
-import { isArr, isFn, isEmpty } from '@sue/schema-core-shared'
+import { isArr, isFn, isEmpty } from '@w-sue/schema-core-shared'
 import dayjs, { Dayjs } from 'dayjs'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
 import weekday from 'dayjs/plugin/weekday'

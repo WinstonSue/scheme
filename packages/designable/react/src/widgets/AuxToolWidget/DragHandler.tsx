@@ -1,9 +1,9 @@
 import React from 'react'
 import { TreeNode } from '@designable/core'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { IconWidget } from '../IconWidget'
 import { useDesigner, usePrefix } from '../../hooks'
-import { Button } from '@sue/design-web-react'
+import { Button } from '@w-sue/design-web-react'
 
 export interface IDragHandlerProps {
   node: TreeNode

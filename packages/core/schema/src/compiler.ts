@@ -5,9 +5,9 @@ import {
   isStr,
   reduce,
   FormPath,
-} from '@sue/schema-core-shared'
-import { IGeneralFieldState } from '@sue/schema-core-engine'
-import { untracked, hasCollected } from '@sue/schema-core-reactive'
+} from '@w-sue/schema-core-shared'
+import { IGeneralFieldState } from '@w-sue/schema-core-engine'
+import { untracked, hasCollected } from '@w-sue/schema-core-reactive'
 import {
   traverse,
   traverseSchema,
@@ -16,36 +16,58 @@ import {
   patchStateFormSchema,
 } from './shared'
 import type { ISchema } from './types'
+import {
+  CompileError,
+  safeCompile,
+  unsafeCompile,
+} from './safe-compiler'
 
 const ExpRE = /^\s*\{\{([\s\S]*)\}\}\s*$/
+
+type Compiler = (expression: string, scope: any) => any
+
+let compileErrorHandler: ((error: Error, expression: string) => void) | undefined
+
+const wrapCompiler = (compiler: Compiler): Compiler => {
+  return (expression: string, scope = {}) => {
+    try {
+      return compiler(expression, scope)
+    } catch (error: any) {
+      const wrapped =
+        error instanceof CompileError
+          ? error
+          : new CompileError(error?.message || 'Expression compile failed', expression)
+      compileErrorHandler?.(wrapped, expression)
+      if (Registry.silent) return undefined
+      throw wrapped
+    }
+  }
+}
+
 const Registry = {
   silent: false,
-  compile(expression: string, scope = {}) {
-    if (Registry.silent) {
-      try {
-        return new Function('$root', `with($root) { return (${expression}); }`)(
-          scope
-        )
-      } catch {}
-    } else {
-      return new Function('$root', `with($root) { return (${expression}); }`)(
-        scope
-      )
-    }
-  },
+  compile: wrapCompiler(safeCompile),
 }
 
 export const silent = (value = true) => {
   Registry.silent = !!value
 }
 
-export const registerCompiler = (
-  compiler: (expression: string, scope: any) => any
+export const setCompileErrorHandler = (
+  handler?: (error: Error, expression: string) => void
 ) => {
-  if (isFn(compiler)) {
-    Registry.compile = compiler
-  }
+  compileErrorHandler = handler
 }
+
+export const registerCompiler = (
+  compiler?: Compiler | null
+) => {
+  Registry.compile = wrapCompiler(isFn(compiler) ? compiler : safeCompile)
+}
+
+export const unsafeCompiler = wrapCompiler(unsafeCompile)
+
+export { CompileError, safeCompile, unsafeCompile }
 
 export const shallowCompile = <Source = any, Scope = any>(
   source: Source,
@@ -80,6 +102,13 @@ export const compile = <Source = any, Scope = any>(
       const results = reduce(
         source,
         (buf, value, key) => {
+          if (
+            key === '__proto__' ||
+            key === 'prototype' ||
+            key === 'constructor'
+          ) {
+            return buf
+          }
           buf[key] = compile(value)
           return buf
         },

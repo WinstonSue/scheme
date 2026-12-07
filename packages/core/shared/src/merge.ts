@@ -97,6 +97,13 @@ function mergeObject(target: any, source: any, options: Options) {
     })
   }
   getKeys(source).forEach(function (key) {
+    if (
+      key === '__proto__' ||
+      key === 'prototype' ||
+      key === 'constructor'
+    ) {
+      return
+    }
     /* istanbul ignore next */
     if (propertyIsUnsafe(target, key)) {
       return
@@ -230,3 +237,18 @@ export const lazyMerge = <T extends object | Function>(
 }
 
 export const merge = deepmerge
+
+export const assign = <T extends object>(target: T, source: any): T => {
+  if (!target || !source) return target
+  getKeys(source).forEach((key) => {
+    if (
+      key === '__proto__' ||
+      key === 'prototype' ||
+      key === 'constructor'
+    ) {
+      return
+    }
+    target[key] = source[key]
+  })
+  return target
+}

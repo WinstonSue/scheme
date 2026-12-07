@@ -7,7 +7,7 @@
 ## 签名
 
 ```ts
-import { Field, GeneralField } from '@sue/schema-core'
+import { Field, GeneralField } from '@w-sue/schema-core'
 
 type IStateMapper<Props> =
   | {

@@ -1,7 +1,7 @@
 import React, { Fragment, useState } from 'react'
-import { observer } from '@sue/schema-view-react'
-import { Tabs } from '@sue/design-web-react'
-import { TabsProps } from '@sue/design-web-react'
+import { observer } from '@w-sue/schema-view-react'
+import { Tabs } from '@w-sue/design-web-react'
+import { TabsProps } from '@w-sue/design-web-react'
 import { TreeNode, createBehavior, createResource } from '@designable/core'
 import {
   useNodeIdProps,

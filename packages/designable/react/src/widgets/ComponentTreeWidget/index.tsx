@@ -3,7 +3,7 @@ import { useTree, usePrefix, useDesigner, useComponents } from '../../hooks'
 import { TreeNodeContext, DesignerComponentsContext } from '../../context'
 import { IDesignerComponents } from '../../types'
 import { TreeNode, GlobalRegistry } from '@designable/core'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import cls from 'classnames'
 import './styles.less'
 

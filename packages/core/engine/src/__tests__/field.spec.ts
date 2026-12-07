@@ -1,4 +1,4 @@
-import { autorun, batch, observable } from '@sue/schema-core-reactive'
+import { autorun, batch, observable } from '@w-sue/schema-core-reactive'
 import { createForm, onFieldReact, isField } from '../'
 import { DataField } from '../types'
 import { attach, sleep } from './shared'
@@ -2448,4 +2448,54 @@ test('validatePattern and validateDisplay', async () => {
   expect(field1.selfErrors.length).toBe(0)
   expect(field2.selfErrors.length).toBe(1)
   expect(field3.selfErrors.length).toBe(1)
+})
+
+test('updateFieldProps keeps user value and interaction state', () => {
+  const form = attach(createForm())
+  const field = attach(
+    form.createField({
+      name: 'aa',
+      title: 'old',
+      component: ['Input', { size: 'small' }],
+    })
+  )
+  field.onInput('user')
+  const identity = field
+  const updated = form.createField({
+    name: 'aa',
+    title: 'new',
+    component: ['Select', { size: 'large' }],
+    display: 'hidden',
+  })
+  expect(updated).toBe(identity)
+  expect(updated.value).toEqual('user')
+  expect(updated.title).toEqual('new')
+  expect(updated.componentType).toEqual('Select')
+  expect(updated.display).toEqual('hidden')
+  expect(updated.selfModified).toBeTruthy()
+})
+
+test('empty string and zero are kept as field values', () => {
+  const form = attach(
+    createForm({
+      values: {
+        zero: 0,
+        empty: '',
+      },
+    })
+  )
+  const zero = attach(
+    form.createField({
+      name: 'zero',
+      initialValue: 1,
+    })
+  )
+  const empty = attach(
+    form.createField({
+      name: 'empty',
+      initialValue: 'fallback',
+    })
+  )
+  expect(zero.value).toEqual(0)
+  expect(empty.value).toEqual('')
 })

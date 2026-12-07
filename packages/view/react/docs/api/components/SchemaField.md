@@ -59,9 +59,9 @@ ISchema Reference [ISchema](/api/shared/schema#ischema)
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-react'
-import { Input, Select } from '@sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { Input, Select } from '@w-sue/design-web-react'
 
 const form = createForm()
 
@@ -98,9 +98,9 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-react'
-import { Input, Select } from '@sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { Input, Select } from '@w-sue/design-web-react'
 
 const form = createForm()
 
@@ -146,9 +146,9 @@ Reference Slot
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-react'
-import { Input, Tag } from '@sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { Input, Tag } from '@w-sue/design-web-react'
 import { CheckCircleTwoTone, CloseCircleOutlined } from '../icons'
 
 const form = createForm()
@@ -213,9 +213,9 @@ Reference Slot
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-react'
-import { Rate } from '@sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { Rate } from '@w-sue/design-web-react'
 import { DollarOutlined } from '../icons'
 
 const form = createForm()

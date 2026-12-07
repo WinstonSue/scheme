@@ -2,7 +2,7 @@
 
 ## 描述
 
-@sue/schema-react 的所有 React Context，方便用户做更复杂的个性化定制，我们可以通过 useContext 来消费这些上下文
+@w-sue/schema-view-react 的所有 React Context，方便用户做更复杂的个性化定制，我们可以通过 useContext 来消费这些上下文
 
 ## FormContext
 
@@ -13,7 +13,7 @@ Form 上下文，可以获取当前 Form 实例
 #### 签名
 
 ```ts
-import { Form } from '@sue/schema-core'
+import { Form } from '@w-sue/schema-core'
 
 const FormContext = createContext<Form>(null)
 ```
@@ -27,7 +27,7 @@ const FormContext = createContext<Form>(null)
 #### 签名
 
 ```ts
-import { GeneralField } from '@sue/schema-core'
+import { GeneralField } from '@w-sue/schema-core'
 
 const FieldContext = createContext<GeneralField>(null)
 ```

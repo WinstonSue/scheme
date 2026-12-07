@@ -15,10 +15,10 @@ import {
   Editable,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
-import { Button, Alert } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { Button, Alert } from '@w-sue/design-web-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -159,9 +159,9 @@ import {
   Editable,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -312,10 +312,10 @@ import {
   Switch,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm, onFieldChange, onFieldReact } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
-import { Button } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { createForm, onFieldChange, onFieldReact } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -469,9 +469,9 @@ import {
   Switch,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -662,10 +662,10 @@ import {
   ArrayTable,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
-import { message } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { message } from '@w-sue/design-web-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -807,10 +807,10 @@ import {
   ArrayTable,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm, onFieldMount } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
-import { message } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { createForm, onFieldMount } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { message } from '@w-sue/design-web-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -963,19 +963,19 @@ export default () => {
 | onMoveUp   | `(index: number) => void` | 向上移动方法 |        |
 | onMoveDown | `(index: number) => void` | 向下移动方法 |        |
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### ArrayTable.Column
 
 > 表格列
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### ArrayTable.SortHandle
 
 > 拖拽手柄
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### ArrayTable.Addition
 
@@ -989,7 +989,7 @@ export default () => {
 | method       | `'push' \| 'unshift'` | 添加方式 | `'push'` |
 | defaultValue | `any`                 | 默认值   |          |
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 注意：title 属性可以接收 Field 模型中的 title 映射，也就是在 Field 上传 title 也是生效的
 
@@ -1003,7 +1003,7 @@ export default () => {
 | ------ | --------- | ---- | ------ |
 | title  | ReactText | 文案 |        |
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 注意：title 属性可以接收 Field 模型中的 title 映射，也就是在 Field 上传 title 也是生效的
 
@@ -1017,7 +1017,7 @@ export default () => {
 | ------ | --------- | ---- | ------ |
 | title  | ReactText | 文案 |        |
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 注意：title 属性可以接收 Field 模型中的 title 映射，也就是在 Field 上传 title 也是生效的
 
@@ -1031,7 +1031,7 @@ export default () => {
 | ------ | --------- | ---- | ------ |
 | title  | ReactText | 文案 |        |
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 注意：title 属性可以接收 Field 模型中的 title 映射，也就是在 Field 上传 title 也是生效的
 
@@ -1045,7 +1045,7 @@ export default () => {
 | ------ | --------- | ---- | ------ |
 | title  | ReactText | 文案 |        |
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 注意：title 属性可以接收 Field 模型中的 title 映射，也就是在 Field 上传 title 也是生效的
 

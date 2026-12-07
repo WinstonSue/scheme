@@ -1,5 +1,5 @@
 import { GlobalRegistry } from '@designable/core'
-import { ISchema } from '@sue/schema-view-react'
+import { ISchema } from '@w-sue/schema-view-react'
 
 export const Slider: ISchema = {
   type: 'object',
@@ -32,12 +32,12 @@ export const Slider: ISchema = {
       'x-decorator': 'FormItem',
       'x-component': 'Switch',
     },
-    tooltipVisible: {
+    'tooltip.open': {
       type: 'boolean',
       'x-decorator': 'FormItem',
       'x-component': 'Switch',
     },
-    tooltipPlacement: {
+    'tooltip.placement': {
       'x-decorator': 'FormItem',
       'x-component': 'ValueInput',
       'x-component-props': {

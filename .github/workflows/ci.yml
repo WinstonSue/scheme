@@ -1,0 +1,113 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      registry:
+        description: Package registry to publish to
+        type: choice
+        default: npm
+        options:
+          - npm
+          - aliyun
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19'
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test:unit
+      - name: Coverage
+        run: pnpm test:coverage
+      - name: Build packages
+        run: pnpm build:packages
+      - name: Pack check
+        run: pnpm pack:check
+      - name: Install consumer browser
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Consumer fixtures
+        run: pnpm consumer-check
+      - name: Build apps
+        run: pnpm build:apps
+      - name: Sue Design archive consumers
+        run: pnpm test:sue-design
+      - name: Pack settings candidates
+        run: node scripts/pack-settings.cjs settings-artifacts
+      - name: Upload settings candidates
+        uses: actions/upload-artifact@v4
+        with:
+          name: schema-settings-${{ github.sha }}
+          path: settings-artifacts/
+      - name: Build docs
+        run: pnpm build:docs
+      - name: E2E
+        run: pnpm test:e2e
+
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.registry == 'npm'
+    needs: quality
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '20.19'
+          package-manager-cache: false
+          registry-url: https://registry.npmjs.org/
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Build packages
+        run: pnpm build:packages
+      - name: Publish Schema to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPMJS_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::The NPMJS_TOKEN Actions secret is unavailable to this repository."
+            exit 1
+          fi
+          node scripts/publish-ci.cjs npm
+
+  release_designable:
+    if: github.event_name == 'workflow_dispatch' && inputs.registry == 'aliyun'
+    needs: quality
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19'
+          cache: pnpm
+          registry-url: https://packages.aliyun.com/69f800449b7ce0afb00bda0e/npm/npm-registry/
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Build packages
+        run: pnpm build:packages
+      - name: Publish Designable to Aliyun
+        run: node scripts/publish-ci.cjs aliyun
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

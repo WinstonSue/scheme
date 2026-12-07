@@ -1,5 +1,5 @@
-import { FormPath, isFn, toArr } from '@sue/schema-core-shared'
-import { autorun, reaction, batch } from '@sue/schema-core-reactive'
+import { FormPath, isFn, toArr } from '@w-sue/schema-core-shared'
+import { autorun, reaction, batch } from '@w-sue/schema-core-reactive'
 import { Form } from '../models'
 import {
   LifeCycleTypes,

@@ -1,5 +1,5 @@
-import { isObjectField, Form, ObjectField } from '@sue/schema-core-engine'
-import type { GeneralField } from '@sue/schema-core-engine'
+import { isObjectField, Form, ObjectField } from '@w-sue/schema-core-engine'
+import type { GeneralField } from '@w-sue/schema-core-engine'
 import { useField } from './useField'
 import { useForm } from './useForm'
 

@@ -8,7 +8,7 @@ But the original intention of the Schema2 project is to reduce everyone's learni
 
 ## Kernel Difference
 
-> This mainly refers to the difference between @sue/schema-core
+> This mainly refers to the difference between @w-sue/schema-core
 
 Because Schema1.x users mainly use setFieldState/setFormState and getFieldState/getFormState when using the core APIs, these APIs are retained in V2, but the internal model properties are semantically different. The differences are as follows:
 
@@ -79,7 +79,7 @@ Because Schema1.x users mainly use setFieldState/setFormState and getFieldState/
 **createFormActions/createAsyncFormActions**
 
 - V1 Create a Form operator, you can call the setFieldState/setFormState method.
-- V2 is removed, and the operation status of the Form instance created by createForm in @sue/schema-core is used uniformly.
+- V2 is removed, and the operation status of the Form instance created by createForm in @w-sue/schema-core is used uniformly.
 
 **Form**
 
@@ -169,7 +169,7 @@ Because Schema1.x users mainly use setFieldState/setFormState and getFieldState/
 **FormEffectHooks**
 
 - V1 RxJS lifecycle hook
-- V2 Remove, export from @sue/schema-core uniformly, and will not return RxJS Observable object
+- V2 Remove, export from @w-sue/schema-core uniformly, and will not return RxJS Observable object
 
 **effects**
 
@@ -226,8 +226,8 @@ In Schema 1.x, we mainly use @sue/schema-extend-react and @sue/schema-extend-rea
 
 In V2, we have the following changes:
 
-- @sue/schema-extend-react and @sue/schema-extend-react-components were merged into @sue/schema-extend-react, and the directory structure was changed to that of a pure component library.
+- @sue/schema-extend-react and @sue/schema-extend-react-components were merged into @w-sue/schema-extend-react, and the directory structure was changed to that of a pure component library.
 
-- The internal API of @sue/schema-react @sue/schema-core will no longer be exported.
+- The internal API of @w-sue/schema-view-react @w-sue/schema-core will no longer be exported.
 - Almost all components have been rewritten and cannot be smoothly upgraded.
 - Remove styled-components.

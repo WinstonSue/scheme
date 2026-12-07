@@ -3,16 +3,16 @@ import { TreeNode } from '@designable/core'
 import { useHover, useSelection, usePrefix } from '../../hooks'
 import { IconWidget } from '../IconWidget'
 import { NodeTitleWidget } from '../NodeTitleWidget'
-import { Button } from '@sue/design-web-react'
-import { observer } from '@sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
+import { observer } from '@w-sue/schema-view-react'
 
-const useMouseHover = <T extends { current: HTMLElement }>(
-  ref: T,
+const useMouseHover = (
+  ref: React.RefObject<HTMLElement | null>,
   enter?: () => void,
   leave?: () => void
 ) => {
   useEffect(() => {
-    let timer = null
+    let timer: ReturnType<typeof setTimeout> | undefined
     let unmounted = false
     const onMouseOver = (e: MouseEvent) => {
       const target: HTMLElement = e.target as any
@@ -30,6 +30,7 @@ const useMouseHover = <T extends { current: HTMLElement }>(
     document.addEventListener('mouseover', onMouseOver)
     return () => {
       unmounted = true
+      clearTimeout(timer)
       document.removeEventListener('mouseover', onMouseOver)
     }
   }, [])

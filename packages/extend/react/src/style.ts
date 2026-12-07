@@ -1,5 +1,5 @@
 // auto generated code
-import '@sue/design-spec/reset.css'
+import '@w-sue/design-spec/reset.css'
 import './array-base/style.less'
 import './array-cards/style.less'
 import './array-collapse/style.less'

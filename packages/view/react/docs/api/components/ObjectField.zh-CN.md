@@ -6,7 +6,7 @@ order: 2
 
 ## 描述
 
-作为@sue/schema-core 的 createObjectField React 实现，它是专门用于将 ViewModel 与输入控件做绑定的桥接组件，ObjectField 组件属性参考IFieldFactoryProps
+作为@w-sue/schema-core 的 createObjectField React 实现，它是专门用于将 ViewModel 与输入控件做绑定的桥接组件，ObjectField 组件属性参考IFieldFactoryProps
 
 <Alert>
 我们在使用 ObjectField 组件的时候，一定要记得传name属性。同时要使用render props形式来组织子组件
@@ -22,15 +22,15 @@ type ObjectField = React.FC<React.PropsWithChildren<IFieldFactoryProps>>
 
 ```tsx
 import React from 'react'
-import { createForm, ObjectField as ObjectFieldType } from '@sue/schema-core'
+import { createForm, ObjectField as ObjectFieldType } from '@w-sue/schema-core'
 import {
   FormProvider,
   Field,
   ObjectField,
   useField,
   observer,
-} from '@sue/schema-react'
-import { Input, Button, Space } from '@sue/design-web-react'
+} from '@w-sue/schema-view-react'
+import { Input, Button, Space } from '@w-sue/design-web-react'
 
 const form = createForm()
 
@@ -88,9 +88,9 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, Field, ObjectField } from '@sue/schema-react'
-import { Input, Button, Space } from '@sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, Field, ObjectField } from '@w-sue/schema-view-react'
+import { Input, Button, Space } from '@w-sue/design-web-react'
 
 const form = createForm()
 

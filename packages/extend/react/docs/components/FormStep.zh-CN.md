@@ -8,10 +8,10 @@
 
 ```tsx
 import React from 'react'
-import { FormStep, FormItem, Input, FormButtonGroup } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, FormConsumer, createSchemaField } from '@sue/schema-view-react'
-import { Button } from '@sue/design-web-react'
+import { FormStep, FormItem, Input, FormButtonGroup } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, FormConsumer, createSchemaField } from '@w-sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -107,10 +107,10 @@ export default () => {
 
 ```tsx
 import React from 'react'
-import { FormStep, FormItem, Input, FormButtonGroup } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, FormConsumer, createSchemaField } from '@sue/schema-view-react'
-import { Button } from '@sue/design-web-react'
+import { FormStep, FormItem, Input, FormButtonGroup } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, FormConsumer, createSchemaField } from '@w-sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -233,16 +233,16 @@ export default () => {
 | -------- | --------- | -------------------------------------------------- | ------ |
 | formStep | IFormStep | 传入通过 createFormStep/useFormStep 创建出来的模型 |        |
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### FormStep.StepPane
 
-其余 API 参考 `@sue/design-web-react` 对应组件 Steps.Step 属性
+其余 API 参考 `@w-sue/design-web-react` 对应组件 Steps.Step 属性
 
 ### FormStep.createFormStep
 
 ```ts pure
-import { Form } from '@sue/schema-core'
+import { Form } from '@w-sue/schema-core'
 
 interface createFormStep {
   (current?: number): IFormStep

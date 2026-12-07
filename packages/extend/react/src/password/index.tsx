@@ -1,6 +1,6 @@
 import React from 'react'
-import { connect, mapReadPretty } from '@sue/schema-view-react'
-import { Input } from '@sue/design-web-react'
+import { connect, mapReadPretty } from '@w-sue/schema-view-react'
+import { Input } from '@w-sue/design-web-react'
 import { PasswordProps } from '../sue-types'
 import { PasswordStrength } from './PasswordStrength'
 import { PreviewText } from '../preview-text'

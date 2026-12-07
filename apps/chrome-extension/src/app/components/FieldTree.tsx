@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import styled from 'styled-components'
-import { FormPath, isObj } from '@sue/schema-core-shared'
+import { FormPath, isObj } from '@w-sue/schema-core-shared'
 import { Treebeard, decorators } from 'react-treebeard'
 import * as filters from './filter'
 import SearchBox from './SearchBox'

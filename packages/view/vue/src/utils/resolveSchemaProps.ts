@@ -1,4 +1,4 @@
-import { paramCase } from '@sue/schema-core-shared'
+import { paramCase } from '@w-sue/schema-core-shared'
 
 export const resolveSchemaProps = (props: Record<string, any>) => {
   const newProps = {}

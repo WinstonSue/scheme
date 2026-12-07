@@ -34,7 +34,7 @@ footer: Proprietary | Copyright © 2019-present<br />Powered by self
 ## 安装
 
 ```bash
-$ npm install --save @sue/schema-core
+$ npm install --save @w-sue/schema-core
 
 ```
 
@@ -42,7 +42,7 @@ $ npm install --save @sue/schema-core
 
 > 以下案例是一步步教您从零实现一个表单
 >
-> @sue/schema-core 给您带来了以下几个能力：
+> @w-sue/schema-core 给您带来了以下几个能力：
 >
 > 1. 响应式计算能力
 > 2. 校验能力、校验国际化能力
@@ -55,8 +55,8 @@ $ npm install --save @sue/schema-core
  * defaultShowCode: true
  */
 import React, { createContext, useMemo, useContext, useEffect } from 'react'
-import { createForm, setValidateLanguage } from '@sue/schema-core'
-import { observer } from '@sue/schema-view-react'
+import { createForm, setValidateLanguage } from '@w-sue/schema-core'
+import { observer } from '@w-sue/schema-view-react'
 
 //创建上下文，方便Field消费
 const FormContext = createContext()
@@ -152,7 +152,7 @@ const FormConsumer = observer((props) => {
 })
 
 /*
- * 以上逻辑都已经在 @sue/schema-react 或 @sue/schema-vue 中实现，实际使用无需重复编写
+ * 以上逻辑都已经在 @w-sue/schema-view-react 或 @w-sue/schema-view-vue 中实现，实际使用无需重复编写
  */
 
 //切换内置校验国际化文案为英文

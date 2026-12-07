@@ -1,7 +1,6 @@
-// @ts-nocheck
 import { defineComponent, PropType } from 'vue'
-import { Form as FormType, ObjectField, IFormFeedback } from '@sue/schema-core'
-import { useParentForm, FormProvider } from '@sue/schema-view-vue'
+import { Form as FormType, ObjectField, IFormFeedback } from '@w-sue/schema-core'
+import { useParentForm, FormProvider } from '@w-sue/schema-view-vue'
 import { FormLayout, IFormLayoutProps } from '../form-layout'
 import { PreviewText } from '../preview-text'
 
@@ -59,7 +58,7 @@ export const Form = defineComponent({
       }
 
       return (
-        <PreviewText.Placeholder value={previewTextPlaceholder}>
+        <PreviewText.Placeholder value={previewTextPlaceholder as any}>
           <FormLayout {...(layoutProps as any)}>
             {previewTextPlaceholder !== undefined ? (
               <component is={component} onSubmit={handleSubmit}>

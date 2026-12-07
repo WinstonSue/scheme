@@ -1,6 +1,6 @@
 # Introduction
 
-The core idea of @sue/schema-reactive is to refer to [Mobx](https://mobx.js.org/), so why reinvent the wheel?
+The core idea of @w-sue/schema-core-reactive is to refer to [Mobx](https://mobx.js.org/), so why reinvent the wheel?
 
 There are four main reasons:
 

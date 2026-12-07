@@ -9,9 +9,9 @@ import {
   FormPatternTypes,
   FieldDisplayTypes,
   FieldValidator,
-} from '@sue/schema-core'
-import type { FormPathPattern } from '@sue/schema-core-shared'
-import type { ISchema, Schema, SchemaKey } from '@sue/schema-core-schema'
+} from '@w-sue/schema-core'
+import type { FormPathPattern } from '@w-sue/schema-core-shared'
+import type { ISchema, Schema, SchemaKey } from '@w-sue/schema-core-schema'
 
 class Helper<Props> {
   Return = defineComponent({} as { props: Record<keyof Props, any> })

@@ -21,13 +21,13 @@ type ExpressionScope = React.FC<React.PropsWithChildren<IExpressionScopeProps>>
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
+import { createForm } from '@w-sue/schema-core'
 import {
   FormProvider,
   createSchemaField,
   ExpressionScope,
-} from '@sue/schema-react'
-import { Input } from '@sue/design-web-react'
+} from '@w-sue/schema-view-react'
+import { Input } from '@w-sue/design-web-react'
 
 const form = createForm()
 

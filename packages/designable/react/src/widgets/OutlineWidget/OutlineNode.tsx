@@ -6,8 +6,8 @@ import {
   DragMoveEvent,
 } from '@designable/core'
 import { isFn } from '@designable/shared'
-import { autorun } from '@sue/schema-core-reactive'
-import { observer } from '@sue/schema-view-react'
+import { autorun } from '@w-sue/schema-core-reactive'
+import { observer } from '@w-sue/schema-view-react'
 import {
   usePrefix,
   useCursor,

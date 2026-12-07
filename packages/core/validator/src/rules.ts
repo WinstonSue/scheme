@@ -10,7 +10,7 @@ import {
   isNum,
   isEqual,
   each,
-} from '@sue/schema-core-shared'
+} from '@w-sue/schema-core-shared'
 import { getValidateFormats } from './registry'
 import { IRegistryRules } from './types'
 
@@ -127,18 +127,17 @@ const RULES: IRegistryRules = {
     return Number(value) % Number(rule.multipleOf) !== 0 ? rule.message : ''
   },
   uniqueItems(value, rule) {
+    if (rule.uniqueItems === false) return ''
     if (isValidateEmpty(value)) return ''
-    value = toArr(value)
-    return value.some((item: any, index: number) => {
-      for (let i = 0; i < value.length; i++) {
-        if (i !== index && !isEqual(value[i], item)) {
-          return false
-        }
+    const items = toArr(value)
+    const seen: any[] = []
+    for (let i = 0; i < items.length; i++) {
+      if (seen.some((item) => isEqual(item, items[i]))) {
+        return rule.message
       }
-      return true
-    })
-      ? ''
-      : rule.message
+      seen.push(items[i])
+    }
+    return ''
   },
   maxProperties(value, rule) {
     if (isValidateEmpty(value)) return ''

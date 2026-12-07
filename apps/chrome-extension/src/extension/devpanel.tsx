@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import App from '../app'
 
 const backgroundPageConnection = chrome.runtime.connect({
-  name: '@sue/schema-devtools-panel-script',
+  name: '@w-sue/schema-devtools-panel-script',
 })
 
 backgroundPageConnection.postMessage({

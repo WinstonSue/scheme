@@ -1,5 +1,5 @@
 import React from 'react'
-import { Space as AntdSpace, SpaceProps } from '@sue/design-web-react'
+import { Space as AntdSpace, SpaceProps } from '@w-sue/design-web-react'
 import { useFormLayout } from '../form-layout'
 
 export const Space: React.FC<React.PropsWithChildren<SpaceProps>> = (props) => {

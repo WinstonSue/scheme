@@ -5,9 +5,9 @@
  * 4. 吸底布局
  */
 import React, { useRef, useLayoutEffect, useState } from 'react'
-import { ReactFC } from '@sue/schema-view-react'
-import { Space } from '@sue/design-web-react'
-import { SpaceProps } from '@sue/design-web-react'
+import { ReactFC } from '@w-sue/schema-view-react'
+import { Space } from '@w-sue/design-web-react'
+import { SpaceProps } from '@w-sue/design-web-react'
 import { BaseItem, IFormItemProps } from '../form-item'
 import { usePrefixCls } from '../__builtins__'
 import StickyBox from 'react-sticky-box'

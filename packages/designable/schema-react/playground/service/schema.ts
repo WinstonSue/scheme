@@ -3,7 +3,7 @@ import {
   transformToSchema,
   transformToTreeNode,
 } from '@designable/schema-transformer'
-import { message } from '@sue/design-web-react'
+import { message } from '@w-sue/design-web-react'
 
 export const saveSchema = (designer: Engine) => {
   localStorage.setItem(

@@ -4,7 +4,7 @@ Schema2.x 已经放弃了给表单组件和字段组件支持受控模式，因�
 
 所以 Schema 就不再支持受控模式了，但是如果我们硬要实现普通 React 受控，还是可以支持的，只不过只能实现值受控，不能实现字段级受控，也就是我们使用的 Field 组件，属性只会在初次渲染时生效，未来属性发生任何变化都不会自动更新，想要自动更新，除非重新创建 Form 实例(显然这样会丢失所有之前维护好的状态)。
 
-所以，我们更加推荐的是使用@sue/schema-reactive 实现响应式受控，既能实现值受控，也能实现字段级受控
+所以，我们更加推荐的是使用@w-sue/schema-core-reactive 实现响应式受控，既能实现值受控，也能实现字段级受控
 
 ## 值受控
 
@@ -12,9 +12,9 @@ Schema2.x 已经放弃了给表单组件和字段组件支持受控模式，因�
 
 ```tsx
 import React, { useMemo, useState, useEffect, useRef } from 'react'
-import { createForm, onFormValuesChange } from '@sue/schema-core'
-import { createSchemaField } from '@sue/schema-react'
-import { Form, FormItem, Input } from '@sue/schema-extend-react'
+import { createForm, onFormValuesChange } from '@w-sue/schema-core'
+import { createSchemaField } from '@w-sue/schema-view-react'
+import { Form, FormItem, Input } from '@w-sue/schema-extend-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -85,15 +85,15 @@ export default () => {
 
 ## 响应式值受控
 
-响应式受控主要是使用@sue/schema-reactive实现响应式更新，我们可以轻松实现双向绑定，同时性能完爆普通受控更新
+响应式受控主要是使用@w-sue/schema-reactive实现响应式更新，我们可以轻松实现双向绑定，同时性能完爆普通受控更新
 
 ```tsx
 import React, { useMemo, useRef } from 'react'
-import { createForm } from '@sue/schema-core'
-import { createSchemaField } from '@sue/schema-react'
-import { Form, FormItem, Input } from '@sue/schema-extend-react'
-import { observable } from '@sue/schema-reactive'
-import { observer } from '@sue/schema-view-react'
+import { createForm } from '@w-sue/schema-core'
+import { createSchemaField } from '@w-sue/schema-view-react'
+import { Form, FormItem, Input } from '@w-sue/schema-extend-react'
+import { observable } from '@w-sue/schema-core-reactive'
+import { observer } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -166,10 +166,10 @@ export default () => {
 
 ```tsx
 import React, { useMemo, useState } from 'react'
-import { createForm } from '@sue/schema-core'
-import { createSchemaField } from '@sue/schema-react'
-import { Form, FormItem, Input, Select } from '@sue/schema-extend-react'
-import { Button, Space } from '@sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { createSchemaField } from '@w-sue/schema-view-react'
+import { Form, FormItem, Input, Select } from '@w-sue/schema-extend-react'
+import { Button, Space } from '@w-sue/design-web-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -251,9 +251,9 @@ export default () => {
 
 ```tsx
 import React, { useMemo, useRef } from 'react'
-import { createForm } from '@sue/schema-core'
-import { createSchemaField, observer } from '@sue/schema-react'
-import { Form, FormItem, Input, Select } from '@sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { createSchemaField, observer } from '@w-sue/schema-view-react'
+import { Form, FormItem, Input, Select } from '@w-sue/schema-extend-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -348,15 +348,15 @@ export default App
 
 ```tsx
 import React, { useMemo, useState, useEffect } from 'react'
-import { createForm } from '@sue/schema-core'
+import { createForm } from '@w-sue/schema-core'
 import {
   createSchemaField,
   RecursionField,
   useForm,
   useField,
   observer,
-} from '@sue/schema-react'
-import { Form, FormItem, Input, Select } from '@sue/schema-extend-react'
+} from '@w-sue/schema-view-react'
+import { Form, FormItem, Input, Select } from '@w-sue/schema-extend-react'
 
 const Custom = observer(() => {
   const field = useField()
@@ -467,15 +467,15 @@ export default App
 
 ### 最佳实践
 
-推荐使用@sue/schema-reactive 实现响应式受控
+推荐使用@w-sue/schema-core-reactive 实现响应式受控
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { createSchemaField } from '@sue/schema-react'
-import { Form, FormItem, Input } from '@sue/schema-extend-react'
-import { observable } from '@sue/schema-reactive'
-import { observer } from '@sue/schema-view-react'
+import { createForm } from '@w-sue/schema-core'
+import { createSchemaField } from '@w-sue/schema-view-react'
+import { Form, FormItem, Input } from '@w-sue/schema-extend-react'
+import { observable } from '@w-sue/schema-core-reactive'
+import { observer } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -532,9 +532,9 @@ export default () => {
 
 ```tsx
 import React, { useState } from 'react'
-import { createForm } from '@sue/schema-core'
-import { createSchemaField } from '@sue/schema-react'
-import { Form, FormItem, Input } from '@sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { createSchemaField } from '@w-sue/schema-view-react'
+import { Form, FormItem, Input } from '@w-sue/schema-extend-react'
 
 const SchemaField = createSchemaField({
   components: {

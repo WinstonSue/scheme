@@ -46,7 +46,7 @@ const send = ({
   const graph = serializeObject(form?.getFormGraph())
   window.postMessage(
     {
-      source: '@sue/schema-devtools-inject-script',
+      source: '@w-sue/schema-devtools-inject-script',
       type,
       id,
       graph:

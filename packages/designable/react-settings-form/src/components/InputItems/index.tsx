@@ -1,4 +1,3 @@
-// @ts-nocheck
 import React, { useContext } from 'react'
 import { usePrefix, IconWidget } from '@designable/react'
 import cls from 'classnames'
@@ -31,19 +30,15 @@ const InputItemsContext = React.createContext<IInputItemsContext>(null)
 
 export const InputItems: React.FC<React.PropsWithChildren<IInputItemsProps>> & {
   Item: React.FC<React.PropsWithChildren<IInputItemProps>>
-} = (props) => {
+} = ({ width = '100%', ...props }) => {
   const prefix = usePrefix('input-items')
   return (
-    <InputItemsContext.Provider value={props}>
+    <InputItemsContext.Provider value={{ ...props, width }}>
       <div className={cls(prefix, props.className)} style={props.style}>
         {props.children}
       </div>
     </InputItemsContext.Provider>
   )
-}
-
-InputItems.defaultProps = {
-  width: '100%',
 }
 
 InputItems.Item = (props) => {

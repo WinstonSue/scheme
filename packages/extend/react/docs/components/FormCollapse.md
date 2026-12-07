@@ -15,10 +15,10 @@ import {
   Input,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
-import { Button } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -120,10 +120,10 @@ import {
   Input,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
-import { Button } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -238,11 +238,11 @@ export default () => {
 | ------------- | ------------- | --------------------------------------------------------------- | ------------- |
 | formCollapse  | IFormCollapse | Pass in the model created by createFormCollapse/useFormCollapse |               |
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API
 
 ### FormCollapse.CollapsePanel
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API
 
 ### FormCollapse.createFormCollapse
 

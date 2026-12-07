@@ -2,8 +2,8 @@ import {
   IValidatorRules,
   Validator,
   ValidatorTriggerType,
-} from '@sue/schema-core-validator'
-import { FormPath } from '@sue/schema-core-shared'
+} from '@w-sue/schema-core-validator'
+import { FormPath } from '@w-sue/schema-core-shared'
 import {
   Form,
   Field,
@@ -291,6 +291,13 @@ export interface IFieldCaches {
   initialValue?: any
   inputting?: boolean
 }
+
+export type FieldValidateStatus =
+  | 'error'
+  | 'warning'
+  | 'success'
+  | 'validating'
+  | ''
 
 export type FieldDisplayTypes = 'none' | 'hidden' | 'visible' | ({} & string)
 

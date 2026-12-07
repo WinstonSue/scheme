@@ -1,6 +1,6 @@
 import React from 'react'
 import format from 'dateformat'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { usePrefix, useWorkbench } from '../../hooks'
 import { TextWidget } from '../TextWidget'
 import cls from 'classnames'

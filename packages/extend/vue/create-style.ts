@@ -10,7 +10,7 @@ glob(
     fs.writeFile(
       path.resolve(__dirname, './src/style.ts'),
       `// auto generated code
-import '@sue/design-spec/reset.css'
+import '@w-sue/design-spec/reset.css'
 ${files
   .map((path) => {
     return `import '${path}'\n`

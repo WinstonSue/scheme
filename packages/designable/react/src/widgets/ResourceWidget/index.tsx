@@ -6,7 +6,7 @@ import {
   IResource,
 } from '@designable/core'
 import { isFn } from '@designable/shared'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { usePrefix } from '../../hooks'
 import { IconWidget } from '../IconWidget'
 import { TextWidget } from '../TextWidget'

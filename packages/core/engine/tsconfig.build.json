@@ -1,10 +1,10 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "rootDir": "./src",
     "outDir": "./lib",
-    "paths": {
-      "@sue/schema-*": ["packages/*", "devtools/*"]
-    },
+    "baseUrl": ".",
+    "paths": {},
     "declaration": true,
     "types": []
   }

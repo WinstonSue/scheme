@@ -1,6 +1,6 @@
-import { connect, mapProps, mapReadPretty } from '@sue/schema-view-react'
-import { Checkbox as AntdCheckbox } from '@sue/design-web-react'
-import { CheckboxProps } from '@sue/design-web-react'
+import { connect, mapProps, mapReadPretty } from '@w-sue/schema-view-react'
+import { Checkbox as AntdCheckbox } from '@w-sue/design-web-react'
+import { CheckboxProps } from '@w-sue/design-web-react'
 import { CheckboxGroupProps } from '../sue-types'
 import { PreviewText } from '../preview-text'
 

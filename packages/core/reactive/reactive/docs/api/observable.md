@@ -23,7 +23,7 @@ interface deep<T extends object> {
 ### Example
 
 ```ts
-import { observable, autorun } from '@sue/schema-reactive'
+import { observable, autorun } from '@w-sue/schema-core-reactive'
 
 const obs = observable({
   aa: {
@@ -55,7 +55,7 @@ interface shallow<T extends object> {
 ### Example
 
 ```ts
-import { observable, autorun } from '@sue/schema-reactive'
+import { observable, autorun } from '@w-sue/schema-core-reactive'
 
 const obs = observable.shallow({
   aa: {
@@ -91,7 +91,7 @@ interface computed {
 ### Example
 
 ```ts
-import { observable, autorun } from '@sue/schema-reactive'
+import { observable, autorun } from '@w-sue/schema-core-reactive'
 
 const obs = observable({
   aa: 11,
@@ -124,7 +124,7 @@ interface ref<T extends object> {
 ### Example
 
 ```ts
-import { observable, autorun } from '@sue/schema-reactive'
+import { observable, autorun } from '@w-sue/schema-core-reactive'
 
 const ref = observable.ref(1)
 
@@ -152,7 +152,7 @@ interface box<T extends object> {
 ### Example
 
 ```ts
-import { observable, autorun } from '@sue/schema-reactive'
+import { observable, autorun } from '@w-sue/schema-core-reactive'
 
 const box = observable.box(1)
 

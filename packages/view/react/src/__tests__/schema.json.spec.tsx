@@ -1,7 +1,7 @@
 import React from 'react'
-import { createForm } from '@sue/schema-core-engine'
+import { createForm } from '@w-sue/schema-core-engine'
 import { FormProvider, createSchemaField } from '../index'
-import { Schema } from '@sue/schema-core-schema'
+import { Schema } from '@w-sue/schema-core-schema'
 import { render } from '@testing-library/react'
 
 const Input = ({ value, onChange }) => {

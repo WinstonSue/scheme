@@ -1,4 +1,4 @@
-import { lazyMerge } from '@sue/schema-core-shared'
+import { lazyMerge } from '@w-sue/schema-core-shared'
 import {
   computed,
   defineComponent,

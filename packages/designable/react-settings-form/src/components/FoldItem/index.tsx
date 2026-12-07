@@ -1,8 +1,7 @@
-// @ts-nocheck
 import React, { Fragment, useRef, useMemo } from 'react'
-import { FormItem, IFormItemProps } from '@sue/schema-extend-react'
-import { useField, observer } from '@sue/schema-view-react'
-import { observable } from '@sue/schema-core-reactive'
+import { FormItem, IFormItemProps } from '@w-sue/schema-extend-react'
+import { useField, observer } from '@w-sue/schema-view-react'
+import { observable } from '@w-sue/schema-core-reactive'
 import { IconWidget, usePrefix } from '@designable/react'
 import cls from 'classnames'
 import './styles.less'
@@ -21,12 +20,13 @@ export const FoldItem: React.FC<React.PropsWithChildren<IFormItemProps>> & {
   )
   const slots = useRef({ base: null, extra: null })
   React.Children.forEach(children, (node) => {
-    if (React.isValidElement(node)) {
-      if (node?.['type']?.['displayName'] === 'FoldItem.Base') {
-        slots.current.base = node['props'].children
+    if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
+      const type = node.type as { displayName?: string }
+      if (type?.displayName === 'FoldItem.Base') {
+        slots.current.base = node.props.children
       }
-      if (node?.['type']?.['displayName'] === 'FoldItem.Extra') {
-        slots.current.extra = node['props'].children
+      if (type?.displayName === 'FoldItem.Extra') {
+        slots.current.extra = node.props.children
       }
     }
   })

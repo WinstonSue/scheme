@@ -14,13 +14,13 @@
 
 <script>
 import { defineComponent } from 'vue'
-import { createForm } from '@sue/schema-core'
+import { createForm } from '@w-sue/schema-core'
 import {
   FormProvider,
   h,
   createSchemaField,
   ExpressionScope,
-} from '@sue/schema-view-vue'
+} from '@w-sue/schema-view-vue'
 
 const Container = defineComponent({
   setup(_props, { slots }) {

@@ -6,9 +6,9 @@
 
 ```tsx
 import React from 'react'
-import { Input, Select, FormItem, FormButtonGroup, Submit } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { Input, Select, FormItem, FormButtonGroup, Submit } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -42,9 +42,9 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { Input, FormItem, FormButtonGroup, Submit } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { Input, FormItem, FormButtonGroup, Submit } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -86,9 +86,9 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { Input, FormItem, FormButtonGroup, Submit } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, Field } from '@sue/schema-view-react'
+import { Input, FormItem, FormButtonGroup, Submit } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, Field } from '@w-sue/schema-view-react'
 
 const form = createForm()
 
@@ -129,9 +129,9 @@ import {
   FormItem,
   NumberPicker,
   Switch,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const Title = (props) => <h3>{props.text}</h3>
 
@@ -378,11 +378,11 @@ export default () => {
 
 ```tsx
 import React, { useState } from 'react'
-import { Input, FormItem, FormLayout } from '@sue/schema-extend-react'
-import { Radio, ConfigProvider } from '@sue/design-web-react'
-import zhCN from '@sue/design-web-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { Input, FormItem, FormLayout } from '@w-sue/schema-extend-react'
+import { Radio, ConfigProvider } from '@w-sue/design-web-react'
+import zhCN from '@w-sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -467,9 +467,9 @@ import {
   FormItem,
   NumberPicker,
   Switch,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const Title = (props) => <h3>{props.text}</h3>
 
@@ -596,9 +596,9 @@ import {
   FormItem,
   NumberPicker,
   Switch,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const Title = (props) => <h3>{props.text}</h3>
 
@@ -727,9 +727,9 @@ import {
   FormLayout,
   NumberPicker,
   Switch,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 import { CheckCircleFilled, LoadingOutlined } from '../__builtins__/icons'
 const Title = (props) => <h3>{props.text}</h3>
 
@@ -1000,9 +1000,9 @@ import {
   FormItem,
   NumberPicker,
   Switch,
-} from '@sue/schema-extend-react'
-import { createForm, onFieldChange } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm, onFieldChange } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const Div = (props) => <div {...props} />
 

@@ -1,4 +1,4 @@
-import { reaction } from '@sue/schema-core-reactive'
+import { reaction } from '@w-sue/schema-core-reactive'
 import { cleanupObjectChildren } from '../shared/internals'
 import type { JSXComponent, IFieldProps, FormPathPattern } from '../types'
 import { Field } from './Field'
@@ -24,11 +24,16 @@ export class ObjectField<
     this.disposers.push(
       reaction(
         () => Object.keys(this.value || {}),
-        (newKeys) => {
-          const filterKeys = this.additionalProperties.filter(
-            (key) => !newKeys.includes(key)
+        (newKeys, oldKeys) => {
+          const previousKeys = Array.isArray(oldKeys) ? oldKeys : []
+          const removedKeys = previousKeys.filter((key) => !newKeys.includes(key))
+          const staleAdditional = this.additionalProperties.filter((key) =>
+            removedKeys.includes(key)
           )
-          cleanupObjectChildren(this, filterKeys)
+          this.additionalProperties = this.additionalProperties.filter((key) =>
+            newKeys.includes(key)
+          )
+          cleanupObjectChildren(this, staleAdditional)
         }
       )
     )
@@ -36,13 +41,18 @@ export class ObjectField<
 
   addProperty = (key: string, value: any) => {
     this.form.setValuesIn(this.path.concat(key), value)
-    this.additionalProperties.push(key)
+    if (!this.additionalProperties.includes(key)) {
+      this.additionalProperties.push(key)
+    }
     return this.onInput(this.value)
   }
 
   removeProperty = (key: string) => {
     this.form.deleteValuesIn(this.path.concat(key))
-    this.additionalProperties.splice(this.additionalProperties.indexOf(key), 1)
+    const index = this.additionalProperties.indexOf(key)
+    if (index >= 0) {
+      this.additionalProperties.splice(index, 1)
+    }
     return this.onInput(this.value)
   }
 

@@ -1,4 +1,4 @@
-import { ISchema } from '@sue/schema-view-react'
+import { ISchema } from '@w-sue/schema-view-react'
 
 export const Radio: ISchema & { Group?: ISchema } = {
   type: 'object',

@@ -1,4 +1,4 @@
-import { observable, define, action } from '@sue/schema-core-reactive'
+import { observable, define, action } from '@w-sue/schema-core-reactive'
 import { Operation } from './Operation'
 import { SelectNodeEvent, UnSelectNodeEvent } from '../events'
 import { TreeNode } from './TreeNode'

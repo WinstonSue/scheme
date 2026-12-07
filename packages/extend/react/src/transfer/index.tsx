@@ -1,6 +1,6 @@
-import { connect, mapProps } from '@sue/schema-view-react'
-import { Transfer as AntdTransfer } from '@sue/design-web-react'
-import { isVoidField } from '@sue/schema-core'
+import { connect, mapProps } from '@w-sue/schema-view-react'
+import { Transfer as AntdTransfer } from '@w-sue/design-web-react'
+import { isVoidField } from '@w-sue/schema-core'
 
 const renderTitle = (item: any) => item.title
 

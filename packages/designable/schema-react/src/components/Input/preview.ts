@@ -1,5 +1,5 @@
 import React from 'react'
-import { Input as SchemaInput } from '@sue/schema-extend-react'
+import { Input as SchemaInput } from '@w-sue/schema-extend-react'
 import { createBehavior, createResource } from '@designable/core'
 import { DnFC } from '@designable/react'
 import { createFieldSchema } from '../Field'
@@ -60,3 +60,19 @@ Input.Resource = createResource(
     ],
   }
 )
+
+Input.Behavior = [...Input.Behavior, ...createBehavior(
+  ...['Search', 'OTP'].map((variant) => ({
+    name: `Input.${variant}`, extends: ['Field'],
+    selector: (node) => node.props['x-component'] === `Input.${variant}`,
+    designerProps: { propsSchema: createFieldSchema(AllSchemas.Input[variant]) },
+    designerLocales: AllLocales[variant === 'OTP' ? 'InputOTP' : 'InputSearch'],
+  }))
+)]
+Input.Resource = [...Input.Resource, ...createResource(
+  ...['Search', 'OTP'].map((variant) => ({
+    icon: 'InputSource', elements: [{ componentName: 'Field', props: {
+      type: 'string', title: `Input ${variant}`, 'x-decorator': 'FormItem', 'x-component': `Input.${variant}`,
+    } }],
+  }))
+)]

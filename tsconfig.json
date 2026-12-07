@@ -4,7 +4,7 @@
     "moduleResolution": "node",
     "jsx": "react",
     "module": "commonjs",
-    "target": "es5",
+    "target": "ES2018",
     "allowJs": false,
     "noUnusedLocals": false,
     "preserveConstEnums": true,
@@ -16,14 +16,38 @@
     "downlevelIteration": true,
     "baseUrl": ".",
     "paths": {
-      "@sue/schema-core-*": ["packages/core/*/src"],
-      "@sue/schema-view-*": ["packages/view/*/src"],
-      "@sue/schema-extend-react": ["packages/extend/react/src"],
-      "@sue/schema-extend-vue": ["packages/extend/vue/src"],
-      "@sue/schema-extend-*": ["packages/extend/*/src"],
-      "@sue/schema-tools-*": ["packages/tools/*/src"],
-      "@sue/schema-*": ["packages/*/src", "devtools/*/src"]
+      "@w-sue/schema-core": [
+        "packages/core/core/src"
+      ],
+      "@w-sue/schema-core-*": [
+        "packages/core/*/src"
+      ],
+      "@w-sue/schema-view-*": [
+        "packages/view/*/src"
+      ],
+      "@w-sue/schema-extend-react": [
+        "packages/extend/react/src"
+      ],
+      "@w-sue/schema-extend-vue": [
+        "packages/extend/vue/src"
+      ],
+      "@w-sue/schema-extend-*": [
+        "packages/extend/*/src"
+      ],
+      "@w-sue/schema-tools-*": [
+        "packages/tools/*/src"
+      ],
+      "@w-sue/schema-*": [
+        "packages/*/src",
+        "devtools/*/src"
+      ],
+      "@w-sue/schema-settings-*": [
+        "packages/settings/*/src"
+      ]
     },
-    "lib": ["ESNext"]
+    "lib": [
+      "ESNext",
+      "DOM"
+    ]
   }
 }

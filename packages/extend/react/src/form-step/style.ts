@@ -1,1 +1,1 @@
-// Component styles are provided by @sue/design-web-*/dist/sue.css
+// Component styles are provided by @w-sue/design-web-*/dist/sue.css

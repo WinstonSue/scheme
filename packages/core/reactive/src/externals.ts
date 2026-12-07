@@ -73,8 +73,8 @@ export const markRaw = <T>(target: T): T => {
 
 export const markObservable = <T>(target: T): T => {
   if (!target) return
-  if (isFn(target)) {
-    target.prototype[OBSERVABLE_TYPE] = true
+  if (isFn(target) && (target as any).prototype) {
+    ;(target as any).prototype[OBSERVABLE_TYPE] = true
   } else {
     target[OBSERVABLE_TYPE] = true
   }

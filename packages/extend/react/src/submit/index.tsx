@@ -1,8 +1,8 @@
 import React from 'react'
-import { Button } from '@sue/design-web-react'
-import { ButtonProps } from '@sue/design-web-react'
-import { IFormFeedback } from '@sue/schema-core'
-import { useParentForm, observer } from '@sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
+import { ButtonProps } from '@w-sue/design-web-react'
+import { IFormFeedback } from '@w-sue/schema-core'
+import { useParentForm, observer } from '@w-sue/schema-view-react'
 
 export interface ISubmitProps extends ButtonProps {
   onClick?: (e: React.MouseEvent<Element, MouseEvent>) => any
@@ -25,7 +25,9 @@ export const Submit: React.FC<React.PropsWithChildren<ISubmitProps>> = observer(
             if (props.onClick(e) === false) return
           }
           if (onSubmit) {
-            form.submit(onSubmit).then(onSubmitSuccess).catch(onSubmitFailed)
+            form.submit(onSubmit).then(onSubmitSuccess).catch((error) => {
+              onSubmitFailed?.(error?.feedbacks ?? error)
+            })
           }
         }}
       >

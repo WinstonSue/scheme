@@ -1,6 +1,6 @@
 import React from 'react'
-import { Button, Space } from '@sue/design-web-react'
-import { observer } from '@sue/schema-view-react'
+import { Button, Space } from '@w-sue/design-web-react'
+import { observer } from '@w-sue/schema-view-react'
 import { WorkbenchTypes } from '@designable/core'
 import { IconWidget } from '../IconWidget'
 import { usePrefix, useWorkbench } from '../../hooks'
@@ -20,6 +20,7 @@ export const ViewToolsWidget: React.FC<IViewToolsWidget> = observer(
       <Space.Compact style={style} className={cls(prefix, className)}>
         {use.includes('DESIGNABLE') && (
           <Button
+            aria-label="Design"
             disabled={workbench.type === 'DESIGNABLE'}
             onClick={() => {
               workbench.type = 'DESIGNABLE'
@@ -31,6 +32,7 @@ export const ViewToolsWidget: React.FC<IViewToolsWidget> = observer(
         )}
         {use.includes('JSONTREE') && (
           <Button
+            aria-label="Schema"
             disabled={workbench.type === 'JSONTREE'}
             onClick={() => {
               workbench.type = 'JSONTREE'
@@ -42,6 +44,7 @@ export const ViewToolsWidget: React.FC<IViewToolsWidget> = observer(
         )}
         {use.includes('MARKUP') && (
           <Button
+            aria-label="Code"
             disabled={workbench.type === 'MARKUP'}
             onClick={() => {
               workbench.type = 'MARKUP'
@@ -53,6 +56,7 @@ export const ViewToolsWidget: React.FC<IViewToolsWidget> = observer(
         )}
         {use.includes('PREVIEW') && (
           <Button
+            aria-label="Preview"
             disabled={workbench.type === 'PREVIEW'}
             onClick={() => {
               workbench.type = 'PREVIEW'

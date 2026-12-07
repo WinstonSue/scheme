@@ -1,5 +1,5 @@
 import { GlobalRegistry } from '@designable/core'
-import { ISchema } from '@sue/schema-view-react'
+import { ISchema } from '@w-sue/schema-view-react'
 
 export const Card: ISchema & { Addition?: ISchema } = {
   type: 'object',

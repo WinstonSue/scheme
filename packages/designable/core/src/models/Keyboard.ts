@@ -1,4 +1,4 @@
-import { observable, define, action } from '@sue/schema-core-reactive'
+import { observable, define, action } from '@w-sue/schema-core-reactive'
 import { KeyCode } from '@designable/shared'
 import { Engine } from './Engine'
 import { Shortcut } from './Shortcut'

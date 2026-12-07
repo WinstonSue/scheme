@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   CopyOutlined,
   DeleteOutlined,
@@ -7,10 +6,10 @@ import {
   PlusOutlined,
   UpOutlined,
 } from '../__builtins__/icons'
-import { ArrayField } from '@sue/schema-core'
-import { Schema, useField, useFieldSchema } from '@sue/schema-view-vue'
-import { clone, isUndef, isValid } from '@sue/schema-core-shared'
-import { Button } from '@sue/design-web-vue'
+import { ArrayField } from '@w-sue/schema-core'
+import { Schema, useField, useFieldSchema } from '@w-sue/schema-view-vue'
+import { clone, isUndef, isValid } from '@w-sue/schema-core-shared'
+import { Button } from '@w-sue/design-web-vue'
 import cls from 'classnames'
 import { defineComponent, provide, inject, ref, PropType, InjectionKey } from 'vue'
 import { usePrefixCls } from '../__builtins__'

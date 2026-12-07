@@ -1,9 +1,11 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "rootDir": "./src",
     "outDir": "./lib",
     "baseUrl": ".",
-    "declaration": true
+    "paths": {},
+    "declaration": true,
+    "skipLibCheck": true
   }
 }
-

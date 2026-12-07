@@ -25,8 +25,8 @@ footer: Proprietary | Copyright © 2019-present<br />Powered by self
 ## Installation
 
 ```bash
-$ npm install --save @sue/design-web-react @sue/design-spec
-$ npm install --save @sue/schema-core @sue/schema-view-react @sue/schema-extend-react
+$ npm install --save @w-sue/design-web-react @w-sue/design-spec
+$ npm install --save @w-sue/schema-core @w-sue/schema-view-react @w-sue/schema-extend-react
 
 ```
 
@@ -37,9 +37,9 @@ $ npm install --save @sue/schema-core @sue/schema-view-react @sue/schema-extend-
  * defaultShowCode: true
  */
 import React from 'react'
-import { NumberPicker, FormItem, Space } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, FormConsumer, Field } from '@sue/schema-view-react'
+import { NumberPicker, FormItem, Space } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, FormConsumer, Field } from '@w-sue/schema-view-react'
 
 const form = createForm()
 

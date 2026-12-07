@@ -1,6 +1,6 @@
 import { each } from '@designable/shared'
-import { Path } from '@sue/schema-core-path'
-import { observable } from '@sue/schema-core-reactive'
+import { Path } from '@w-sue/schema-core-path'
+import { observable } from '@w-sue/schema-core-reactive'
 import {
   IDesignerBehaviorStore,
   IDesignerIconsStore,

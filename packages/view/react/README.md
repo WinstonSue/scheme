@@ -1,1 +1,1 @@
-# @sue/schema-react
+# @w-sue/schema-view-react

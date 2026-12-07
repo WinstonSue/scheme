@@ -1,4 +1,4 @@
-import { createSchemaField } from '@sue/schema-view-react'
+import { createSchemaField } from '@w-sue/schema-view-react'
 import {
   FormItem,
   Input,
@@ -15,8 +15,8 @@ import {
   FormGrid,
   FormLayout,
   FormTab,
-} from '@sue/schema-extend-react'
-import { Slider } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { Slider } from '@w-sue/design-web-react'
 import {
   SizeInput,
   ColorInput,

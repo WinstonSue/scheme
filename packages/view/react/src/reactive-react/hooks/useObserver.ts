@@ -1,4 +1,4 @@
-import { Tracker } from '@sue/schema-core-reactive'
+import { Tracker } from '@w-sue/schema-core-reactive'
 import { IObserverOptions } from '../types'
 import { useForceUpdate } from './useForceUpdate'
 import { useCompatFactory } from './useCompatFactory'

@@ -1,5 +1,5 @@
-import { FormPath, isValid, toArr, each, isFn } from '@sue/schema-core-shared'
-import type { FormPathPattern } from '@sue/schema-core-shared'
+import { FormPath, isValid, toArr, each, isFn } from '@w-sue/schema-core-shared'
+import type { FormPathPattern } from '@w-sue/schema-core-shared'
 import {
   JSXComponent,
   LifeCycleTypes,
@@ -44,6 +44,8 @@ export class BaseField<Decorator = any, Component = any, TextType = any> {
   form: Form
 
   disposers: (() => void)[] = []
+
+  reactionDisposers: (() => void)[] = []
 
   actions: IFieldActions = {}
 
@@ -324,6 +326,10 @@ export class BaseField<Decorator = any, Component = any, TextType = any> {
   }
 
   dispose = () => {
+    this.reactionDisposers.forEach((dispose) => {
+      dispose()
+    })
+    this.reactionDisposers = []
     this.disposers.forEach((dispose) => {
       dispose()
     })

@@ -1,4 +1,4 @@
-# @sue/schema-* JSON Schema 场景示例
+# @w-sue/schema-* JSON Schema 场景示例
 
 ## 示例 1：基础对象表单
 

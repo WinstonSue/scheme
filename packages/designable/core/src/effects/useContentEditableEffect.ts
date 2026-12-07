@@ -1,4 +1,4 @@
-import { Path } from '@sue/schema-core-path'
+import { Path } from '@w-sue/schema-core-path'
 import { requestIdle, globalThisPolyfill } from '@designable/shared'
 import { Engine, TreeNode } from '../models'
 import { MouseDoubleClickEvent, MouseClickEvent } from '../events'
@@ -59,10 +59,17 @@ export const useContentEditableEffect = (engine: Engine) => {
     isComposition: false,
   }
 
+  function flushInput() {
+    clearTimeout(globalState.requestTimer)
+    if (globalState.isComposition) return
+    globalState.queue[globalState.queue.length - 1]?.()
+  }
+
   function onKeyDownHandler(event: KeyboardEvent) {
     if (event.key === 'Enter') {
       event.stopPropagation()
       event.preventDefault()
+      flushInput()
     }
   }
 
@@ -72,6 +79,7 @@ export const useContentEditableEffect = (engine: Engine) => {
     event.preventDefault()
     if (node) {
       const target = event.target as Element
+      const value = target.textContent
       const handler = () => {
         globalState.queue.length = 0
         if (globalState.isComposition) return
@@ -79,11 +87,11 @@ export const useContentEditableEffect = (engine: Engine) => {
         Path.setIn(
           node.props,
           this.getAttribute(engine.props.contentEditableAttrName),
-          target?.textContent
+          value
         )
         requestIdle(() => {
           node.takeSnapshot('update:node:props')
-          restore()
+          restore?.()
         })
       }
       globalState.queue.push(handler)
@@ -94,6 +102,7 @@ export const useContentEditableEffect = (engine: Engine) => {
 
   function onSelectionChangeHandler() {
     clearTimeout(globalState.requestTimer)
+    if (!globalState.queue.length) return
     globalState.requestTimer = setTimeout(
       globalState.queue[globalState.queue.length - 1],
       600
@@ -103,7 +112,7 @@ export const useContentEditableEffect = (engine: Engine) => {
   function onCompositionHandler(event: CompositionEvent) {
     if (event.type === 'compositionend') {
       globalState.isComposition = false
-      onInputHandler(event as any)
+      onInputHandler.call(this, event as any)
     } else {
       clearTimeout(globalState.requestTimer)
       globalState.isComposition = true
@@ -148,6 +157,7 @@ export const useContentEditableEffect = (engine: Engine) => {
       editableElement.getAttribute('contenteditable') === 'true'
     )
       return
+    flushInput()
     globalState.activeElements.forEach((node, element) => {
       globalState.activeElements.delete(element)
       element.removeAttribute('contenteditable')
@@ -156,7 +166,8 @@ export const useContentEditableEffect = (engine: Engine) => {
       element.removeEventListener('compositionstart', onCompositionHandler)
       element.removeEventListener('compositionupdate', onCompositionHandler)
       element.removeEventListener('compositionend', onCompositionHandler)
-      element.removeEventListener('past', onPastHandler)
+      element.removeEventListener('keydown', onKeyDownHandler)
+      element.removeEventListener('paste', onPastHandler)
       document.removeEventListener('selectionchange', onSelectionChangeHandler)
     })
   })

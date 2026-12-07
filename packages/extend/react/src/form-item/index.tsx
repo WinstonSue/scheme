@@ -1,11 +1,12 @@
+import { useSchemaTheme } from '../__builtins__/theme'
 import React, { useEffect, useRef, useContext, useState } from 'react'
 import cls from 'classnames'
 import { usePrefixCls, pickDataProps } from '../__builtins__'
-import { isVoidField } from '@sue/schema-core'
-import { connect, mapProps } from '@sue/schema-view-react'
+import { isVoidField } from '@w-sue/schema-core'
+import { connect, mapProps } from '@w-sue/schema-view-react'
 import { useFormLayout, FormLayoutShallowContext } from '../form-layout'
 import { isElement } from 'react-is'
-import { Tooltip, Popover, ConfigProvider } from '@sue/design-web-react'
+import { Tooltip, Popover, ConfigProvider } from '@w-sue/design-web-react'
 import {
   QuestionCircleOutlined,
   CloseCircleOutlined,
@@ -37,7 +38,7 @@ export interface IFormItemProps {
   fullness?: boolean
   addonBefore?: React.ReactNode
   addonAfter?: React.ReactNode
-  size?: 'small' | 'default' | 'large'
+  size?: 'small' | 'default' | 'medium' | 'large'
   inset?: boolean
   extra?: React.ReactNode
   feedbackText?: React.ReactNode
@@ -138,6 +139,7 @@ export const BaseItem: React.FC<React.PropsWithChildren<IFormItemProps>> = ({
   children,
   ...props
 }) => {
+  const themeStyle = useSchemaTheme()
   const [active, setActive] = useState(false)
   const formLayout = useFormItemLayout(props)
   const { locale } = useContext(ConfigProvider.ConfigContext)
@@ -316,6 +318,7 @@ export const BaseItem: React.FC<React.PropsWithChildren<IFormItemProps>> = ({
     <div
       {...pickDataProps(props)}
       style={{
+        ...themeStyle,
         ...style,
         ...gridStyles,
       }}
@@ -374,7 +377,7 @@ export const BaseItem: React.FC<React.PropsWithChildren<IFormItemProps>> = ({
             })}
           >
             <FormLayoutShallowContext.Provider value={undefined}>
-              {formatChildren}
+              <ConfigProvider componentSize={size === 'default' ? 'medium' : size}>{formatChildren}</ConfigProvider>
             </FormLayoutShallowContext.Provider>
             {feedbackIcon && (
               <div className={cls(`${prefixCls}-feedback-icon`)}>

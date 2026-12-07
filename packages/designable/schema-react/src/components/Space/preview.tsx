@@ -1,5 +1,5 @@
 import React from 'react'
-import { Space as SchemaSpace } from '@sue/schema-extend-react'
+import { Space as SchemaSpace } from '@w-sue/schema-extend-react'
 import { createBehavior, createResource } from '@designable/core'
 import { DnFC } from '@designable/react'
 import { createVoidFieldSchema } from '../Field'

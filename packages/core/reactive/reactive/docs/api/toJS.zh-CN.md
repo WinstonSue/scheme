@@ -17,7 +17,7 @@ interface toJS<T> {
 ## 用例
 
 ```ts
-import { observable, autorun, toJS } from '@sue/schema-reactive'
+import { observable, autorun, toJS } from '@w-sue/schema-core-reactive'
 
 const obs = observable({
   aa: {

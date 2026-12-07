@@ -29,7 +29,7 @@ interface createEffectHook {
 
 ```tsx
 import React, { useMemo, useState } from 'react'
-import { createForm, createEffectHook } from '@sue/schema-core'
+import { createForm, createEffectHook } from '@w-sue/schema-core'
 import { ActionResponse } from './ActionResponse'
 
 const onCustomEvent = createEffectHook(
@@ -87,7 +87,7 @@ interface createEffectContext<T> {
 
 ```tsx
 import React, { useMemo, useState } from 'react'
-import { createForm, onFormSubmit, createEffectContext } from '@sue/schema-core'
+import { createForm, onFormSubmit, createEffectContext } from '@w-sue/schema-core'
 import { ActionResponse } from './ActionResponse'
 
 const { provide, consume } = createEffectContext()
@@ -143,7 +143,7 @@ interface useEffectForm {
 
 ```tsx
 import React, { useMemo, useState } from 'react'
-import { createForm, useEffectForm, createEffectContext } from '@sue/schema-core'
+import { createForm, useEffectForm, createEffectContext } from '@w-sue/schema-core'
 import { ActionResponse } from './ActionResponse'
 
 const { provide, consume } = createEffectContext()

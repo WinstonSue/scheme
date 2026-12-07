@@ -1,6 +1,6 @@
 import React, { Fragment, useRef } from 'react'
-import { Button, InputNumber, Space } from '@sue/design-web-react'
-import { observer } from '@sue/schema-view-react'
+import { Button, InputNumber, Space } from '@w-sue/design-web-react'
+import { observer } from '@w-sue/schema-view-react'
 import { CursorType, ScreenType } from '@designable/core'
 import {
   useCursor,

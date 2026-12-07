@@ -1,4 +1,4 @@
-import { isArr, isBool, isFn, isStr } from '@sue/schema-core-shared'
+import { isArr, isBool, isFn, isStr } from '@w-sue/schema-core-shared'
 import {
   ValidatorDescription,
   ValidatorFunction,

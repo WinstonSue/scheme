@@ -23,15 +23,15 @@ type RecordsScope = React.FC<React.PropsWithChildren<IRecordsScopeProps>>
 ## 使用约定
 
 任何自增列表扩展组件，内部都应该使用 RecordsScope，用于传递记录作用域变量，目前已实现该约定的组件包括：
-@sue/schema-extend-react 和 @sue/schema-extend-react 中的 ArrayX 系列的所有组件
+@w-sue/schema-extend-react 和 @w-sue/schema-extend-react 中的 ArrayX 系列的所有组件
 
 ## 自定义组件扩展用例
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField, RecordsScope } from '@sue/schema-react'
-import { Input } from '@sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField, RecordsScope } from '@w-sue/schema-view-react'
+import { Input } from '@w-sue/design-web-react'
 
 const form = createForm()
 

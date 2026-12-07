@@ -1,6 +1,18 @@
-// @ts-nocheck
-import { defineComponent, provide, inject, ref, computed, onMounted, onUnmounted, PropType } from 'vue'
-import { isArr, isValid } from '@sue/schema-core-shared'
+import { ConfigProvider } from '@w-sue/design-web-vue'
+import { useSchemaTheme } from '../__builtins__/theme'
+import {
+  defineComponent,
+  provide,
+  inject,
+  ref,
+  computed,
+  onMounted,
+  onUnmounted,
+  watchEffect,
+  unref,
+  PropType,
+} from 'vue'
+import { isArr, isValid } from '@w-sue/schema-core-shared'
 import cls from 'classnames'
 import { usePrefixCls } from '../__builtins__'
 
@@ -19,8 +31,12 @@ export interface IFormLayoutProps {
   labelCol?: number | number[]
   wrapperCol?: number | number[]
   fullness?: boolean
-  size?: 'small' | 'default' | 'large'
-  layout?: 'vertical' | 'horizontal' | 'inline' | ('vertical' | 'horizontal' | 'inline')[]
+  size?: 'small' | 'default' | 'medium' | 'large'
+  layout?:
+    | 'vertical'
+    | 'horizontal'
+    | 'inline'
+    | ('vertical' | 'horizontal' | 'inline')[]
   direction?: 'rtl' | 'ltr'
   inset?: boolean
   shallow?: boolean
@@ -43,23 +59,35 @@ export interface IFormLayoutContext
   layout?: 'vertical' | 'horizontal' | 'inline'
   labelCol?: number
   wrapperCol?: number
+  tooltipIcon?: any
 }
 
 export const FormLayoutDeepContextKey = Symbol('FormLayoutDeepContext')
 export const FormLayoutShallowContextKey = Symbol('FormLayoutShallowContext')
 
-export const useFormDeepLayout = (): IFormLayoutContext => {
-  return inject(FormLayoutDeepContextKey, {})
+const useLayoutContext = (key: symbol): IFormLayoutContext => {
+  const context = inject<any>(key, {})
+  return new Proxy({} as IFormLayoutContext, {
+    get: (_target, name) => unref(context)?.[name],
+    ownKeys: () => Reflect.ownKeys(unref(context) ?? {}),
+    getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }),
+  })
 }
-
-export const useFormShallowLayout = (): IFormLayoutContext => {
-  return inject(FormLayoutShallowContextKey, {})
+export const useFormDeepLayout = () =>
+  useLayoutContext(FormLayoutDeepContextKey)
+export const useFormShallowLayout = () =>
+  useLayoutContext(FormLayoutShallowContextKey)
+export const useFormLayout = (): IFormLayoutContext => {
+  const deep = useFormDeepLayout()
+  const shallow = useFormShallowLayout()
+  return new Proxy({} as IFormLayoutContext, {
+    get: (_target, key) => shallow?.[key] ?? deep?.[key],
+    ownKeys: () => [
+      ...new Set([...Reflect.ownKeys(deep), ...Reflect.ownKeys(shallow)]),
+    ],
+    getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }),
+  })
 }
-
-export const useFormLayout = (): IFormLayoutContext => ({
-  ...useFormDeepLayout(),
-  ...useFormShallowLayout(),
-})
 
 const calcBreakpointIndex = (breakpoints: number[], width: number) => {
   for (let i = 0; i < breakpoints.length; i++) {
@@ -87,8 +115,12 @@ export const FormLayout = defineComponent({
     style: Object as PropType<Record<string, any>>,
     colon: Boolean,
     requiredMark: [Boolean, String] as PropType<boolean | 'optional'>,
-    labelAlign: [String, Array] as PropType<'right' | 'left' | ('right' | 'left')[]>,
-    wrapperAlign: [String, Array] as PropType<'right' | 'left' | ('right' | 'left')[]>,
+    labelAlign: [String, Array] as PropType<
+      'right' | 'left' | ('right' | 'left')[]
+    >,
+    wrapperAlign: [String, Array] as PropType<
+      'right' | 'left' | ('right' | 'left')[]
+    >,
     labelWrap: Boolean,
     labelWidth: Number,
     wrapperWidth: Number,
@@ -96,8 +128,13 @@ export const FormLayout = defineComponent({
     labelCol: [Number, Array] as PropType<number | number[]>,
     wrapperCol: [Number, Array] as PropType<number | number[]>,
     fullness: Boolean,
-    size: String as PropType<'small' | 'default' | 'large'>,
-    layout: [String, Array] as PropType<'vertical' | 'horizontal' | 'inline' | ('vertical' | 'horizontal' | 'inline')[]>,
+    size: String as PropType<'small' | 'default' | 'medium' | 'large'>,
+    layout: [String, Array] as PropType<
+      | 'vertical'
+      | 'horizontal'
+      | 'inline'
+      | ('vertical' | 'horizontal' | 'inline')[]
+    >,
     direction: String as PropType<'rtl' | 'ltr'>,
     inset: Boolean,
     shallow: { type: Boolean, default: true },
@@ -110,9 +147,10 @@ export const FormLayout = defineComponent({
     gridRowGap: Number,
   },
   setup(props, { slots }) {
+    const themeStyle = useSchemaTheme()
     const deepLayout = useFormDeepLayout()
     const containerRef = ref<HTMLDivElement>()
-    const resolvedProps = ref<IFormLayoutContext>({ ...props })
+    const resolvedProps = ref<IFormLayoutContext>({ ...(props as any) })
 
     const updateLayout = () => {
       if (!isArr(props.breakpoints) || !containerRef.value) {
@@ -120,7 +158,10 @@ export const FormLayout = defineComponent({
         return
       }
       const { clientWidth } = containerRef.value
-      const breakpointIndex = calcBreakpointIndex(props.breakpoints!, clientWidth)
+      const breakpointIndex = calcBreakpointIndex(
+        props.breakpoints!,
+        clientWidth
+      )
       resolvedProps.value = {
         ...props,
         layout: factor(props.layout, breakpointIndex) as any,
@@ -130,6 +171,8 @@ export const FormLayout = defineComponent({
         wrapperCol: factor(props.wrapperCol, breakpointIndex) as any,
       }
     }
+
+    watchEffect(updateLayout)
 
     let resizeObserver: ResizeObserver | null = null
 
@@ -156,13 +199,18 @@ export const FormLayout = defineComponent({
       return base
     })
 
-    provide(FormLayoutDeepContextKey, newDeepLayout.value)
-    provide(FormLayoutShallowContextKey, props.shallow ? resolvedProps.value : undefined)
+    provide(FormLayoutDeepContextKey, newDeepLayout)
+    provide(
+      FormLayoutShallowContextKey,
+      computed(() => (props.shallow ? resolvedProps.value : undefined))
+    )
 
     return () => {
       const p = resolvedProps.value as any
       const formPrefixCls = usePrefixCls('form', { prefixCls: props.prefixCls })
-      const layoutPrefixCls = usePrefixCls('schema-layout', { prefixCls: props.prefixCls })
+      const layoutPrefixCls = usePrefixCls('schema-layout', {
+        prefixCls: props.prefixCls,
+      })
       const layoutClassName = cls(
         layoutPrefixCls,
         {
@@ -173,14 +221,21 @@ export const FormLayout = defineComponent({
         props.className
       )
       return (
-        <div ref={containerRef} class={layoutClassName} style={props.style}>
-          {slots.default?.()}
+        <div
+          ref={containerRef}
+          class={layoutClassName}
+          style={{ ...themeStyle.value, ...props.style }}
+        >
+          <ConfigProvider
+            componentSize={p.size === 'default' ? 'medium' : p.size}
+          >
+            {slots.default?.()}
+          </ConfigProvider>
         </div>
       )
     }
   },
 })
-
 ;(FormLayout as any).useFormLayout = useFormLayout
 ;(FormLayout as any).useFormDeepLayout = useFormDeepLayout
 ;(FormLayout as any).useFormShallowLayout = useFormShallowLayout

@@ -1,9 +1,8 @@
-// @ts-nocheck
 import { defineComponent, computed, ref, PropType } from 'vue'
-import { Table, Space } from '@sue/design-web-vue'
-import { ArrayField } from '@sue/schema-core'
-import { useField, useFieldSchema, RecursionField } from '@sue/schema-view-vue'
-import { Schema, SchemaKey } from '@sue/schema-core-schema'
+import { Table, Space } from '@w-sue/design-web-vue'
+import { ArrayField } from '@w-sue/schema-core'
+import { useField, useFieldSchema, RecursionField } from '@w-sue/schema-view-vue'
+import { Schema, SchemaKey } from '@w-sue/schema-core-schema'
 import cls from 'classnames'
 import { usePrefixCls } from '../__builtins__'
 import { ArrayBase } from '../array-base'
@@ -16,42 +15,37 @@ export const ArrayTable = defineComponent({
 
     return () => {
       const prefixCls = usePrefixCls('schema-array-table')
-      const dataSource = Array.isArray(field.value?.value) ? field.value.value : []
+      const dataSource = Array.isArray(field.value?.value)
+        ? field.value.value
+        : []
 
       const columns: any[] = []
 
-      schema.value?.mapProperties((s: Schema, name: SchemaKey) => {
-        if (s['x-component']?.indexOf('Column') > -1) {
-          const componentProps = s['x-component-props'] || {}
-          columns.push({
-            key: String(name),
-            dataIndex: String(name),
-            title: s.title ?? componentProps.title,
-            width: componentProps.width,
-            align: componentProps.align,
-            fixed: componentProps.fixed,
-            render: (_value: any, _record: any, index: number) => {
-              const schemaItems = Array.isArray(schema.value?.items)
-                ? schema.value.items[index]
-                : schema.value?.items
-              if (!schemaItems) return null
-              return (
-                <ArrayBase.Item index={index} record={_record}>
+      const addColumns = (container?: Schema) =>
+        container?.mapProperties((s: Schema, name: SchemaKey) => {
+          if (s['x-component']?.indexOf('Column') > -1) {
+            const componentProps = s['x-component-props'] || {}
+            columns.push({
+              ...componentProps,
+              key: String(name),
+              dataIndex: componentProps.dataIndex ?? String(name),
+              title: s.title ?? componentProps.title,
+              render: (_value: any, record: any, index: number) => (
+                <ArrayBase.Item index={index} record={record}>
                   <RecursionField
-                    schema={schemaItems}
+                    schema={s}
                     name={index}
                     onlyRenderProperties
-                    filterProperties={(ps: Schema) =>
-                      ps['x-component-props']?.['data-index'] === String(name) ||
-                      ps.name === String(name)
-                    }
                   />
                 </ArrayBase.Item>
-              )
-            },
-          })
-        }
-      })
+              ),
+            })
+          } else if (s.properties) addColumns(s)
+        })
+      const itemSchema = Array.isArray(schema.value?.items)
+        ? schema.value.items[0]
+        : schema.value?.items
+      addColumns(itemSchema?.properties ? itemSchema : schema.value)
 
       if (field.value?.pattern === 'editable') {
         columns.push({
@@ -96,6 +90,9 @@ const Column = defineComponent({
     title: String,
     dataIndex: String,
     width: [Number, String],
+    minWidth: Number,
+    maxWidth: Number,
+    resizable: Boolean,
     align: String,
     fixed: [Boolean, String],
   },

@@ -1,7 +1,7 @@
 import React from 'react'
 import { useMoveHelper, usePrefix } from '../../hooks'
 import { ClosestPosition } from '@designable/core'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 
 export const Insertion = observer(() => {
   const moveHelper = useMoveHelper()

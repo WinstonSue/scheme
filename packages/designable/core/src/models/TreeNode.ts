@@ -1,4 +1,4 @@
-import { action, define, observable, toJS } from '@sue/schema-core-reactive'
+import { action, define, observable, toJS } from '@w-sue/schema-core-reactive'
 import { uid, isFn, each } from '@designable/shared'
 import { Operation } from './Operation'
 import {

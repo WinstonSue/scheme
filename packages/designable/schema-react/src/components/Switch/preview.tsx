@@ -1,5 +1,5 @@
 import React from 'react'
-import { Switch as AntdSwitch } from '@sue/design-web-react'
+import { Switch as AntdSwitch } from '@w-sue/design-web-react'
 import { createBehavior, createResource } from '@designable/core'
 import { DnFC } from '@designable/react'
 import { createFieldSchema } from '../Field'

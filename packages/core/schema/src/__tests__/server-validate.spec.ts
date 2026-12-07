@@ -1,4 +1,4 @@
-import { createForm, Form } from '@sue/schema-core-engine'
+import { createForm, Form } from '@w-sue/schema-core-engine'
 import { ISchema, Schema, SchemaKey } from '../'
 
 // 这是schema

@@ -8,9 +8,16 @@ import {
   ISchemaTransformerOptions,
   Slot,
 } from './types'
-import { IFieldFactoryProps } from '@sue/schema-core-engine'
-import { map, each, isFn, instOf, FormPath, isStr } from '@sue/schema-core-shared'
-import { compile, silent, shallowCompile, registerCompiler } from './compiler'
+import { IFieldFactoryProps } from '@w-sue/schema-core-engine'
+import { map, each, isFn, instOf, FormPath, isStr } from '@w-sue/schema-core-shared'
+import {
+  compile,
+  silent,
+  shallowCompile,
+  registerCompiler,
+  unsafeCompiler,
+  setCompileErrorHandler,
+} from './compiler'
 import { transformFieldProps } from './transformer'
 import {
   reducePatches,
@@ -23,6 +30,14 @@ import {
   registerTypeDefaultComponents,
 } from './polyfills'
 import { SchemaNestedMap } from './shared'
+
+export {
+  unsafeCompiler,
+  setCompileErrorHandler,
+  CompileError,
+  safeCompile,
+  unsafeCompile,
+} from './compiler'
 
 export class Schema<
   Decorator = any,
@@ -568,18 +583,28 @@ export class Schema<
     schema: ISchema = {},
     propertiesName: keyof ISchema = 'properties'
   ) => {
-    const orderProperties = []
+    const indexed: Array<{
+      schema: any
+      key: string
+      index: number
+      sourceIndex: number
+    }> = []
     const unorderProperties = []
-    for (const key in schema[propertiesName]) {
+    let sourceIndex = 0
+    for (const key in schema[propertiesName] || {}) {
       const item = schema[propertiesName][key]
-      const index = item['x-index']
+      const index = Number(item?.['x-index'])
       if (!isNaN(index)) {
-        orderProperties[index] = { schema: item, key }
+        indexed.push({ schema: item, key, index, sourceIndex })
       } else {
         unorderProperties.push({ schema: item, key })
       }
+      sourceIndex += 1
     }
-    return orderProperties.concat(unorderProperties).filter((item) => !!item)
+    indexed.sort((a, b) => a.index - b.index || a.sourceIndex - b.sourceIndex)
+    return indexed
+      .map(({ schema, key }) => ({ schema, key }))
+      .concat(unorderProperties)
   }
 
   static compile = (expression: any, scope?: any) => {
@@ -595,6 +620,10 @@ export class Schema<
   }
 
   static registerCompiler = registerCompiler
+
+  static unsafeCompiler = unsafeCompiler
+
+  static setCompileErrorHandler = setCompileErrorHandler
 
   static registerPatches = registerPatches
 

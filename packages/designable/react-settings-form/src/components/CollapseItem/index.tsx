@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useField, observer } from '@sue/schema-view-react'
+import { useField, observer } from '@w-sue/schema-view-react'
 import { usePrefix, IconWidget } from '@designable/react'
 import cls from 'classnames'
 import './styles.less'

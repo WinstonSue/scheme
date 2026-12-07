@@ -1,6 +1,6 @@
 import React, { useContext, Fragment } from 'react'
-import { Schema } from '@sue/schema-core-schema'
-import type { ISchema } from '@sue/schema-core-schema'
+import { Schema } from '@w-sue/schema-core-schema'
+import type { ISchema } from '@w-sue/schema-core-schema'
 import { RecursionField } from './RecursionField'
 import { render } from '../shared/render'
 import {
@@ -17,7 +17,7 @@ import {
   ISchemaMarkupFieldProps,
   ISchemaTypeFieldProps,
 } from '../types'
-import { lazyMerge } from '@sue/schema-core-shared'
+import { lazyMerge } from '@w-sue/schema-core-shared'
 import { ExpressionScope } from './ExpressionScope'
 const env = {
   nonameId: 0,

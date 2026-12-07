@@ -1,5 +1,5 @@
 import React, { useContext } from 'react'
-import { lazyMerge } from '@sue/schema-core-shared'
+import { lazyMerge } from '@w-sue/schema-core-shared'
 import { SchemaExpressionScopeContext } from '../shared'
 import type { ReactFC } from '../reactive-react'
 import { IExpressionScopeProps } from '../types'

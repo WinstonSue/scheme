@@ -2,7 +2,7 @@
 
 ## Description
 
-Mark any object or class prototype as being hijacked by observable. React Node and objects with toJSON/toJS methods will be automatically bypassed in @sue/schema-reactive. In special scenarios, we may hope that the object should be hijacked, so you can use it markObservable mark
+Mark any object or class prototype as being hijacked by observable. React Node and objects with toJSON/toJS methods will be automatically bypassed in @w-sue/schema-core-reactive. In special scenarios, we may hope that the object should be hijacked, so you can use it markObservable mark
 
 ## Signature
 
@@ -15,7 +15,7 @@ interface markObservable<T> {
 ## Example
 
 ```ts
-import { observable, autorun, markObservable } from '@sue/schema-reactive'
+import { observable, autorun, markObservable } from '@w-sue/schema-core-reactive'
 
 class A {
   property = ''

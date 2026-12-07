@@ -1,12 +1,11 @@
-// @ts-nocheck
 import { defineComponent, computed, PropType } from 'vue'
-import { Collapse, Badge } from '@sue/design-web-vue'
-import { model, markRaw } from '@sue/schema-core-reactive'
-import { useField, useFieldSchema, RecursionField } from '@sue/schema-view-vue'
-import { Schema, SchemaKey } from '@sue/schema-core-schema'
+import { Collapse, Badge } from '@w-sue/design-web-vue'
+import { model, markRaw } from '@w-sue/schema-core-reactive'
+import { useField, useFieldSchema, RecursionField } from '@w-sue/schema-view-vue'
+import { Schema, SchemaKey } from '@w-sue/schema-core-schema'
 import cls from 'classnames'
 import { usePrefixCls } from '../__builtins__'
-import { toArr } from '@sue/schema-core-shared'
+import { toArr } from '@w-sue/schema-core-shared'
 
 type ActiveKeys = string | number | Array<string | number>
 type ActiveKey = string | number
@@ -90,12 +89,12 @@ export const FormCollapse = defineComponent({
         const f = field.value?.query(field.value.address.concat(name)).take()
         if (f?.display === 'none' || f?.display === 'hidden') return
         if (s['x-component']?.indexOf('CollapsePanel') > -1) {
-          const componentProps = f?.componentProps
+          const componentProps = f?.componentProps ?? s['x-component-props'] ?? {}
           list.push({
             name,
             props: {
               ...componentProps,
-              key: componentProps?.key || name,
+              key: componentProps?.key ?? name,
             },
             schema: s,
           })
@@ -105,10 +104,10 @@ export const FormCollapse = defineComponent({
     })
 
     const takeActiveKeys = () => {
-      if (props.activeKey) return props.activeKey
-      if (_formCollapse?.activeKeys) return _formCollapse.activeKeys
-      if (props.accordion) return panels.value[0]?.name
-      return panels.value.map((item) => item.name)
+      if (props.activeKey !== undefined) return props.activeKey
+      if (_formCollapse?.activeKeys !== undefined) return _formCollapse.activeKeys
+      if (props.accordion) return panels.value[0]?.props.key
+      return panels.value.map((item) => item.props.key)
     }
 
     const badgedHeader = (key: SchemaKey, panelProps: any) => {
@@ -130,9 +129,9 @@ export const FormCollapse = defineComponent({
       const prefixCls = usePrefixCls('schema-collapse', props)
       const activeKey = takeActiveKeys()
       const items = panels.value.map(({ props: panelProps, schema: s, name }, index) => ({
-        key: String(index),
+        key: panelProps.key ?? name,
         label: badgedHeader(name, panelProps),
-        children: <RecursionField schema={s} name={name} />,
+        content: <RecursionField schema={s} name={name} />,
         forceRender: true,
       }))
 

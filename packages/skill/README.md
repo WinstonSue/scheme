@@ -1,9 +1,9 @@
-# @sue/schema-skill
+# @w-sue/schema-skill
 
-AI agent skill for writing `@sue/schema-*` compatible JSON Schema.
+AI agent skill for writing `@w-sue/schema-*` compatible JSON Schema.
 
 将此 skill 安装到支持 SKILL.md 协议的 AI 工具（如 Cursor）后，AI agent 将能够遵循
-`@sue/schema-*` 的协议规范，正确编写表单 JSON Schema，包括 `x-component`、
+`@w-sue/schema-*` 的协议规范，正确编写表单 JSON Schema，包括 `x-component`、
 `x-reactions` 联动、`x-validator` 校验、`void` 布局节点等。
 
 ## 安装
@@ -11,7 +11,7 @@ AI agent skill for writing `@sue/schema-*` compatible JSON Schema.
 ### 安装到项目级 Cursor skills（推荐）
 
 ```bash
-npx @sue/schema-skill
+npx @w-sue/schema-skill
 ```
 
 默认安装到当前目录的 `.cursor/skills/schema数据生成/`，可提交到 Git 共享给团队。
@@ -19,7 +19,7 @@ npx @sue/schema-skill
 ### 安装到个人 Cursor skills（全局）
 
 ```bash
-npx @sue/schema-skill --global
+npx @w-sue/schema-skill --global
 ```
 
 安装到 `~/.cursor/skills/schema数据生成/`，对当前用户的所有项目生效。
@@ -27,13 +27,13 @@ npx @sue/schema-skill --global
 ### 安装到自定义路径（其他 AI 工具）
 
 ```bash
-npx @sue/schema-skill --target ~/.other-ai-tool/skills/
+npx @w-sue/schema-skill --target ~/.other-ai-tool/skills/
 ```
 
 ### 查看帮助
 
 ```bash
-npx @sue/schema-skill --help
+npx @w-sue/schema-skill --help
 ```
 
 ## 安装后
@@ -42,7 +42,7 @@ npx @sue/schema-skill --help
 
 在对话中提到以下关键词时，AI agent 会自动加载 skill 上下文：
 
-- `@sue/schema`
+- `@w-sue/schema-core`
 - `x-reactions`、`x-component`、`x-decorator`
 - "写 schema"、"表单 JSON Schema"
 
@@ -69,8 +69,10 @@ schema数据生成/
 
 ## 要求
 
-- Node > 18
+- Node >= 20.19.0
 
 ## License
 
 UNLICENSED
+
+Sue Design 0.3 的控件与值契约见 skill/sue-design-02.md。

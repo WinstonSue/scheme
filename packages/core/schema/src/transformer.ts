@@ -1,4 +1,4 @@
-import { untracked, autorun, observable } from '@sue/schema-core-reactive'
+import { untracked, autorun, observable } from '@w-sue/schema-core-reactive'
 import {
   isArr,
   isStr,
@@ -8,7 +8,7 @@ import {
   isPlainObj,
   reduce,
   lazyMerge,
-} from '@sue/schema-core-shared'
+} from '@w-sue/schema-core-shared'
 import { Schema } from './schema'
 import {
   ISchema,
@@ -29,7 +29,7 @@ import {
   onFieldValidateSuccess,
   IFieldFactoryProps,
   Field,
-} from '@sue/schema-core-engine'
+} from '@w-sue/schema-core-engine'
 import { patchCompile, patchSchemaCompile, shallowCompile } from './compiler'
 
 const FieldEffects = {

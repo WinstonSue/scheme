@@ -1,4 +1,4 @@
-import { ISchema, Schema } from '@sue/schema-core-schema'
+import { ISchema, Schema } from '@w-sue/schema-core-schema'
 import { ITreeNode } from '@designable/core'
 import { clone, uid } from '@designable/shared'
 
@@ -79,16 +79,16 @@ export const transformToSchema = (
 }
 
 export const transformToTreeNode = (
-  schema: ISchemaSchema = {},
+  payload: ISchemaSchema = {},
   options?: ITransformerOptions
 ) => {
   const realOptions = createOptions(options)
   const root: ITreeNode = {
     componentName: realOptions.designableFormName,
-    props: schema.form,
+    props: payload.form,
     children: [],
   }
-  const schema = new Schema(schema.schema)
+  const schema = new Schema(payload.schema)
   const cleanProps = (props: any) => {
     if (props['name'] === props['x-designable-id']) {
       delete props.name

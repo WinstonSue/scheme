@@ -1,15 +1,10 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "baseUrl": ".",
+    "rootDir": "./src",
     "outDir": "./lib",
-    "paths": {
-      "@sue/schema-*": ["packages/*", "devtools/*"],
-      "react": ["../../../node_modules/react"],
-      "react-dom": ["../../../node_modules/react-dom"],
-      "@types/react": ["../../../node_modules/@types/react"],
-      "@types/react-dom": ["../../../node_modules/@types/react-dom"]
-    },
+    "baseUrl": ".",
+    "paths": {},
     "declaration": true
   }
 }

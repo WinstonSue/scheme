@@ -41,8 +41,8 @@ interface observer<T extends VueComponent> {
 </template>
 
 <script>
-  import { observable } from '@sue/schema-reactive'
-  import { observer } from '@sue/schema-view-vue'
+  import { observable } from '@w-sue/schema-core-reactive'
+  import { observer } from '@w-sue/schema-view-vue'
 
   export default observer({
     data() {

@@ -1,4 +1,4 @@
-// @ts-nocheck
+import { useSchemaTheme } from '../__builtins__/theme'
 import { defineComponent, ref, provide, PropType } from 'vue'
 import cls from 'classnames'
 import {
@@ -7,9 +7,9 @@ import {
   CheckCircleOutlined,
   ExclamationCircleOutlined,
 } from '../__builtins__/icons'
-import { Tooltip, Popover } from '@sue/design-web-vue'
-import { isVoidField } from '@sue/schema-core'
-import { connect, mapProps } from '@sue/schema-view-vue'
+import { ConfigProvider, Tooltip, Popover } from '@w-sue/design-web-vue'
+import { isVoidField } from '@w-sue/schema-core'
+import { connect, mapProps } from '@w-sue/schema-view-vue'
 import {
   useFormLayout,
   useFormShallowLayout,
@@ -41,7 +41,7 @@ export interface IFormItemProps {
   fullness?: boolean
   addonBefore?: any
   addonAfter?: any
-  size?: 'small' | 'default' | 'large'
+  size?: 'small' | 'default' | 'medium' | 'large'
   inset?: boolean
   extra?: any
   feedbackText?: any
@@ -89,7 +89,7 @@ export const BaseItem = defineComponent({
     fullness: Boolean,
     addonBefore: { default: undefined },
     addonAfter: { default: undefined },
-    size: String as PropType<'small' | 'default' | 'large'>,
+    size: String as PropType<'small' | 'default' | 'medium' | 'large'>,
     inset: Boolean,
     extra: { default: undefined },
     feedbackText: { default: undefined },
@@ -104,6 +104,7 @@ export const BaseItem = defineComponent({
     bordered: { type: Boolean, default: undefined },
   },
   setup(props, { slots, attrs }) {
+    const themeStyle = useSchemaTheme()
     const layout = useFormLayout()
     const active = ref(false)
 
@@ -111,6 +112,7 @@ export const BaseItem = defineComponent({
 
     return () => {
       const formLayout = {
+        label: props.label,
         layout: props.layout ?? layout.layout ?? 'horizontal',
         colon: props.colon ?? layout.colon ?? true,
         labelAlign:
@@ -199,8 +201,8 @@ export const BaseItem = defineComponent({
             </div>
             {props.tooltip && tooltipLayout === 'icon' && (
               <span class={`${prefixCls}-label-tooltip-icon`}>
-                <Tooltip placement="top" title={props.tooltip}>
-                  {tooltipIcon}
+                <Tooltip placement="top" title={props.tooltip as any}>
+                  {tooltipIcon as any}
                 </Tooltip>
               </span>
             )}
@@ -242,7 +244,7 @@ export const BaseItem = defineComponent({
       return (
         <div
           {...dataProps}
-          style={{ ...(props.style ?? {}), }}
+          style={{ ...themeStyle.value, ...(props.style ?? {}), }}
           data-grid-span={props.gridSpan}
           class={cls({
             [`${prefixCls}`]: true,
@@ -287,7 +289,7 @@ export const BaseItem = defineComponent({
                   [`${prefixCls}-control-content-component-has-feedback-icon`]: !!props.feedbackIcon,
                 })}
               >
-                {formatChildren}
+                <ConfigProvider componentSize={formLayout.size === 'default' ? 'medium' : formLayout.size}>{formatChildren}</ConfigProvider>
                 {props.feedbackIcon && (
                   <div class={`${prefixCls}-feedback-icon`}>{props.feedbackIcon}</div>
                 )}

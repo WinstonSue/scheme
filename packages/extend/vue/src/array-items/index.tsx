@@ -1,8 +1,7 @@
-// @ts-nocheck
 import { defineComponent } from 'vue'
-import { ArrayField } from '@sue/schema-core'
-import { useField, useFieldSchema, RecursionField } from '@sue/schema-view-vue'
-import { observer } from '@sue/schema-view-vue'
+import { ArrayField } from '@w-sue/schema-core'
+import { useField, useFieldSchema, RecursionField } from '@w-sue/schema-view-vue'
+import { observer } from '@w-sue/schema-view-vue'
 import cls from 'classnames'
 import { usePrefixCls } from '../__builtins__'
 import { ArrayBase } from '../array-base'

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Form } from '@sue/schema-core'
+import { Form } from '@w-sue/schema-core'
 export interface ISettingFormProps {
   className?: string
   style?: React.CSSProperties

@@ -1,5 +1,5 @@
 import React, { ReactNode, ReactPortal } from 'react'
-import { globalThisPolyfill } from '@sue/schema-core-shared'
+import { globalThisPolyfill } from '@w-sue/schema-core-shared'
 
 interface Env {
   portalDOM?: HTMLDivElement

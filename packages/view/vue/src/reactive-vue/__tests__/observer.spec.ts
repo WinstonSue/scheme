@@ -1,5 +1,5 @@
 import { shallowMount } from '@vue/test-utils'
-import { observable, autorun } from '@sue/schema-core-reactive'
+import { observable, autorun } from '@w-sue/schema-core-reactive'
 import { defineComponent, h, nextTick } from 'vue'
 import { observer } from '../'
 import collectData from '../observer/collectData'

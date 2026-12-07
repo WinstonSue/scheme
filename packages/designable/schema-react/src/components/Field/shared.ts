@@ -1,4 +1,4 @@
-import { ISchema } from '@sue/schema-core-schema'
+import { ISchema } from '@w-sue/schema-core-schema'
 import {
   ReactionsSetter,
   DataSourceSetter,

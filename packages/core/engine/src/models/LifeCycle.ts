@@ -1,4 +1,4 @@
-import { isFn, isStr, each } from '@sue/schema-core-shared'
+import { isFn, isStr, each } from '@w-sue/schema-core-shared'
 import { LifeCycleHandler, LifeCyclePayload } from '../types'
 
 type LifeCycleParams<Payload> = Array<

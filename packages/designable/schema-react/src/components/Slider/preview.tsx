@@ -1,5 +1,5 @@
 import React from 'react'
-import { Slider as AntdSlider } from '@sue/design-web-react'
+import { Slider as AntdSlider } from '@w-sue/schema-extend-react'
 import { createBehavior, createResource } from '@designable/core'
 import { DnFC } from '@designable/react'
 import { createFieldSchema } from '../Field'

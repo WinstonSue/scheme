@@ -1,4 +1,4 @@
-import { isFn, isStr, FormPath } from '@sue/schema-core-shared'
+import { isFn, isStr, FormPath } from '@w-sue/schema-core-shared'
 import { IValidateResult, IValidatorRules } from './types'
 import { getValidateMessageTemplateEngine } from './registry'
 

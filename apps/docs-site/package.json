@@ -1,9 +1,10 @@
 {
-  "name": "@sue/schema-docs-site",
+  "name": "@w-sue/schema-docs-site",
   "private": true,
   "scripts": {
     "dev": "vitepress dev",
     "build": "vitepress build",
+    "build:docs": "vitepress build",
     "preview": "vitepress preview"
   },
   "devDependencies": {
@@ -12,5 +13,8 @@
     "vue": "^3.5.0"
   },
   "version": "0.0.1",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20.19.0"
+  }
 }

@@ -1,4 +1,4 @@
-import { ISchema } from '@sue/schema-view-react'
+import { ISchema } from '@w-sue/schema-view-react'
 
 export const TreeSelect: ISchema = {
   type: 'object',
@@ -128,11 +128,11 @@ export const TreeSelect: ISchema = {
     },
     size: {
       type: 'string',
-      enum: ['large', 'small', 'middle', null],
+      enum: ['large', 'small', 'medium', null],
       'x-decorator': 'FormItem',
       'x-component': 'Select',
       'x-component-props': {
-        defaultValue: 'middle',
+        defaultValue: 'medium',
       },
     },
   },

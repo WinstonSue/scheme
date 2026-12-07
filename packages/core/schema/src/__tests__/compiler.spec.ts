@@ -5,6 +5,8 @@ import {
   shallowCompile,
   patchCompile,
   patchSchemaCompile,
+  unsafeCompiler,
+  setCompileErrorHandler,
 } from '../compiler'
 import { Schema } from '../schema'
 
@@ -344,4 +346,86 @@ test('registerCompiler', () => {
     array: ['compiled'],
   })
   registerCompiler(null)
+})
+
+test('safe compiler rejects globals and constructor chains', () => {
+  expect(() => compile('{{globalThis}}')).toThrowError()
+  expect(() => compile('{{window}}')).toThrowError()
+  expect(() => compile('{{eval}}')).toThrowError()
+  expect(() => compile('{{Function}}')).toThrowError()
+  expect(() => compile("{{({}).constructor}}")).toThrowError()
+  expect(() => compile("{{({}).__proto__}}")).toThrowError()
+  expect(() =>
+    compile("{{({}).constructor.constructor('return this')()}}")
+  ).toThrowError()
+  expect(() => compile('{{document}}')).toThrowError()
+})
+
+test('safe compiler supports documented expression corpus', () => {
+  const values = { aaa: '123', list: [1, 2, 3] }
+  const field = {
+    value: '123',
+    title: '',
+    query() {
+      return {
+        value() {
+          return values.aaa
+        },
+      }
+    },
+  }
+  const trusted = (input: string) => input.toUpperCase()
+  expect(
+    compile("{{$self.query().value()}}", {
+      $self: field,
+    })
+  ).toEqual('123')
+  expect(
+    compile('{{$values.list.reduce((sum, item) => sum + item, 0)}}', {
+      $values: values,
+    })
+  ).toEqual(6)
+  expect(compile('{{`size:${$values.list.length}`}}', { $values: values })).toEqual(
+    'size:3'
+  )
+  expect(
+    compile('{{$values.missing?.label ?? "none"}}', { $values: values })
+  ).toEqual('none')
+  expect(
+    compile('{{$self.title = $self.value}}', {
+      $self: field,
+    })
+  ).toEqual('123')
+  expect(field.title).toEqual('123')
+  expect(compile('{{trusted("ok")}}', { trusted })).toEqual('OK')
+  expect(
+    compile('{{{visible: $self.value === "123" ? "red" : "blue"}}}', {
+      $self: field,
+    })
+  ).toEqual({ visible: 'red' })
+})
+
+test('registerCompiler resets to the safe compiler', () => {
+  registerCompiler(() => 'compiled')
+  expect(compile('{{123}}')).toEqual('compiled')
+  registerCompiler(null)
+  expect(compile('{{123}}')).toEqual(123)
+  expect(() => compile('{{globalThis}}')).toThrowError()
+})
+
+test('unsafeCompiler remains available as an explicit adapter', () => {
+  expect(unsafeCompiler('1 + 1')).toEqual(2)
+  expect(unsafeCompiler('Function', {})).toBe(Function)
+})
+
+test('silent compile errors are observable', () => {
+  const errors: string[] = []
+  setCompileErrorHandler((error: Error) => {
+    errors.push(error.message)
+  })
+  silent(true)
+  expect(compile('{{ ( }}')).toBeUndefined()
+  expect(errors.length).toBeGreaterThan(0)
+  silent(false)
+  setCompileErrorHandler(undefined)
 })

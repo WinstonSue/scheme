@@ -1,7 +1,7 @@
 import React, { useRef, useLayoutEffect } from 'react'
 import cls from 'classnames'
 import { useTree, usePrefix, useOutline, useWorkbench } from '../../hooks'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { OutlineTreeNode } from './OutlineNode'
 import { Insertion } from './Insertion'
 import { TreeNode, Viewport } from '@designable/core'

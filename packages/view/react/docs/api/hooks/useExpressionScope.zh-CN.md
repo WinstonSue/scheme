@@ -20,13 +20,13 @@ interface useExpressionScope {
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
+import { createForm } from '@w-sue/schema-core'
 import {
   FormProvider,
   createSchemaField,
   useExpressionScope,
   RecordScope,
-} from '@sue/schema-react'
+} from '@w-sue/schema-view-react'
 
 const form = createForm()
 

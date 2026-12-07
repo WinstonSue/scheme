@@ -6,9 +6,9 @@
 
 ```tsx
 import React from 'react'
-import { FormItem, FormButtonGroup, Submit, SelectTable } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { FormItem, FormButtonGroup, Submit, SelectTable } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -61,9 +61,9 @@ export default () => {
 
 ```tsx
 import React from 'react'
-import { FormItem, FormButtonGroup, Submit, SelectTable } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { FormItem, FormButtonGroup, Submit, SelectTable } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -119,9 +119,9 @@ export default () => {
 
 ```tsx
 import React from 'react'
-import { FormItem, FormButtonGroup, Submit, SelectTable } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { FormItem, FormButtonGroup, Submit, SelectTable } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -203,9 +203,9 @@ import {
   FormButtonGroup,
   Submit,
   SelectTable,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { createSchemaField } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -348,9 +348,9 @@ export default () => {
 
 ```tsx
 import React from 'react'
-import { FormItem, FormButtonGroup, Submit, SelectTable } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { FormItem, FormButtonGroup, Submit, SelectTable } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -412,9 +412,9 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { FormItem, FormButtonGroup, Submit, SelectTable } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { FormItem, FormButtonGroup, Submit, SelectTable } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -508,9 +508,9 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { FormItem, FormButtonGroup, Submit, SelectTable } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { FormItem, FormButtonGroup, Submit, SelectTable } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -594,9 +594,9 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { FormItem, FormButtonGroup, Submit, SelectTable } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, Field } from '@sue/schema-view-react'
+import { FormItem, FormButtonGroup, Submit, SelectTable } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, Field } from '@w-sue/schema-view-react'
 
 const form = createForm()
 
@@ -642,7 +642,7 @@ export default () => (
 | filterSort    | (optionA, optionB) => number                 | 搜索时对筛选结果项的排序函数, 类似 Array.sort 里的 compareFunction                                                                   | -            |
 | onSearch      | 文本框值变化时回调                           | (inputValue) => void                                                                                                                 | -            |
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### rowSelection
 
@@ -650,8 +650,8 @@ export default () => (
 | ------------- | ------- | ------------------------------------------------------------ | ------ |
 | checkStrictly | boolean | checkable 状态下节点选择完全受控（父子数据选中状态不再关联） | true   |
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### SelectTable.Column
 
-其余 API 参考 `@sue/design-web-react` 对应组件 Table.Column 属性
+其余 API 参考 `@w-sue/design-web-react` 对应组件 Table.Column 属性

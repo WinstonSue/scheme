@@ -1,5 +1,5 @@
 import { isArr } from '@designable/shared'
-import { untracked } from '@sue/schema-core-reactive'
+import { untracked } from '@w-sue/schema-core-reactive'
 import { DEFAULT_DRIVERS, DEFAULT_EFFECTS, DEFAULT_SHORTCUTS } from './presets'
 import { Engine, TreeNode } from './models'
 import {

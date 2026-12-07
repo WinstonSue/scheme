@@ -12,5 +12,7 @@ packages/vue
 packages/element
 esm
 apps/docs-site/dist
+apps/docs-site/.vitepress/cache
+type-artefacts
 public
 package

@@ -1,6 +1,6 @@
 import { define, model, observable, autorun } from '..'
 import { observe } from '../observe'
-import { FormPath } from '@sue/schema-core-shared'
+import { FormPath } from '@w-sue/schema-core-shared'
 import { batch } from '../batch'
 
 describe('makeObservable', () => {

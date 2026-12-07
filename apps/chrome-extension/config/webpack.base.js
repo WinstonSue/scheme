@@ -53,21 +53,13 @@ module.exports = {
       },
       {
         test: /\.css$/,
-        use: [
-          {
-            loader: require.resolve('style-loader'),
-            options: {
-              singleton: true,
-            },
-          },
-          require.resolve('css-loader'),
-        ],
+        use: [require.resolve('style-loader'), require.resolve('css-loader')],
       },
       {
         test: /\.html?$/,
-        loader: require.resolve('file-loader'),
-        options: {
-          name: '[name].[ext]',
+        type: 'asset/resource',
+        generator: {
+          filename: '[name][ext]',
         },
       },
     ],

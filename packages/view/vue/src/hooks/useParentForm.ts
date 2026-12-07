@@ -1,4 +1,4 @@
-import { isObjectField, GeneralField, Form, ObjectField } from '@sue/schema-core'
+import { isObjectField, GeneralField, Form, ObjectField } from '@w-sue/schema-core'
 import { computed, type Ref } from 'vue'
 import { useField } from './useField'
 import { useForm } from './useForm'

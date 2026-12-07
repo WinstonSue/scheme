@@ -5,7 +5,7 @@ import {
   useValidNodeOffsetRect,
   useSelection,
 } from '../../hooks'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 
 export const DashedBox = observer(() => {
   const hover = useHover()

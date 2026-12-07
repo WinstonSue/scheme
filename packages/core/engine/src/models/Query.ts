@@ -1,5 +1,5 @@
-import { FormPath, isFn, each } from '@sue/schema-core-shared'
-import type { FormPathPattern } from '@sue/schema-core-shared'
+import { FormPath, isFn, each } from '@w-sue/schema-core-shared'
+import type { FormPathPattern } from '@w-sue/schema-core-shared'
 import { buildDataPath } from '../shared/internals'
 import type { GeneralField, IGeneralFieldState, IQueryProps } from '../types'
 import { Form } from './Form'

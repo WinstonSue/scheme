@@ -1,4 +1,4 @@
-import { FormPath } from '@sue/schema-core-shared'
+import { FormPath } from '@w-sue/schema-core-shared'
 import { Form } from '../models'
 import { IFormProps } from '../types'
 import {
@@ -9,7 +9,7 @@ import {
   registerValidateLocale,
   registerValidateMessageTemplateEngine,
   registerValidateRules,
-} from '@sue/schema-core-validator'
+} from '@w-sue/schema-core-validator'
 import {
   createEffectHook,
   createEffectContext,
@@ -32,6 +32,7 @@ import {
   isVoidField,
   isVoidFieldState,
 } from './checkers'
+import { FormValidateError, isFormValidateError } from './errors'
 
 const createForm = <T extends object = any>(options?: IFormProps<T>) => {
   return new Form(options)
@@ -65,4 +66,6 @@ export {
   createEffectHook,
   createEffectContext,
   useEffectForm,
+  FormValidateError,
+  isFormValidateError,
 }

@@ -1,6 +1,6 @@
-import { connect, mapProps, mapReadPretty } from '@sue/schema-view-react'
-import { Radio as AntdRadio } from '@sue/design-web-react'
-import { RadioProps, RadioGroupProps } from '@sue/design-web-react'
+import { connect, mapProps, mapReadPretty } from '@w-sue/schema-view-react'
+import { Radio as AntdRadio } from '@w-sue/design-web-react'
+import { RadioProps, RadioGroupProps } from '@w-sue/design-web-react'
 import { PreviewText } from '../preview-text'
 
 type ComposedRadio = React.FC<React.PropsWithChildren<RadioProps>> & {

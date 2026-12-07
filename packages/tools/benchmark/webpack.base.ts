@@ -7,20 +7,26 @@ import autoprefixer from 'autoprefixer'
 
 const getWorkspaceAlias = () => {
   const basePath = path.resolve(__dirname, '../../')
-  const pkg = fs.readJSONSync(path.resolve(basePath, 'package.json')) || {}
   const results = {}
-  const workspaces = pkg.workspaces
-  if (Array.isArray(workspaces)) {
-    workspaces.forEach((pattern) => {
+  const workspaceFile = path.resolve(basePath, 'pnpm-workspace.yaml')
+  const text = fs.existsSync(workspaceFile)
+    ? fs.readFileSync(workspaceFile, 'utf8')
+    : ''
+  const patterns = [...text.matchAll(/-\s*['"]([^'"]+)['"]/g)].map(
+    (match) => match[1]
+  )
+  ;(patterns.length ? patterns : ['packages/*', 'packages/*/*', 'apps/*']).forEach(
+    (pattern) => {
       const { found } = new GlobSync(pattern, { cwd: basePath })
       found.forEach((name) => {
-        const pkg = fs.readJSONSync(
-          path.resolve(basePath, name, './package.json')
-        )
-        results[pkg.name] = path.resolve(basePath, name, './src')
+        const pkgJson = path.resolve(basePath, name, './package.json')
+        const srcDir = path.resolve(basePath, name, './src')
+        if (!fs.existsSync(pkgJson) || !fs.existsSync(srcDir)) return
+        const pkg = fs.readJSONSync(pkgJson)
+        results[pkg.name] = srcDir
       })
-    })
-  }
+    }
+  )
   return results
 }
 
@@ -36,7 +42,7 @@ export default {
   },
   output: {
     path: path.resolve(__dirname, 'build'),
-    filename: '[name].[hash].bundle.js',
+    filename: '[name].[contenthash].bundle.js',
   },
   resolve: {
     modules: ['node_modules'],
@@ -46,7 +52,7 @@ export default {
   externals: {
     react: 'React',
     'react-dom': 'ReactDOM',
-    '@sue/design-web-react': 'SueDesignWebReact',
+    '@w-sue/design-web-react': 'SueDesignWebReact',
   },
   module: {
     rules: [

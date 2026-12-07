@@ -20,7 +20,7 @@ Because Schema’s learning costs are still relatively high, if you want to quic
 - Digest the core concepts carefully and have a deeper understanding of Sue.Schema.
 - Advanced guide, mainly to learn more advanced usage methods, such as custom components, from simple custom components to super complex custom components.
 - Read component documents/core library documents at any time to deepen memory
-- For the details and best practices of custom component development, it is recommended to look directly at the source code of @sue/schema-extend-react or @sue/schema-extend-react, because this is the boilerplate code and is closely related to the actual business scenario.
+- For the details and best practices of custom component development, it is recommended to look directly at the source code of @w-sue/schema-extend-react or @w-sue/schema-extend-react, because this is the boilerplate code and is closely related to the actual business scenario.
 
 ### Source code co-builder
 

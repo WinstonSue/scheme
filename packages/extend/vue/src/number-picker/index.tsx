@@ -1,5 +1,5 @@
-import { connect, mapProps, mapReadPretty } from '@sue/schema-view-vue'
-import { InputNumber } from '@sue/design-web-vue'
+import { connect, mapProps, mapReadPretty } from '@w-sue/schema-view-vue'
+import { InputNumber } from '@w-sue/design-web-vue'
 import { LoadingOutlined } from '../__builtins__/icons'
 import { h } from 'vue'
 import { PreviewText } from '../preview-text'

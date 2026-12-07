@@ -1,4 +1,4 @@
-import { define, observable, action } from '@sue/schema-core-reactive'
+import { define, observable, action } from '@w-sue/schema-core-reactive'
 
 export interface IHistoryProps<T> {
   onPush?: (item: T) => void

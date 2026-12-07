@@ -6,7 +6,7 @@ order: 2
 
 ## Description
 
-As @sue/schema-core's createObjectField React implementation, it is a bridge component specifically used to bind ViewModel and input controls, ObjectField component Property reference IFieldFactoryProps
+As @w-sue/schema-core's createObjectField React implementation, it is a bridge component specifically used to bind ViewModel and input controls, ObjectField component Property reference IFieldFactoryProps
 
 <Alert>
 When we use the ObjectField component, we must remember to pass the name attribute. At the same time, use render props to organize sub-components
@@ -22,15 +22,15 @@ type ObjectField = React.FC<React.PropsWithChildren<IFieldFactoryProps>>
 
 ```tsx
 import React from 'react'
-import { createForm, ObjectField as ObjectFieldType } from '@sue/schema-core'
+import { createForm, ObjectField as ObjectFieldType } from '@w-sue/schema-core'
 import {
   FormProvider,
   Field,
   ObjectField,
   useField,
   observer,
-} from '@sue/schema-react'
-import { Input, Button, Space } from '@sue/design-web-react'
+} from '@w-sue/schema-view-react'
+import { Input, Button, Space } from '@w-sue/design-web-react'
 
 const form = createForm()
 
@@ -88,9 +88,9 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, Field, ObjectField } from '@sue/schema-react'
-import { Input, Button, Space } from '@sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, Field, ObjectField } from '@w-sue/schema-view-react'
+import { Input, Button, Space } from '@w-sue/design-web-react'
 
 const form = createForm()
 

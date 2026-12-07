@@ -10,7 +10,7 @@ import {
   usePrefix,
   useDesigner,
 } from '../../hooks'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { TreeNode } from '@designable/core'
 import { TranslateHandler } from './TranslateHandler'
 export interface ISelectionBoxProps {

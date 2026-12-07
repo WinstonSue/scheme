@@ -1,5 +1,5 @@
-import { isFn } from '@sue/schema-core-shared'
-import { autorun, batch } from '@sue/schema-core-reactive'
+import { isFn } from '@w-sue/schema-core-shared'
+import { autorun, batch } from '@w-sue/schema-core-reactive'
 import { Form } from '../models'
 import { LifeCycleTypes } from '../types'
 import { createEffectHook } from '../shared/effective'

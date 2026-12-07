@@ -1,8 +1,13 @@
-// @ts-nocheck
+import { createPortalProvider, createPortalRoot } from '../__builtins__/portal'
 import { defineComponent, createApp, ref, h, Component } from 'vue'
-import { createForm, IFormProps, Form, onFormSubmitSuccess } from '@sue/schema-core'
-import { toJS } from '@sue/schema-core-reactive'
-import { FormProvider } from '@sue/schema-view-vue'
+import {
+  createForm,
+  IFormProps,
+  Form,
+  onFormSubmitSuccess,
+} from '@w-sue/schema-core'
+import { toJS } from '@w-sue/schema-core-reactive'
+import { FormProvider } from '@w-sue/schema-view-vue'
 import {
   isNum,
   isStr,
@@ -10,8 +15,8 @@ import {
   isFn,
   applyMiddleware,
   IMiddleware,
-} from '@sue/schema-core-shared'
-import { Button, Drawer } from '@sue/design-web-vue'
+} from '@w-sue/schema-core-shared'
+import { Button, Drawer } from '@w-sue/design-web-vue'
 import { loading } from '../__builtins__'
 
 export interface IFormDrawer {
@@ -55,7 +60,7 @@ export function FormDrawer(
   const env = {
     visible: ref(false),
     form: null as Form | null,
-    app: null as ReturnType<typeof createApp> | null,
+    app: null as ReturnType<typeof createPortalRoot> | null,
     host: null as HTMLElement | null,
   }
 
@@ -87,15 +92,12 @@ export function FormDrawer(
                   : renderer
 
               const confirm = () => {
-                loading(
-                  drawerProps.loadingText ?? 'Loading...',
-                  async () => {
-                    await env.form!.submit()
-                    const values = toJS(env.form!.values)
-                    resolve(values)
-                    formDrawer.close()
-                  }
-                ).catch(reject)
+                loading(drawerProps.loadingText ?? 'Loading...', async () => {
+                  await env.form!.submit()
+                  const values = toJS(env.form!.values)
+                  resolve(values)
+                  formDrawer.close()
+                }).catch(reject)
               }
 
               return (
@@ -131,8 +133,8 @@ export function FormDrawer(
           },
         })
 
-        env.app = createApp(DrawerComponent)
-        env.app.mount(container)
+        env.app = createPortalRoot(container, id as string)
+        env.app.render(() => h(DrawerComponent))
       })
     },
     close() {
@@ -149,5 +151,7 @@ export function FormDrawer(
 
   return formDrawer
 }
+
+FormDrawer.Portal = createPortalProvider('form-drawer')
 
 export default FormDrawer

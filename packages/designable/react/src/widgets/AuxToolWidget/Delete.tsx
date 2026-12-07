@@ -2,7 +2,7 @@ import React from 'react'
 import { TreeNode } from '@designable/core'
 import { IconWidget } from '../IconWidget'
 import { usePrefix } from '../../hooks'
-import { Button } from '@sue/design-web-react'
+import { Button } from '@w-sue/design-web-react'
 
 export interface IDeleteProps {
   node: TreeNode

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { requestIdle } from '@designable/shared'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { TextWidget, IconWidget } from '../widgets'
 import { usePrefix, useWorkbench } from '../hooks'
 import cls from 'classnames'

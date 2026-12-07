@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react'
-import { createForm } from '@sue/schema-core'
-import { Form } from '@sue/schema-extend-react'
-import { observer } from '@sue/schema-view-react'
+import { createForm } from '@w-sue/schema-core'
+import { Form } from '@w-sue/schema-extend-react'
+import { observer } from '@w-sue/schema-view-react'
 import { requestIdle, cancelIdle } from '@designable/shared'
 import {
   usePrefix,
@@ -16,7 +16,7 @@ import { SchemaField } from './SchemaField'
 import { ISettingFormProps } from './types'
 import { SettingsFormContext } from './shared/context'
 import { useLocales, useSnapshot } from './effects'
-import { Empty } from '@sue/design-web-react'
+import { Empty } from '@w-sue/design-web-react'
 import cls from 'classnames'
 import './styles.less'
 

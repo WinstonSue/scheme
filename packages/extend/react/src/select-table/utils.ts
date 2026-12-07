@@ -1,4 +1,4 @@
-import { isArr, isFn } from '@sue/schema-core-shared'
+import { isArr, isFn } from '@w-sue/schema-core-shared'
 import { useFlatOptions } from './useFlatOptions'
 
 /**

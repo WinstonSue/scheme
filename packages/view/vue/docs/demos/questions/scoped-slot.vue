@@ -6,9 +6,9 @@
 
 <script>
 import { h } from 'vue'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-vue'
-import { observer } from '@sue/schema-view-vue'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-vue'
+import { observer } from '@w-sue/schema-view-vue'
 
 // 带有作用域插槽的普通组件
 const TextPreviewer = (props, { slots }) => {

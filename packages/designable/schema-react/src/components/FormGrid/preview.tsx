@@ -1,5 +1,5 @@
 import React from 'react'
-import { FormGrid as SchemaGrid } from '@sue/schema-extend-react'
+import { FormGrid as SchemaGrid } from '@w-sue/schema-extend-react'
 import { TreeNode, createBehavior, createResource } from '@designable/core'
 import {
   DnFC,
@@ -7,7 +7,7 @@ import {
   useNodeIdProps,
   DroppableWidget,
 } from '@designable/react'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { LoadTemplate } from '../../common/LoadTemplate'
 import { createFieldSchema } from '../Field'
 import { AllSchemas } from '../../schemas'

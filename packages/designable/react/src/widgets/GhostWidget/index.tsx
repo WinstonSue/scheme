@@ -1,8 +1,8 @@
 import React, { useRef, useEffect } from 'react'
 import { useCursor, usePrefix, useDesigner } from '../../hooks'
 import { CursorStatus } from '@designable/core'
-import { autorun } from '@sue/schema-core-reactive'
-import { observer } from '@sue/schema-view-react'
+import { autorun } from '@w-sue/schema-core-reactive'
+import { observer } from '@w-sue/schema-view-react'
 import { NodeTitleWidget } from '../NodeTitleWidget'
 import './styles.less'
 

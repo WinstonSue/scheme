@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Input, Button } from '@sue/design-web-react'
+import { Input, Button } from '@w-sue/design-web-react'
 
 interface IVerifyCodeProps {
   value?: any

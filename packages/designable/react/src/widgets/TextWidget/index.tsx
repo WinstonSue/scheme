@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react'
 import { isStr, isPlainObj } from '@designable/shared'
 import { GlobalRegistry, IDesignerMiniLocales } from '@designable/core'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 
 export interface ITextWidgetProps {
   componentName?: string

@@ -1,5 +1,5 @@
 import { render } from '@testing-library/vue'
-import { createForm } from '@sue/schema-core'
+import { createForm } from '@w-sue/schema-core'
 import { defineComponent, h } from 'vue'
 import { FormProvider, ExpressionScope, createSchemaField } from '..'
 

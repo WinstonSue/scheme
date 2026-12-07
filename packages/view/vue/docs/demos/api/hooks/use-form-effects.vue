@@ -11,11 +11,11 @@
 
 <script>
 import { defineComponent, h } from 'vue'
-import { createForm, onFieldReact } from '@sue/schema-core'
-import { FormProvider, Field, useFormEffects } from '@sue/schema-view-vue'
-import { Form, Input } from '@sue/design-web-vue'
-import '@sue/design-spec/reset.css'
-import '@sue/design-web-vue/dist/sue.css'
+import { createForm, onFieldReact } from '@w-sue/schema-core'
+import { FormProvider, Field, useFormEffects } from '@w-sue/schema-view-vue'
+import { Form, Input } from '@w-sue/design-web-vue'
+import '@w-sue/design-spec/reset.css'
+import '@w-sue/design-web-vue/dist/sue.css'
 
 const Custom = defineComponent({
   setup() {

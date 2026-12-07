@@ -1,6 +1,6 @@
 import React from 'react'
-import { FormPath } from '@sue/schema-core'
-import { toJS } from '@sue/schema-core-reactive'
+import { FormPath } from '@w-sue/schema-core'
+import { toJS } from '@w-sue/schema-core-reactive'
 import {
   ArrayField,
   Field as InternalField,
@@ -9,9 +9,9 @@ import {
   observer,
   ISchema,
   Schema,
-} from '@sue/schema-view-react'
-import { FormItem } from '@sue/schema-extend-react'
-import { each, reduce } from '@sue/schema-core-shared'
+} from '@w-sue/schema-view-react'
+import { FormItem } from '@w-sue/schema-extend-react'
+import { each, reduce } from '@w-sue/schema-core-shared'
 import { createBehavior } from '@designable/core'
 import {
   useDesigner,

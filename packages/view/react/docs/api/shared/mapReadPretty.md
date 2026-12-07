@@ -16,15 +16,15 @@ interface mapReadPretty<Target extends React.FC> {
 
 ```tsx
 import React, { useMemo } from 'react'
-import { createForm } from '@sue/schema-core'
+import { createForm } from '@w-sue/schema-core'
 import {
   FormProvider,
   Field,
   connect,
   mapProps,
   mapReadPretty,
-} from '@sue/schema-react'
-import { Input as AntdInput, Form } from '@sue/design-web-react'
+} from '@w-sue/schema-view-react'
+import { Input as AntdInput, Form } from '@w-sue/design-web-react'
 
 // FormItem UI component
 const FormItem = connect(

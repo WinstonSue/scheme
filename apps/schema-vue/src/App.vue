@@ -1,10 +1,12 @@
 <template>
-  <div class="layout">
+  <ConfigProvider :theme="{ algorithm: appearance === 'dark' ? theme.darkAlgorithm : theme.defaultAlgorithm }">
+  <div class="layout" :data-theme="appearance">
     <header class="header">
-      <h1>JSON Schema → Vue 表单</h1>
+      <h1>JSON Schema → Vue 表单 · Sue Design 0.3</h1>
+      <Button @click="appearance = appearance === 'dark' ? 'light' : 'dark'">切换明暗主题</Button>
       <p class="hint">
         左侧粘贴 Schema JSON Schema；右侧由 <code>SchemaField</code> 与
-        <code>@sue/schema-extend-vue</code> 实时渲染。
+        <code>@w-sue/schema-extend-vue</code> 实时渲染。
       </p>
     </header>
     <div class="panes">
@@ -47,6 +49,7 @@
       </section>
     </div>
   </div>
+  </ConfigProvider>
 </template>
 
 <script setup lang="ts">
@@ -59,6 +62,12 @@ import {
   FormItem,
   FormLayout,
   FormStep,
+  AutoComplete,
+  Mentions,
+  Rate,
+  Slider,
+  Segmented,
+  ColorPicker,
   Input,
   NumberPicker,
   Radio,
@@ -66,15 +75,19 @@ import {
   Submit,
   Switch,
   createFormStep,
-} from '@sue/schema-extend-vue'
-import { createForm, setValidateLanguage } from '@sue/schema-core'
-import type { Form as SchemaForm } from '@sue/schema-core'
+} from '@w-sue/schema-extend-vue'
+import { createForm, setValidateLanguage } from '@w-sue/schema-core'
+import type { Form as SchemaForm } from '@w-sue/schema-core'
 import {
   FormConsumer,
   FormProvider,
   createSchemaField,
-} from '@sue/schema-view-vue'
+} from '@w-sue/schema-view-vue'
+import { ConfigProvider, Button, theme } from '@w-sue/design-web-vue'
+import '@w-sue/design-spec/tokens.css'
 import { defineComponent, h, ref, shallowRef, watch } from 'vue'
+
+const appearance = ref<'light' | 'dark'>('light')
 
 setValidateLanguage('zh-CN')
 
@@ -129,6 +142,47 @@ const DEFAULT_SCHEMA = `{
           "x-component": "FormStep.StepPane",
           "x-component-props": { "title": "更多" },
           "properties": {
+  "rating": {
+    "type": "number",
+    "title": "评分",
+    "x-decorator": "FormItem",
+    "x-component": "Rate"
+  },
+  "channel": {
+    "type": "string",
+    "title": "通知方式",
+    "enum": [
+      {
+        "label": "邮件",
+        "value": "email"
+      },
+      {
+        "label": "短信",
+        "value": "sms"
+      }
+    ],
+    "x-decorator": "FormItem",
+    "x-component": "Segmented"
+  },
+  "brandColor": {
+    "type": "string",
+    "title": "品牌颜色",
+    "default": "#1677ff",
+    "x-decorator": "FormItem",
+    "x-component": "ColorPicker",
+    "x-component-props": {
+      "showText": true
+    }
+  },
+  "verification": {
+    "type": "string",
+    "title": "验证码",
+    "x-decorator": "FormItem",
+    "x-component": "Input.OTP",
+    "x-component-props": {
+      "length": 6
+    }
+  },
             "birthday": {
               "type": "string",
               "title": "生日",
@@ -183,7 +237,13 @@ const { SchemaField } = createSchemaField({
     FormLayout,
     FormStep,
     'FormStep.StepPane': FormStep.StepPane,
-    Input,
+    AutoComplete,
+  Mentions,
+  Rate,
+  Slider,
+  Segmented,
+  ColorPicker,
+  Input,
     InputNumber: NumberPicker,
     NumberPicker,
     Select,
@@ -276,8 +336,8 @@ watch(
   min-height: 100vh;
   padding: 1rem 1.25rem 2rem;
   box-sizing: border-box;
-  background: #f5f5f7;
-  color: #1d1d1f;
+  background: var(--sue-color-bg-layout, #f9f9f9);
+  color: var(--sue-color-text, #0d0d0d);
   font-family:
     system-ui,
     -apple-system,
@@ -300,13 +360,13 @@ watch(
 .hint {
   margin: 0;
   font-size: 0.875rem;
-  color: #6e6e73;
+  color: var(--sue-color-text-secondary);
 }
 
 .hint code {
   font-size: 0.8em;
   padding: 0.1em 0.35em;
-  background: #e8e8ed;
+  background: var(--sue-color-fill-secondary);
   border-radius: 4px;
 }
 
@@ -328,9 +388,9 @@ watch(
 .pane {
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--sue-color-bg-container);
   border-radius: 10px;
-  border: 1px solid #e5e5ea;
+  border: 1px solid var(--sue-color-border-secondary);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   overflow: hidden;
 }
@@ -340,10 +400,10 @@ watch(
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #86868b;
+  color: var(--sue-color-text-tertiary);
   padding: 0.65rem 1rem;
-  border-bottom: 1px solid #f0f0f2;
-  background: #fafafa;
+  border-bottom: 1px solid var(--sue-color-border-secondary);
+  background: var(--sue-color-fill-alter);
 }
 
 .json-input {
@@ -356,7 +416,7 @@ watch(
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
   font-size: 13px;
   line-height: 1.5;
-  background: #fff;
+  background: var(--sue-color-bg-container);
 }
 
 .json-input:focus {
@@ -367,9 +427,9 @@ watch(
   margin: 0;
   padding: 0.5rem 1rem;
   font-size: 0.8125rem;
-  color: #d4380d;
-  background: #fff2e8;
-  border-top: 1px solid #ffbb96;
+  color: var(--sue-color-error);
+  background: var(--sue-color-error-bg);
+  border-top: 1px solid var(--sue-color-error-border);
 }
 
 .preview-pane .form-wrap {
@@ -380,7 +440,7 @@ watch(
 
 .placeholder {
   padding: 2rem 1.25rem;
-  color: #86868b;
+  color: var(--sue-color-text-tertiary);
   font-size: 0.9rem;
 }
 
@@ -394,9 +454,9 @@ watch(
 .ghost-btn {
   height: 32px;
   padding: 0 12px;
-  border: 1px solid #d9d9d9;
+  border: 1px solid var(--sue-color-border);
   border-radius: 6px;
-  background: #fff;
+  background: var(--sue-color-bg-container);
   cursor: pointer;
 }
 
@@ -408,20 +468,20 @@ watch(
 .submit-msg {
   margin: 0.75rem 0 0;
   font-size: 0.8125rem;
-  color: #1677ff;
+  color: var(--sue-color-primary);
 }
 
 .values {
   margin-top: 1.5rem;
   padding-top: 1rem;
-  border-top: 1px solid #f0f0f2;
+  border-top: 1px solid var(--sue-color-border-secondary);
 }
 
 .values-label {
   display: block;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #86868b;
+  color: var(--sue-color-text-tertiary);
   margin-bottom: 0.5rem;
 }
 
@@ -430,7 +490,7 @@ watch(
   padding: 0.75rem;
   font-size: 12px;
   line-height: 1.45;
-  background: #f5f5f7;
+  background: var(--sue-color-bg-layout, #f9f9f9);
   border-radius: 6px;
   overflow: auto;
   max-height: 200px;

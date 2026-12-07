@@ -1,4 +1,4 @@
-import { createForm } from '@sue/schema-core'
+import { createForm } from '@w-sue/schema-core'
 import { useFieldSchema, useField, Schema } from '../'
 import {
   FormProvider,

@@ -1,5 +1,5 @@
 import React from 'react'
-import { NumberPicker as SchemaNumberPicker } from '@sue/schema-extend-react'
+import { NumberPicker as SchemaNumberPicker } from '@w-sue/schema-extend-react'
 import { createBehavior, createResource } from '@designable/core'
 import { DnFC } from '@designable/react'
 import { createFieldSchema } from '../Field'

@@ -1,5 +1,5 @@
-import { connect, mapProps, mapReadPretty } from '@sue/schema-view-vue'
-import { Checkbox as AntdCheckbox, CheckboxGroup } from '@sue/design-web-vue'
+import { connect, mapProps, mapReadPretty } from '@w-sue/schema-view-vue'
+import { Checkbox as AntdCheckbox, CheckboxGroup } from '@w-sue/design-web-vue'
 import { PreviewText } from '../preview-text'
 
 const CheckboxGroupConnected = connect(

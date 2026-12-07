@@ -1,17 +1,17 @@
 import React, { Fragment, useMemo } from 'react'
-import { Collapse, Badge } from '@sue/design-web-react'
-import { model, markRaw } from '@sue/schema-core-reactive'
-import { CollapseProps, CollapsePanelProps } from '@sue/design-web-react'
+import { Collapse, Badge } from '@w-sue/design-web-react'
+import { model, markRaw } from '@w-sue/schema-core-reactive'
+import { CollapseProps, CollapsePanelProps } from '@w-sue/design-web-react'
 import {
   useField,
   observer,
   useFieldSchema,
   RecursionField,
-} from '@sue/schema-view-react'
-import { Schema, SchemaKey } from '@sue/schema-core-schema'
+} from '@w-sue/schema-view-react'
+import { Schema, SchemaKey } from '@w-sue/schema-core-schema'
 import cls from 'classnames'
 import { usePrefixCls } from '../__builtins__'
-import { toArr } from '@sue/schema-core-shared'
+import { toArr } from '@w-sue/schema-core-shared'
 
 type ActiveKeys = string | number | Array<string | number>
 

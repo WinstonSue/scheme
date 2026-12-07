@@ -1,5 +1,5 @@
 import { defineComponent, ref, onMounted, PropType } from 'vue'
-import { Space } from '@sue/design-web-vue'
+import { Space } from '@w-sue/design-web-vue'
 import { BaseItem, IFormItemProps } from '../form-item'
 import { usePrefixCls } from '../__builtins__'
 import cls from 'classnames'

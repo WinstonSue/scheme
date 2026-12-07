@@ -59,7 +59,12 @@ export const clone = (values: any) => {
     }
     const res = {}
     for (const key in values) {
-      if (Object.hasOwnProperty.call(values, key)) {
+      if (
+        Object.hasOwnProperty.call(values, key) &&
+        key !== '__proto__' &&
+        key !== 'prototype' &&
+        key !== 'constructor'
+      ) {
         res[key] = clone(values[key])
       }
     }

@@ -3,7 +3,7 @@
   "compilerOptions": {
     "outDir": "./lib",
     "paths": {
-      "@sue/schema-*": ["packages/*", "apps/*"]
+      "@w-sue/schema-*": ["packages/*", "apps/*"]
     },
     "declaration": true
   }

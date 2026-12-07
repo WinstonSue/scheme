@@ -1,4 +1,4 @@
-import { isFn, isArr } from '@sue/schema-core-shared'
+import { isFn, isArr } from '@w-sue/schema-core-shared'
 import { SchemaPatch } from './types'
 
 const patches: SchemaPatch[] = []

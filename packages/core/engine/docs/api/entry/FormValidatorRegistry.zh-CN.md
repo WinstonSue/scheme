@@ -21,7 +21,7 @@ interface setValidateLanguage {
 #### 用例
 
 ```ts
-import { setValidateLanguage } from '@sue/schema-core'
+import { setValidateLanguage } from '@w-sue/schema-core'
 
 setValidateLanguage('en-US')
 
@@ -45,7 +45,7 @@ interface registerValidateFormats {
 #### 用例
 
 ```ts
-import { registerValidateFormats } from '@sue/schema-core'
+import { registerValidateFormats } from '@w-sue/schema-core'
 
 registerValidateFormats({
   integer: /^[+-]?\d+$/,
@@ -73,7 +73,7 @@ interface registerValidateLocale {
 #### 用例
 
 ```ts
-import { registerValidateLocale } from '@sue/schema-core'
+import { registerValidateLocale } from '@w-sue/schema-core'
 
 registerValidateLocale({
   ja: {
@@ -99,7 +99,7 @@ interface registerValidateMessageTemplateEngine {
 #### 用例
 
 ```ts
-import { registerValidateMessageTemplateEngine } from '@sue/schema-core'
+import { registerValidateMessageTemplateEngine } from '@w-sue/schema-core'
 
 registerValidateMessageTemplateEngine((message, context) => {
   return message.replace(/\<\%\s*([\w.]+)\s*\%\>/g, (_, $0) => {
@@ -131,7 +131,7 @@ interface registerValidateRules {
 #### 用例
 
 ```ts
-import { registerValidateRules } from '@sue/schema-core'
+import { registerValidateRules } from '@w-sue/schema-core'
 
 registerValidateRules({
   custom(value) {
@@ -157,7 +157,7 @@ interface getValidateLocaleIOSCode {
 #### 用例
 
 ```ts
-import { getValidateLocaleIOSCode } from '@sue/schema-core'
+import { getValidateLocaleIOSCode } from '@w-sue/schema-core'
 
 getValidateLocaleIOSCode('en')
 

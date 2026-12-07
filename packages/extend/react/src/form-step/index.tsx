@@ -1,15 +1,15 @@
 import React, { Fragment } from 'react'
-import { define, observable, action, markRaw, model } from '@sue/schema-core-reactive'
+import { define, observable, action, markRaw, model } from '@w-sue/schema-core-reactive'
 import cls from 'classnames'
-import { Form, VoidField } from '@sue/schema-core'
+import { Form, VoidField, isFormValidateError } from '@w-sue/schema-core'
 import {
   connect,
   useField,
   observer,
   useFieldSchema,
   RecursionField,
-} from '@sue/schema-view-react'
-import { Schema, SchemaKey } from '@sue/schema-core-schema'
+} from '@w-sue/schema-view-react'
+import { Schema, SchemaKey } from '@w-sue/schema-core-schema'
 import { usePrefixCls } from '../__builtins__'
 
 export interface IFormStep {
@@ -19,8 +19,8 @@ export interface IFormStep {
   allowBack: boolean
   setCurrent(key: number): void
   submit: Form['submit']
-  next(): void
-  back(): void
+  next(): Promise<boolean>
+  back(): Promise<boolean>
 }
 
 export interface IStepProps {
@@ -85,6 +85,7 @@ const createFormStep = (defaultCurrent = 0): IFormStep => {
 
   const setDisplay = action.bound((target: number) => {
     const currentStep = env.steps[target]
+    if (!currentStep) return
     env.steps.forEach(({ name }) => {
       env.form.query(`${env.field.address}.${name}`).take((field) => {
         if (name === currentStep.name) {
@@ -95,6 +96,11 @@ const createFormStep = (defaultCurrent = 0): IFormStep => {
       })
     })
   })
+
+  const clamp = (key: number) => {
+    if (!env.steps.length) return 0
+    return Math.min(Math.max(key, 0), env.steps.length - 1)
+  }
 
   const next = action.bound(() => {
     if (formStep.allowNext) {
@@ -116,8 +122,9 @@ const createFormStep = (defaultCurrent = 0): IFormStep => {
     },
     current: defaultCurrent,
     setCurrent(key: number) {
-      setDisplay(key)
-      formStep.current = key
+      const nextIndex = clamp(key)
+      setDisplay(nextIndex)
+      formStep.current = nextIndex
     },
     get allowNext() {
       return formStep.current < env.steps.length - 1
@@ -128,13 +135,21 @@ const createFormStep = (defaultCurrent = 0): IFormStep => {
     async next() {
       try {
         await env.form.validate()
-        if (env.form.valid) {
-          next()
+      } catch (error) {
+        if (!isFormValidateError(error)) {
+          throw error
         }
-      } catch {}
+      }
+      if (env.form.valid && formStep.allowNext) {
+        next()
+        return true
+      }
+      return false
     },
     async back() {
+      if (!formStep.allowBack) return false
       back()
+      return true
     },
     async submit(onSubmit) {
       return env.form?.submit?.(onSubmit)
@@ -149,7 +164,10 @@ export const FormStep = connect(
     const prefixCls = usePrefixCls('schema-step')
     const schema = useFieldSchema()
     const steps = parseSteps(schema)
-    const current = props.current || formStep?.current || 0
+    const current = props.current ?? formStep?.current ?? 0
+    const bounded = steps.length
+      ? Math.min(Math.max(current, 0), steps.length - 1)
+      : 0
     formStep?.connect?.(steps, field)
     return (
       <div className={cls(prefixCls, className)}>
@@ -158,7 +176,7 @@ export const FormStep = connect(
             <li
               key={key}
               className={cls(`${prefixCls}-item`, {
-                [`${prefixCls}-item-active`]: key === current,
+                [`${prefixCls}-item-active`]: key === bounded,
               })}
             >
               <span className={`${prefixCls}-item-index`}>{key + 1}</span>
@@ -167,7 +185,7 @@ export const FormStep = connect(
           ))}
         </ol>
         {steps.map(({ name, schema }, key) => {
-          if (key !== current) return
+          if (key !== bounded) return
           return <RecursionField key={key} name={name} schema={schema} />
         })}
       </div>

@@ -3,9 +3,43 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [],
-  "linked": [],
-  "access": "public",
-  "baseBranch": "master",
+  "linked": [
+    [
+      "@w-sue/schema-core",
+      "@w-sue/schema-core-engine",
+      "@w-sue/schema-core-schema",
+      "@w-sue/schema-core-shared",
+      "@w-sue/schema-core-path",
+      "@w-sue/schema-core-reactive",
+      "@w-sue/schema-core-validator"
+    ],
+    [
+      "@w-sue/schema-view-react",
+      "@w-sue/schema-view-vue",
+      "@w-sue/schema-view-grid"
+    ],
+    [
+      "@w-sue/schema-extend-react",
+      "@w-sue/schema-extend-vue"
+    ],
+    [
+      "@designable/core",
+      "@designable/shared",
+      "@designable/react",
+      "@designable/react-sandbox",
+      "@designable/react-settings-form",
+      "@designable/schema-react",
+      "@designable/schema-setters",
+      "@designable/schema-transformer"
+    ]
+  ],
+  "access": "restricted",
+  "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": []
+  "ignore": [
+    "@w-sue/schema-chrome-extension",
+    "@w-sue/schema-docs-site",
+    "@apps/schema-vue",
+    "@designable/demo"
+  ]
 }

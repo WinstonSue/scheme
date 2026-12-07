@@ -1,4 +1,4 @@
-import { InputNumber } from '@sue/design-web-react'
+import { InputNumber } from '@w-sue/design-web-react'
 import { createPolyInput } from '../PolyInput'
 import type { IInput } from '../PolyInput'
 import type React from 'react'

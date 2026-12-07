@@ -1,4 +1,4 @@
-import { define, observable, batch, reaction } from '@sue/schema-core-reactive'
+import { define, observable, batch, reaction } from '@w-sue/schema-core-reactive'
 import { ChildListMutationObserver } from './observer'
 import { ResizeObserver } from '@juggle/resize-observer'
 export interface IGridOptions {

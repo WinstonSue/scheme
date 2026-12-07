@@ -1,3 +1,5 @@
+import { ConfigProvider } from '@w-sue/design-web-react'
+import { useSchemaTheme } from '../__builtins__/theme'
 import React, { createContext, useContext } from 'react'
 import { useResponsiveFormLayout } from './useResponsiveFormLayout'
 import { usePrefixCls } from '../__builtins__'
@@ -18,7 +20,7 @@ export interface IFormLayoutProps {
   labelCol?: number | number[]
   wrapperCol?: number | number[]
   fullness?: boolean
-  size?: 'small' | 'default' | 'large'
+  size?: 'small' | 'default' | 'medium' | 'large'
   layout?:
     | 'vertical'
     | 'horizontal'
@@ -74,6 +76,7 @@ export const FormLayout: React.FC<React.PropsWithChildren<IFormLayoutProps>> & {
   style,
   ...otherProps
 }) => {
+  const themeStyle = useSchemaTheme()
   const { ref, props } = useResponsiveFormLayout(otherProps)
   const deepLayout = useFormDeepLayout()
   const formPrefixCls = usePrefixCls('form', { prefixCls })
@@ -110,8 +113,16 @@ export const FormLayout: React.FC<React.PropsWithChildren<IFormLayoutProps>> & {
     )
   }
   return (
-    <div ref={ref} className={layoutClassName} style={style}>
-      {renderChildren()}
+    <div
+      ref={ref}
+      className={layoutClassName}
+      style={{ ...themeStyle, ...style }}
+    >
+      <ConfigProvider
+        componentSize={props.size === 'default' ? 'medium' : props.size}
+      >
+        {renderChildren()}
+      </ConfigProvider>
     </div>
   )
 }

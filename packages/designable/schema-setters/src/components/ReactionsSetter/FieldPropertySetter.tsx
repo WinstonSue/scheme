@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import { TextWidget, usePrefix } from '@designable/react'
-import { Menu } from '@sue/design-web-react'
+import { Menu } from '@w-sue/design-web-react'
 import { MonacoInput } from '@designable/react-settings-form'
-import { isPlainObj, reduce } from '@sue/schema-core-shared'
+import { isPlainObj, reduce } from '@w-sue/schema-core-shared'
 import { FieldProperties } from './properties'
 export interface IFieldProperty {
   [key: string]: string

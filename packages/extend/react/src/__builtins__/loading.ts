@@ -1,4 +1,4 @@
-import { message } from '@sue/design-web-react'
+import { message } from '@w-sue/design-web-react'
 
 export const loading = async (
   title: React.ReactNode = 'Loading...',

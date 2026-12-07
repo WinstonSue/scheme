@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react'
-import { Space, Button, Radio } from '@sue/design-web-react'
+import { Space, Button, Radio } from '@w-sue/design-web-react'
 import { useDesigner, TextWidget } from '@designable/react'
 import { GlobalRegistry } from '@designable/core'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { loadInitialSchema, saveSchema } from '../service'
 
 export const ActionsWidget = observer(() => {

@@ -477,3 +477,17 @@ test('path methods', () => {
   const matcher = Path.match('a.b.c')
   expect(Path.parse(matcher).segments).toEqual(['a', 'b', 'c'])
 })
+
+test('rejects prototype pollution keys', () => {
+  const target: any = {}
+  Path.setIn(target, '__proto__.polluted', true)
+  Path.setIn(target, 'constructor.prototype.polluted', true)
+  expect(({} as any).polluted).toBeUndefined()
+  expect(Object.prototype.hasOwnProperty.call(Object.prototype, 'polluted')).toBe(
+    false
+  )
+  expect(Path.getIn({ a: 1 }, '__proto__')).toBeUndefined()
+  const source = { a: { b: 1 } }
+  Path.deleteIn(source, '__proto__')
+  expect(source.a.b).toEqual(1)
+})

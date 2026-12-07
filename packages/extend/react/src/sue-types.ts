@@ -1,5 +1,5 @@
-import type { GetProps, TableProps } from '@sue/design-web-react'
-import { Checkbox, DatePicker, Input, Table, Upload } from '@sue/design-web-react'
+import type { GetProps, TableProps } from '@w-sue/design-web-react'
+import { Checkbox, DatePicker, Input, Table, Upload } from '@w-sue/design-web-react'
 
 export type ColumnProps<T = any> = NonNullable<TableProps<T>['columns']>[number]
 export type CheckboxGroupProps = GetProps<typeof Checkbox.Group>

@@ -10,9 +10,9 @@ import {
   IFormProps,
   Form,
   onFormSubmitSuccess,
-} from '@sue/schema-core'
-import { toJS } from '@sue/schema-core-reactive'
-import { FormProvider, observer, ReactFC } from '@sue/schema-view-react'
+} from '@w-sue/schema-core'
+import { toJS } from '@w-sue/schema-core-reactive'
+import { FormProvider, observer, ReactFC } from '@w-sue/schema-view-react'
 import {
   isNum,
   isStr,
@@ -20,8 +20,8 @@ import {
   isFn,
   applyMiddleware,
   IMiddleware,
-} from '@sue/schema-core-shared'
-import { Drawer, DrawerProps } from '@sue/design-web-react'
+} from '@w-sue/schema-core-shared'
+import { Drawer, DrawerProps } from '@w-sue/design-web-react'
 import { createPortalProvider, createPortalRoot, loading } from '../__builtins__'
 
 type FormDrawerRenderer =

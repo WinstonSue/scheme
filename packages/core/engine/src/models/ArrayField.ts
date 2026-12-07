@@ -1,5 +1,5 @@
-import { isArr, move } from '@sue/schema-core-shared'
-import { action, reaction } from '@sue/schema-core-reactive'
+import { isArr, move } from '@w-sue/schema-core-shared'
+import { action, reaction } from '@w-sue/schema-core-reactive'
 import {
   spliceArrayState,
   exchangeArrayState,
@@ -95,6 +95,10 @@ export class ArrayField<
   shift = () => {
     if (!isArr(this.value)) return
     return action(() => {
+      spliceArrayState(this, {
+        startIndex: 0,
+        deleteCount: 1,
+      })
       this.value.shift()
       return this.onInput(this.value)
     })

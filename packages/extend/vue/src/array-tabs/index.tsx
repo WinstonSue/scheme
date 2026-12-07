@@ -1,8 +1,7 @@
-// @ts-nocheck
 import { defineComponent, ref } from 'vue'
-import { Tabs, Badge } from '@sue/design-web-vue'
-import { ArrayField } from '@sue/schema-core'
-import { useField, useFieldSchema, RecursionField } from '@sue/schema-view-vue'
+import { Tabs, Badge } from '@w-sue/design-web-vue'
+import { ArrayField } from '@w-sue/schema-core'
+import { useField, useFieldSchema, RecursionField } from '@w-sue/schema-view-vue'
 import { ArrayBase } from '../array-base'
 
 export const ArrayTabs = defineComponent({
@@ -36,7 +35,7 @@ export const ArrayTabs = defineComponent({
           label: tabLabel,
           closable: index !== 0,
           forceRender: true,
-          children: (
+          content: (
             <ArrayBase.Item index={index} record={_item}>
               <RecursionField schema={schemaItems} name={index} />
             </ArrayBase.Item>

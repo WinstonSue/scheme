@@ -1,10 +1,10 @@
 import dayjs from 'dayjs'
-import { connect, mapProps, mapReadPretty } from '@sue/schema-view-react'
-import { TimePicker as AntdTimePicker } from '@sue/design-web-react'
+import { connect, mapProps, mapReadPretty } from '@w-sue/schema-view-react'
+import { TimePicker as AntdTimePicker } from '@w-sue/design-web-react'
 import {
   TimePickerProps as AntdTimePickerProps,
   TimeRangePickerProps,
-} from '@sue/design-web-react'
+} from '@w-sue/design-web-react'
 import { PreviewText } from '../preview-text'
 import { formatMomentValue, momentable } from '../__builtins__'
 

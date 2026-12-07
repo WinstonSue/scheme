@@ -6,7 +6,7 @@ import {
   useValidNodeOffsetRect,
   usePrefix,
 } from '../../hooks'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { CursorStatus, ClosestPosition, TreeNode } from '@designable/core'
 import cls from 'classnames'
 interface ICoverRectProps {

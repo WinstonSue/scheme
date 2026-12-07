@@ -1,5 +1,5 @@
-import { connect, mapProps } from '@sue/schema-view-vue'
-import { Transfer as AntdTransfer } from '@sue/design-web-vue'
+import { connect, mapProps } from '@w-sue/schema-view-vue'
+import { Transfer as AntdTransfer } from '@w-sue/design-web-vue'
 
 export const Transfer = connect(
   AntdTransfer,

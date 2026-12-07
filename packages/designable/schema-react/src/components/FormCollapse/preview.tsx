@@ -1,7 +1,7 @@
 import React, { Fragment, useState } from 'react'
-import { observer } from '@sue/schema-view-react'
-import { Collapse } from '@sue/design-web-react'
-import { CollapseProps, CollapsePanelProps } from '@sue/design-web-react'
+import { observer } from '@w-sue/schema-view-react'
+import { Collapse } from '@w-sue/design-web-react'
+import { CollapseProps, CollapsePanelProps } from '@w-sue/design-web-react'
 import { TreeNode, createBehavior, createResource } from '@designable/core'
 import {
   useTreeNode,
@@ -10,7 +10,7 @@ import {
   TreeNodeWidget,
   DnFC,
 } from '@designable/react'
-import { toArr } from '@sue/schema-core-shared'
+import { toArr } from '@w-sue/schema-core-shared'
 import { LoadTemplate } from '../../common/LoadTemplate'
 import { useDropTemplate } from '../../hooks'
 import { createVoidFieldSchema } from '../Field'

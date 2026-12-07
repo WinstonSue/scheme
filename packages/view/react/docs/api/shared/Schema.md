@@ -2,13 +2,13 @@
 
 ## Description
 
-The core part of the @sue/schema-react protocol driver. Schema is a general class in which users can use it by themselves. At the same time, both SchemaField and RecursionField rely on it. It has several core capabilities:
+The core part of the @w-sue/schema-view-react protocol driver. Schema is a general class in which users can use it by themselves. At the same time, both SchemaField and RecursionField rely on it. It has several core capabilities:
 
 - Ability to parse json-schema
 - The ability to convert json-schema to Field Model
 - The ability to compile json-schema expressions
 
-You can export the Schema Class from @sue/schema-react, but if you don’t want to use @sue/schema-react, you can rely on the @sue/schema-json-schema package alone
+You can export the Schema Class from @w-sue/schema-view-react, but if you don’t want to use @w-sue/schema-view-react, you can rely on the @w-sue/schema-core-schema package alone
 
 ## Constructor
 
@@ -332,7 +332,7 @@ Convert the current Schema object into a Schema field model attribute, refer to 
 #### Signature
 
 ```ts
-import { IFieldFactoryProps } from '@sue/schema-core'
+import { IFieldFactoryProps } from '@w-sue/schema-core'
 
 interface toFieldProps {
   (): IFieldFactoryProps
@@ -417,13 +417,23 @@ interface isSchemaInstance {
 
 #### Description
 
-Register the expression compiler
+Register the expression compiler. Data expressions are **safe by default**: they are evaluated from an Acorn AST against the provided scope only. Global objects (`globalThis`, `window`, `document`, `eval`, `Function`) and dangerous property chains (`constructor`, `prototype`, `__proto__`, `call`/`apply`/`bind`) are rejected.
+
+If an existing Schema needs arbitrary JavaScript, explicitly register `unsafeCompiler` and accept the CSP/trust risk:
+
+```ts
+import { Schema, unsafeCompiler } from '@w-sue/schema-core-schema'
+
+Schema.registerCompiler(unsafeCompiler)
+```
+
+Passing a non-function (for example `null`) resets the compiler back to the safe default.
 
 #### Signature
 
 ```ts
 interface registerCompiler {
-  (compiler: (expression: string, scope: any) => any): void
+  (compiler?: (expression: string, scope: any) => any | null): void
 }
 ```
 
@@ -460,7 +470,7 @@ interface registerVoidComponents {
 #### Example
 
 ```ts
-import { Schema } from '@sue/schema-react'
+import { Schema } from '@w-sue/schema-view-react'
 
 Schema.registerVoidComponents(['card', 'tab', 'step'])
 ```
@@ -486,7 +496,7 @@ interface registerTypeDefaultComponents {
 #### Example
 
 ```ts
-import { Schema } from '@sue/schema-react'
+import { Schema } from '@w-sue/schema-view-react'
 
 Schema.registerTypeDefaultComponents({
   string: 'Input',
@@ -518,7 +528,7 @@ interface registerPolyfills {
 #### Example
 
 ```ts
-import { Schema } from '@sue/schema-react'
+import { Schema } from '@w-sue/schema-view-react'
 
 Schema.registerPolyfills('1.0', (schema) => {
   schema['x-decorator'] = 'FormItem'
@@ -551,7 +561,7 @@ interface enablePolyfills {
 #### Example
 
 ```ts
-import { Schema } from '@sue/schema-react'
+import { Schema } from '@w-sue/schema-view-react'
 
 Schema.enablePolyfills(['1.0'])
 ```
@@ -637,7 +647,7 @@ FormPathPattern path syntax documentation is here
 #### Signature
 
 ```ts
-import { IGeneralFieldState } from '@sue/schema-core'
+import { IGeneralFieldState } from '@w-sue/schema-core'
 
 type SchemaReactionEffect =
   | 'onFieldInit'

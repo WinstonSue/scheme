@@ -1,7 +1,7 @@
 import React from 'react'
 import { TreeNode } from '@designable/core'
 import { MonacoInput } from '@designable/react-settings-form'
-import { isEmpty, isPlainObj } from '@sue/schema-core-shared'
+import { isEmpty, isPlainObj } from '@w-sue/schema-core-shared'
 
 export interface IMarkupSchemaWidgetProps {
   tree: TreeNode
@@ -62,8 +62,8 @@ const transformToMarkupSchemaCode = (tree: TreeNode) => {
     return child.componentName === 'Form' || child.componentName === 'Root'
   })
   return `import React, { useMemo } from 'react'
-import { createForm } from '@sue/schema-core'
-import { createSchemaField } from '@sue/schema-view-react'
+import { createForm } from '@w-sue/schema-core'
+import { createSchemaField } from '@w-sue/schema-view-react'
 import {
   Form,
   FormItem,
@@ -71,6 +71,12 @@ import {
   Checkbox,
   Cascader,
   Editable,
+  AutoComplete,
+  Mentions,
+  Segmented,
+  ColorPicker,
+  Slider,
+  Rate,
   Input,
   NumberPicker,
   Switch,
@@ -91,8 +97,8 @@ import {
   FormCollapse,
   ArrayTable,
   ArrayCards,
-} from '@sue/schema-extend-react'
-import { Card, Slider, Rate } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { Card } from '@w-sue/design-web-react'
 
 const Text: React.FC<{
   value?: string
@@ -117,6 +123,12 @@ const SchemaField = createSchemaField({
     Checkbox,
     Cascader,
     Editable,
+    AutoComplete,
+    Mentions,
+    Segmented,
+    ColorPicker,
+    Slider,
+    Rate,
     Input,
     Text,
     NumberPicker,
@@ -132,8 +144,6 @@ const SchemaField = createSchemaField({
     TreeSelect,
     Upload,
     Card,
-    Slider,
-    Rate,
   },
 })
 

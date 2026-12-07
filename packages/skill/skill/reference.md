@@ -1,4 +1,4 @@
-# @sue/schema-* ISchema 完整字段参考
+# @w-sue/schema-* ISchema 完整字段参考
 
 ## JSON Schema 原生字段 → Field 状态映射
 

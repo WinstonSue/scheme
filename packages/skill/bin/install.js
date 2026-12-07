@@ -47,9 +47,9 @@ function copyDir(src, dest) {
 
 function printHelp() {
   console.log(`
-Usage: npx @sue/schema-skill [options]
+Usage: npx @w-sue/schema-skill [options]
 
-Install the @sue/schema-* JSON Schema writing skill for AI agents.
+Install the @w-sue/schema-* JSON Schema writing skill for AI agents.
 
 Options:
   (none)            Install to .cursor/skills/${SKILL_DIR_NAME}/  in current directory (default)
@@ -58,9 +58,9 @@ Options:
   --help, -h        Show this help message
 
 Examples:
-  npx @sue/schema-skill
-  npx @sue/schema-skill --global
-  npx @sue/schema-skill --target ~/.other-ai-tool/skills/
+  npx @w-sue/schema-skill
+  npx @w-sue/schema-skill --global
+  npx @w-sue/schema-skill --target ~/.other-ai-tool/skills/
 `)
 }
 
@@ -74,7 +74,7 @@ function main() {
 
   const target = resolveTarget(args)
 
-  console.log(`Installing @sue/schema-* skill to:\n  ${target}\n`)
+  console.log(`Installing @w-sue/schema-* skill to:\n  ${target}\n`)
 
   try {
     copyDir(SOURCE_DIR, target)
@@ -88,7 +88,7 @@ function main() {
     }
     console.log(`  2. The skill is now available at: ${target}`)
     console.log(
-      '  3. Ask your AI agent to write @sue/schema JSON Schema and it will follow the correct protocol.\n'
+      '  3. Ask your AI agent to write @w-sue/schema-core JSON Schema and it will follow the correct protocol.\n'
     )
   } catch (err) {
     console.error('✗ Installation failed:', err.message)

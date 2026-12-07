@@ -1,16 +1,16 @@
 import React from 'react'
-import { ArrayField } from '@sue/schema-core'
+import { ArrayField } from '@w-sue/schema-core'
 import {
   observer,
   useField,
   SchemaContext,
   Schema,
   ISchema,
-} from '@sue/schema-view-react'
+} from '@w-sue/schema-view-react'
 import { GlobalRegistry } from '@designable/core'
-import { ArrayItems } from '@sue/schema-extend-react'
+import { ArrayItems } from '@w-sue/schema-extend-react'
 import { FoldItem } from '@designable/react-settings-form'
-import { Select } from '@sue/design-web-react'
+import { Select } from '@w-sue/design-web-react'
 
 export interface IValidatorSetterProps {
   value?: any

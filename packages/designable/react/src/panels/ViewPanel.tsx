@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { TreeNode, ITreeNode, WorkbenchTypes } from '@designable/core'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { useTree, useWorkbench } from '../hooks'
 import { Viewport } from '../containers'
 import { requestIdle } from '@designable/shared'

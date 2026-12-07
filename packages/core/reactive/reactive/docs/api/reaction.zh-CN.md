@@ -25,7 +25,7 @@ interface reaction<T> {
 ## 用例
 
 ```ts
-import { observable, reaction, batch } from '@sue/schema-reactive'
+import { observable, reaction, batch } from '@w-sue/schema-core-reactive'
 
 const obs = observable({
   aa: 1,

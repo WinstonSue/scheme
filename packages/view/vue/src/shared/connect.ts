@@ -1,6 +1,6 @@
 import { markRaw, defineComponent } from 'vue'
-import { isFn, isStr, FormPath, each, isValid } from '@sue/schema-core-shared'
-import { isVoidField, GeneralField } from '@sue/schema-core'
+import { isFn, isStr, FormPath, each, isValid } from '@w-sue/schema-core-shared'
+import { isVoidField, GeneralField } from '@w-sue/schema-core'
 import { observer } from '../reactive-vue'
 
 import { useField } from '../hooks/useField'
@@ -40,6 +40,7 @@ export function mapProps<T extends VueComponent = VueComponent>(
   return (target: T): VueComponent => {
     return observer(
       defineComponent({
+        inheritAttrs: false,
         name: target?.name ? `Connected${target.name}` : `ConnectedComponent`,
         setup(props, { attrs, slots, listeners }: any) {
           const fieldRef = useField()
@@ -69,6 +70,7 @@ export function mapReadPretty<T extends VueComponent, C extends VueComponent>(
   return (target: T): VueComponent => {
     return observer(
       defineComponent({
+        inheritAttrs: false,
         name: target?.name ? `Read${target.name}` : `ReadComponent`,
         setup(props, { attrs, slots, listeners }: Record<string, any>) {
           const fieldRef = useField()
@@ -102,6 +104,7 @@ export function connect<T extends VueComponent>(
     return mapper(target)
   }, target)
   const functionalComponent = defineComponent({
+    inheritAttrs: false,
     name: target?.name,
     setup(props, { attrs, slots }) {
       return () => {

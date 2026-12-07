@@ -1,5 +1,5 @@
 import { Operation } from '@designable/core'
-import { onFieldInputValueChange } from '@sue/schema-core'
+import { onFieldInputValueChange } from '@w-sue/schema-core'
 
 let timeRequest = null
 

@@ -1,16 +1,16 @@
 ---
 name: sue-schema-writer
 description: >-
-  为 @sue/schema-* 框架编写符合协议的 JSON Schema 配置。当用户需要编写 @sue/schema 表单
+  为 @w-sue/schema-* 框架编写符合协议的 JSON Schema 配置。当用户需要编写 @w-sue/schema-core 表单
   Schema、配置 x-component、x-decorator、x-reactions 联动、x-validator 校验规则，
   或将业务需求转换为可序列化的表单协议 JSON 时使用。
 ---
 
-# @sue/schema-* JSON Schema 编写指南
+# @w-sue/schema-* JSON Schema 编写指南
 
 ## 协议概览
 
-`@sue/schema-*` 在标准 JSON Schema 基础上以 `x-*` 前缀扩展 UI 和交互描述，形成一套
+`@w-sue/schema-*` 在标准 JSON Schema 基础上以 `x-*` 前缀扩展 UI 和交互描述，形成一套
 可序列化、可跨框架（React / Vue）使用的表单协议。
 
 根结构通常为：
@@ -204,3 +204,7 @@ description: >-
 
 - 完整字段映射表（JSON Schema 字段 → Field 状态）：见 [reference.md](reference.md)
 - 常见场景完整示例（布局、联动、校验、数组）：见 [examples.md](examples.md)
+
+## Sue Design 0.3 接入
+
+涉及新控件、颜色序列化、OTP 或主题时，阅读 [Sue Design 0.3 表单能力](sue-design-02.md)。组件必须先注册；选择与宿主一致的 React/Vue 适配包。

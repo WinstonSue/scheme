@@ -2,7 +2,7 @@ import React from 'react'
 import { TreeNode } from '@designable/core'
 import { usePrefix } from '../../hooks'
 import { IconWidget } from '../IconWidget'
-import { Button } from '@sue/design-web-react'
+import { Button } from '@w-sue/design-web-react'
 export interface ICopyProps {
   node: TreeNode
   style?: React.CSSProperties

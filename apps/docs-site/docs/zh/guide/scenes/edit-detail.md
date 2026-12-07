@@ -6,8 +6,8 @@
 
 ```tsx
 import React, { useState, useEffect } from 'react'
-import { createForm } from '@sue/schema-core'
-import { createSchemaField } from '@sue/schema-react'
+import { createForm } from '@w-sue/schema-core'
+import { createSchemaField } from '@w-sue/schema-view-react'
 import {
   Form,
   FormItem,
@@ -22,9 +22,9 @@ import {
   ArrayItems,
   Editable,
   FormButtonGroup,
-} from '@sue/schema-extend-react'
-import { action } from '@sue/schema-reactive'
-import { Card, Button, Spin } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { action } from '@w-sue/schema-core-reactive'
+import { Card, Button, Spin } from '@w-sue/design-web-react'
 import { UploadOutlined } from '../icons'
 
 const form = createForm({
@@ -324,8 +324,8 @@ export default () => {
 
 ```tsx
 import React, { useState, useEffect } from 'react'
-import { createForm } from '@sue/schema-core'
-import { createSchemaField } from '@sue/schema-react'
+import { createForm } from '@w-sue/schema-core'
+import { createSchemaField } from '@w-sue/schema-view-react'
 import {
   Form,
   FormItem,
@@ -340,9 +340,9 @@ import {
   ArrayItems,
   Editable,
   FormButtonGroup,
-} from '@sue/schema-extend-react'
-import { action } from '@sue/schema-reactive'
-import { Card, Button, Spin } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { action } from '@w-sue/schema-core-reactive'
+import { Card, Button, Spin } from '@w-sue/design-web-react'
 import { UploadOutlined } from '../icons'
 
 const form = createForm({
@@ -656,8 +656,8 @@ export default () => {
 
 ```tsx
 import React, { useState, useEffect } from 'react'
-import { createForm } from '@sue/schema-core'
-import { Field, VoidField, ArrayField } from '@sue/schema-react'
+import { createForm } from '@w-sue/schema-core'
+import { Field, VoidField, ArrayField } from '@w-sue/schema-view-react'
 import {
   Form,
   FormItem,
@@ -672,9 +672,9 @@ import {
   ArrayBase,
   Editable,
   FormButtonGroup,
-} from '@sue/schema-extend-react'
-import { action } from '@sue/schema-reactive'
-import { Card, Button, Spin } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { action } from '@w-sue/schema-core-reactive'
+import { Card, Button, Spin } from '@w-sue/design-web-react'
 import { UploadOutlined } from '../icons'
 import './index.less'
 
@@ -967,8 +967,8 @@ export default () => {
 
 ```tsx
 import React, { useState, useEffect } from 'react'
-import { createForm } from '@sue/schema-core'
-import { createSchemaField, useField } from '@sue/schema-react'
+import { createForm } from '@w-sue/schema-core'
+import { createSchemaField, useField } from '@w-sue/schema-view-react'
 import {
   Form,
   FormItem,
@@ -982,9 +982,9 @@ import {
   ArrayItems,
   Editable,
   PreviewText,
-} from '@sue/schema-extend-react'
-import { action } from '@sue/schema-reactive'
-import { Card, Button, Spin } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { action } from '@w-sue/schema-core-reactive'
+import { Card, Button, Spin } from '@w-sue/design-web-react'
 import { UploadOutlined } from '../icons'
 
 const form = createForm({
@@ -1282,8 +1282,8 @@ export default () => {
 
 ```tsx
 import React, { useState, useEffect } from 'react'
-import { createForm } from '@sue/schema-core'
-import { createSchemaField, useField } from '@sue/schema-react'
+import { createForm } from '@w-sue/schema-core'
+import { createSchemaField, useField } from '@w-sue/schema-view-react'
 import {
   Form,
   FormItem,
@@ -1297,9 +1297,9 @@ import {
   ArrayItems,
   Editable,
   PreviewText,
-} from '@sue/schema-extend-react'
-import { action } from '@sue/schema-reactive'
-import { Card, Button, Spin } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { action } from '@w-sue/schema-core-reactive'
+import { Card, Button, Spin } from '@w-sue/design-web-react'
 import { UploadOutlined } from '../icons'
 
 const form = createForm({
@@ -1612,8 +1612,8 @@ export default () => {
 
 ```tsx
 import React, { useState, useEffect } from 'react'
-import { createForm } from '@sue/schema-core'
-import { Field, VoidField, ArrayField, useField } from '@sue/schema-react'
+import { createForm } from '@w-sue/schema-core'
+import { Field, VoidField, ArrayField, useField } from '@w-sue/schema-view-react'
 import {
   Form,
   FormItem,
@@ -1627,9 +1627,9 @@ import {
   Upload,
   PreviewText,
   Editable,
-} from '@sue/schema-extend-react'
-import { action } from '@sue/schema-reactive'
-import { Card, Button, Spin } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { action } from '@w-sue/schema-core-reactive'
+import { Card, Button, Spin } from '@w-sue/design-web-react'
 import { UploadOutlined } from '../icons'
 import './index.less'
 

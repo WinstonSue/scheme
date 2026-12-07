@@ -1,4 +1,4 @@
-import { ISchema } from '@sue/schema-view-react'
+import { ISchema } from '@w-sue/schema-view-react'
 
 export const ArrayTable: ISchema & { Addition?: ISchema; Column?: ISchema } = {
   type: 'object',
@@ -26,7 +26,7 @@ export const ArrayTable: ISchema & { Addition?: ISchema; Column?: ISchema } = {
     },
     size: {
       type: 'string',
-      enum: ['large', 'small', 'middle'],
+      enum: ['large', 'small', 'medium'],
       'x-decorator': 'FormItem',
       'x-component': 'Select',
       'x-component-props': {

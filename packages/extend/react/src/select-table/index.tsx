@@ -5,12 +5,12 @@ import {
   useField,
   Schema,
   RecursionField,
-} from '@sue/schema-view-react'
+} from '@w-sue/schema-view-react'
 import cls from 'classnames'
-import { GeneralField, FieldDisplayTypes } from '@sue/schema-core'
-import { isArr, isBool, isFn } from '@sue/schema-core-shared'
-import { Input, Table } from '@sue/design-web-react'
-import { TableProps } from '@sue/design-web-react'
+import { GeneralField, FieldDisplayTypes } from '@w-sue/schema-core'
+import { isArr, isBool, isFn } from '@w-sue/schema-core-shared'
+import { Input, Table } from '@w-sue/design-web-react'
+import { TableProps } from '@w-sue/design-web-react'
 import { ColumnProps, SearchProps } from '../sue-types'
 import { useFilterOptions } from './useFilterOptions'
 import { useFlatOptions } from './useFlatOptions'
@@ -35,7 +35,7 @@ type IFilterOption = boolean | ((option: any, keyword: string) => boolean)
 type IFilterSort = (optionA: any, optionB: any) => number
 
 export type ISelectTableColumnProps = ColumnProps<any> & {
-  key: React.ReactText
+  key: string | number
 }
 
 export interface ISelectTableProps extends TableProps<any> {

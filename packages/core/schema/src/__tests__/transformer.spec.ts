@@ -1,6 +1,6 @@
 import { Schema } from '../schema'
-import { createForm } from '@sue/schema-core-engine'
-import { isObservable } from '@sue/schema-core-reactive'
+import { createForm } from '@w-sue/schema-core-engine'
+import { isObservable } from '@w-sue/schema-core-reactive'
 import { ISchema, ISchemaTransformerOptions } from '../types'
 
 const attach = <T extends { onMount: () => void }>(target: T): T => {

@@ -18,7 +18,7 @@ interface batch {
 ## Example
 
 ```ts
-import { observable, autorun, batch } from '@sue/schema-reactive'
+import { observable, autorun, batch } from '@w-sue/schema-core-reactive'
 
 const obs = observable({})
 

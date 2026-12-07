@@ -23,15 +23,15 @@ type RecordsScope = React.FC<React.PropsWithChildren<IRecordsScopeProps>>
 ## Usage
 
 Any auto-incrementing list extension component should use RecordsScope internally to pass record scope variables. Components that have implemented this convention include:
-All components of the ArrayX family in @sue/schema-extend-react and @sue/schema-extend-react
+All components of the ArrayX family in @w-sue/schema-extend-react and @w-sue/schema-extend-react
 
 ## Custom component extension use case
 
 ```tsx
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField, RecordsScope } from '@sue/schema-react'
-import { Input } from '@sue/design-web-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField, RecordsScope } from '@w-sue/schema-view-react'
+import { Input } from '@w-sue/design-web-react'
 
 const form = createForm()
 

@@ -1,8 +1,7 @@
-// @ts-nocheck
 import { defineComponent, ref, onMounted, onUnmounted, watchEffect, PropType } from 'vue'
-import { isVoidField, Field } from '@sue/schema-core'
-import { useField } from '@sue/schema-view-vue'
-import { Popover } from '@sue/design-web-vue'
+import { isVoidField, Field } from '@w-sue/schema-core'
+import { useField } from '@w-sue/schema-view-vue'
+import { Popover } from '@w-sue/design-web-vue'
 import {
   EditOutlined,
   CloseOutlined,
@@ -131,11 +130,11 @@ const EditablePopover = defineComponent({
 
       return (
         <Popover
-          title={props.title}
+          title={props.title as any}
           trigger="click"
           open={open.value}
           onOpenChange={(v: boolean) => (open.value = v)}
-          content={slots.default?.()}
+          content={slots.default?.() as any}
         >
           <span
             class={cls(`${prefixCls}-popover`, {

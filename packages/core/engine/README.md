@@ -1,1 +1,1 @@
-# @sue/schema-core
+# @w-sue/schema-core

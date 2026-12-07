@@ -31,8 +31,8 @@ interface observer<T extends React.FC> {
  * defaultShowCode: true
  */
 import React from 'react'
-import { observable } from '@sue/schema-reactive'
-import { observer } from '@sue/schema-view-react'
+import { observable } from '@w-sue/schema-core-reactive'
+import { observer } from '@w-sue/schema-view-react'
 
 const obs = observable({
   value: 'Hello world',
@@ -84,8 +84,8 @@ type Observer = React.FC<React.PropsWithChildren<IObserverProps>>
  * defaultShowCode: true
  */
 import React from 'react'
-import { observable } from '@sue/schema-reactive'
-import { Observer } from '@sue/schema-view-react'
+import { observable } from '@w-sue/schema-core-reactive'
+import { Observer } from '@w-sue/schema-view-react'
 
 const obs = observable({
   value: 'Hello world',

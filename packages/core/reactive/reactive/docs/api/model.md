@@ -19,7 +19,7 @@ interface model<Target extends object> {
 ## Example
 
 ```ts
-import { model, autorun } from '@sue/schema-reactive'
+import { model, autorun } from '@w-sue/schema-core-reactive'
 
 const obs = model({
   aa: 1,

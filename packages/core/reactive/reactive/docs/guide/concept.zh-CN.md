@@ -4,9 +4,9 @@
 
 observable 是响应式编程模型中最重要的一块，它的核心概念就是：
 
-一个 observable 对象，字面意思是可订阅对象，**我们通过创建一个可订阅对象，在每次操作该对象的属性数据的过程中，会自动通知订阅者**，@sue/schema-reactive 创建 observable 对象主要是通过 ES Proxy 来创建的，它可以做到完美劫持数据操作
+一个 observable 对象，字面意思是可订阅对象，**我们通过创建一个可订阅对象，在每次操作该对象的属性数据的过程中，会自动通知订阅者**，@w-sue/schema-core-reactive 创建 observable 对象主要是通过 ES Proxy 来创建的，它可以做到完美劫持数据操作
 
-我们在@sue/schema-reactive 中主要用以下几个 API 来创建 observable 对象：
+我们在@w-sue/schema-core-reactive 中主要用以下几个 API 来创建 observable 对象：
 
 - observable 函数创建深度 observable 对象
   - observable.deep 函数创建深劫持 observable 对象
@@ -25,7 +25,7 @@ reaction 在响应式编程模型中，它就相当于是可订阅对象的订�
 
 可以看到从订阅到派发订阅，其实是一个封闭的循环状态机，每次 tracker 函数执行的时候都会重新收集依赖，依赖变化时又会重新触发 tracker 执行。所以，如果一旦我们不想再订阅 reaction 了，一定要手动 dispose，否则会内存泄漏。
 
-在@sue/schema-reactive 中的我们主要是使用以下几个 API 来创建 reaction:
+在@w-sue/schema-core-reactive 中的我们主要是使用以下几个 API 来创建 reaction:
 
 - autorun 创建一个自动执行的响应器
 - reaction 创建一个可以实现脏检查的响应器
@@ -41,10 +41,10 @@ computed 在响应式编程模型中也是属于一个比较重要的概念，�
 
 ## Batch
 
-前面有讲到@sue/schema-reactive 是基于 Proxy 劫持来实现的响应式编程模型，所以任何一个原子操作都会触发 Reaction 执行，这样明显是浪费了计算资源的，比如我们有一个函数内部是对多个 observable 属性进行操作的：
+前面有讲到@w-sue/schema-core-reactive 是基于 Proxy 劫持来实现的响应式编程模型，所以任何一个原子操作都会触发 Reaction 执行，这样明显是浪费了计算资源的，比如我们有一个函数内部是对多个 observable 属性进行操作的：
 
 ```ts
-import { observable, autorun } from '@sue/schema-reactive'
+import { observable, autorun } from '@w-sue/schema-core-reactive'
 const obs = observable({})
 const handler = () => {
   obs.aa = 123
@@ -61,7 +61,7 @@ handler()
 这样就会执行 3 次打印，autorun 默认执行一次，加上 obs.aa 赋值执行一次，obs.bb 赋值执行一次，如果原子操作更多一些，那执行次数会更多，所以，我们推荐使用 batch 模式，将更新进行合并：
 
 ```ts
-import { observable, autorun, batch } from '@sue/schema-reactive'
+import { observable, autorun, batch } from '@w-sue/schema-core-reactive'
 const obs = observable({})
 const handler = () => {
   obs.aa = 123
@@ -80,7 +80,7 @@ batch(() => {
 当然，我们也可以使用 action 进行高阶包装：
 
 ```ts
-import { observable, autorun, action } from '@sue/schema-reactive'
+import { observable, autorun, action } from '@w-sue/schema-core-reactive'
 const obs = observable({})
 const handler = action.bound(() => {
   obs.aa = 123

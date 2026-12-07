@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { clone, uid } from '@sue/schema-core-shared'
-import { createForm, isVoidField } from '@sue/schema-core'
-import { createSchemaField } from '@sue/schema-view-react'
+import { clone, uid } from '@w-sue/schema-core-shared'
+import { createForm, isVoidField } from '@w-sue/schema-core'
+import { createSchemaField } from '@w-sue/schema-view-react'
 import { GlobalRegistry } from '@designable/core'
 import { requestIdle } from '@designable/shared'
 import { usePrefix, TextWidget } from '@designable/react'
@@ -13,8 +13,8 @@ import {
   Select,
   FormItem,
   FormCollapse,
-} from '@sue/schema-extend-react'
-import { Modal, Card, Button, Tag, Tooltip } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { Modal, Card, Button, Tag, Tooltip } from '@w-sue/design-web-react'
 import { PathSelector } from './PathSelector'
 import { FieldPropertySetter } from './FieldPropertySetter'
 import { FulfillRunHelper } from './helpers'

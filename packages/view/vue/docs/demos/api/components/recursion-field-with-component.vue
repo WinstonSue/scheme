@@ -12,18 +12,18 @@
 
 <script>
 import { defineComponent, h } from 'vue'
-import { Input, Button, Space } from '@sue/design-web-vue'
-import { createForm } from '@sue/schema-core'
+import { Input, Button, Space } from '@w-sue/design-web-vue'
+import { createForm } from '@w-sue/schema-core'
 import {
   FormProvider,
   createSchemaField,
   RecursionField,
   useField,
   useFieldSchema,
-} from '@sue/schema-view-vue'
-import { observer } from '@sue/schema-view-vue'
-import '@sue/design-spec/reset.css'
-import '@sue/design-web-vue/dist/sue.css'
+} from '@w-sue/schema-view-vue'
+import { observer } from '@w-sue/schema-view-vue'
+import '@w-sue/design-spec/reset.css'
+import '@w-sue/design-web-vue/dist/sue.css'
 
 const ArrayItems = observer(
   defineComponent({

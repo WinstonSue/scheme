@@ -1,5 +1,5 @@
 import { Schema } from '../'
-import { isFn } from '@sue/schema-core-shared'
+import { isFn } from '@w-sue/schema-core-shared'
 
 test('has methods', () => {
   const schema = new Schema({
@@ -247,6 +247,16 @@ describe('all static methods', () => {
   expect(Schema.compile({ aa: '{{123}}' })).toEqual({ aa: 123 })
   expect(Schema.shallowCompile('{{123}}')).toEqual(123)
   expect(Schema.getOrderProperties()).toEqual([])
+  expect(
+    Schema.getOrderProperties({
+      properties: {
+        first: { type: 'string', 'x-index': 1 },
+        sameA: { type: 'string', 'x-index': 0 },
+        sameB: { type: 'string', 'x-index': 0 },
+        last: { type: 'string' },
+      },
+    }).map((item) => item.key)
+  ).toEqual(['sameA', 'sameB', 'first', 'last'])
   Schema.registerPatches(null)
 })
 

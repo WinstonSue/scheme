@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react'
 import { createPortal } from 'react-dom'
-import { observable } from '@sue/schema-core-reactive'
-import { Observer } from '@sue/schema-view-react'
+import { observable } from '@w-sue/schema-core-reactive'
+import { Observer } from '@w-sue/schema-view-react'
 import { render as reactRender, unmount as reactUnmount } from './render'
 export interface IPortalProps {
   id?: string | symbol

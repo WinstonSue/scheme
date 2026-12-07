@@ -16,10 +16,10 @@ function getAlias() {
       return buf
     }, {})
 
-  // 自动为所有 @ylib workspace 包添加源码别名（包均未预先构建）
-  const ylibDirs = ['core', 'view', 'extend']
+  // 为 demo 使用的 @w-sue 工作区包添加源码别名。
+  const schemaDirs = ['core', 'view', 'extend']
   const pkgRoot = path.resolve(__dirname, '../../packages')
-  for (const dir of ylibDirs) {
+  for (const dir of schemaDirs) {
     const subDir = path.join(pkgRoot, dir)
     if (!fs.existsSync(subDir)) continue
     for (const sub of fs.readdirSync(subDir)) {
@@ -27,7 +27,7 @@ function getAlias() {
       if (!fs.existsSync(pkgJsonPath)) continue
       const pkgJson = JSON.parse(fs.readFileSync(pkgJsonPath, 'utf-8'))
       const pkgName: string | undefined = pkgJson.name
-      if (!pkgName?.startsWith('@sue/')) continue
+      if (!pkgName?.startsWith('@w-sue/')) continue
       const srcPath = path.join(subDir, sub, 'src')
       if (fs.existsSync(srcPath)) {
         alias[pkgName] = srcPath

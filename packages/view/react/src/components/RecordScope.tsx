@@ -1,5 +1,5 @@
 import React from 'react'
-import { lazyMerge } from '@sue/schema-core-shared'
+import { lazyMerge } from '@w-sue/schema-core-shared'
 import { ExpressionScope } from './ExpressionScope'
 import type { ReactFC } from '../reactive-react'
 import { IRecordScopeProps } from '../types'

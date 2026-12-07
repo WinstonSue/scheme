@@ -2,7 +2,7 @@ import type {
   IGeneralFieldState,
   GeneralField,
   FormPathPattern,
-} from '@sue/schema-core-engine'
+} from '@w-sue/schema-core-engine'
 export type SchemaEnum<Message> = Array<
   | string
   | number

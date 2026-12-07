@@ -1,0 +1,14 @@
+{
+  "name": "schema-vite-react-consumer",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@w-sue/schema-core": "workspace:*",
+    "@w-sue/schema-view-react": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@w-sue/schema-extend-react": "workspace:*",
+    "@w-sue/design-web-react": "0.3.0",
+    "@w-sue/design-spec": "0.3.0"
+  }
+}

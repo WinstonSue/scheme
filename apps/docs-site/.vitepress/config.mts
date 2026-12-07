@@ -8,48 +8,62 @@ const docsSiteRoot = path.resolve(
 )
 
 const coreLibItems = [
-  { text: '@sue/schema-core-reactive', link: '/guide/quick-start' },
-  { text: '@sue/schema-core', link: '/guide/quick-start' },
-  { text: '@sue/schema-view-react', link: '/guide/quick-start' },
-  { text: '@sue/schema-view-vue', link: '/guide/quick-start' },
+  { text: '@w-sue/schema-core', link: '/api/core' },
+  { text: 'Expression compiler', link: '/guide/expressions' },
+  { text: '@w-sue/schema-view-react', link: '/api/view' },
+  { text: '@w-sue/schema-view-vue', link: '/api/view' },
 ]
 
 const coreLibItemsZh = [
-  { text: '@sue/schema-core-reactive', link: '/zh/guide/quick-start' },
-  { text: '@sue/schema-core', link: '/zh/guide/quick-start' },
-  { text: '@sue/schema-view-react', link: '/zh/guide/quick-start' },
-  { text: '@sue/schema-view-vue', link: '/zh/guide/quick-start' },
+  { text: '@w-sue/schema-core', link: '/zh/api/core' },
+  { text: '表达式编译器', link: '/zh/guide/expressions' },
+  { text: '@w-sue/schema-view-react', link: '/zh/api/view' },
+  { text: '@w-sue/schema-view-vue', link: '/zh/api/view' },
 ]
 
 const ecologyItems = [
-  { text: '@sue/schema-extend-react', link: '/guide/quick-start' },
-  { text: '@sue/schema-extend-vue', link: '/guide/quick-start' },
-  { text: '@sue/design-web-react', link: '/guide/quick-start' },
-  { text: '@sue/design-web-vue', link: '/guide/quick-start' },
+  { text: '@w-sue/schema-extend-react', link: '/api/extend' },
+  { text: '@w-sue/schema-extend-vue', link: '/api/extend' },
+  { text: 'npm registries', link: '/guide/private-registry' },
 ]
 
 const ecologyItemsZh = [
-  { text: '@sue/schema-extend-react', link: '/zh/guide/quick-start' },
-  { text: '@sue/schema-extend-vue', link: '/zh/guide/quick-start' },
-  { text: '@sue/design-web-react', link: '/zh/guide/quick-start' },
-  { text: '@sue/design-web-vue', link: '/zh/guide/quick-start' },
+  { text: '@w-sue/schema-extend-react', link: '/zh/api/extend' },
+  { text: '@w-sue/schema-extend-vue', link: '/zh/api/extend' },
+  { text: 'npm 仓库', link: '/zh/guide/private-registry' },
 ]
 
 const toolsItems = [
-  { text: 'Schema Designer', link: '/guide/form-builder' },
+  { text: 'Schema Designer', link: '/api/designable' },
+  { text: 'Form Builder Guide', link: '/guide/form-builder' },
 ]
 
 const toolsItemsZh = [
-  { text: 'Schema 设计器', link: '/zh/guide/form-builder' },
+  { text: 'Schema 设计器', link: '/zh/api/designable' },
+  { text: '表单设计器开发指南', link: '/zh/guide/form-builder' },
 ]
 
 const sidebarGuideEn = [
   { text: 'Introduction', link: '/guide/' },
   { text: 'How to learn Schema', link: '/guide/learn-schema' },
   { text: 'Quick start', link: '/guide/quick-start' },
+  { text: 'npm registries', link: '/guide/private-registry' },
+  { text: 'Expressions', link: '/guide/expressions' },
+  { text: 'Breaking changes', link: '/guide/breaking-changes' },
   { text: 'Migration', link: '/guide/migration' },
   { text: 'V2 Upgrade Guide', link: '/guide/upgrade' },
   { text: 'Form Builder Guide', link: '/guide/form-builder' },
+  {
+    text: 'API',
+    collapsed: false,
+    items: [
+      { text: 'Overview', link: '/api/' },
+      { text: 'Core', link: '/api/core' },
+      { text: 'View', link: '/api/view' },
+      { text: 'Extend', link: '/api/extend' },
+      { text: 'Designable', link: '/api/designable' },
+    ],
+  },
   {
     text: 'Scenes',
     collapsed: false,
@@ -88,9 +102,23 @@ const sidebarGuideZh = [
   { text: '介绍', link: '/zh/guide/' },
   { text: '如何学习 Schema', link: '/zh/guide/learn-schema' },
   { text: '快速开始', link: '/zh/guide/quick-start' },
+  { text: 'npm 仓库', link: '/zh/guide/private-registry' },
+  { text: '表达式', link: '/zh/guide/expressions' },
+  { text: '破坏性变更', link: '/zh/guide/breaking-changes' },
   { text: '迁移说明', link: '/zh/guide/migration' },
   { text: 'V2升级指南', link: '/zh/guide/upgrade' },
   { text: '表单设计器开发指南', link: '/zh/guide/form-builder' },
+  {
+    text: 'API',
+    collapsed: false,
+    items: [
+      { text: '概览', link: '/zh/api/' },
+      { text: '核心', link: '/zh/api/core' },
+      { text: '视图', link: '/zh/api/view' },
+      { text: '扩展', link: '/zh/api/extend' },
+      { text: '设计器', link: '/zh/api/designable' },
+    ],
+  },
   {
     text: '场景案例',
     collapsed: false,
@@ -134,9 +162,37 @@ export default defineConfig({
   ignoreDeadLinks: [
     /^https?:\/\/localhost/,
     /^\/\.netlify\//,
-    /\/guide\/quick-start\/components\//,
   ],
+  markdown: {
+    config(md) {
+      const defaultCodeInline = md.renderer.rules.code_inline
+      if (defaultCodeInline) {
+        md.renderer.rules.code_inline = (...args) => {
+          const html = defaultCodeInline(...args)
+          return html.replace('<code', '<code v-pre')
+        }
+      }
+    },
+  },
   vite: {
+    plugins: [
+      {
+        name: 'escape-schema-mustaches',
+        enforce: 'pre',
+        transform(code, id) {
+          if (!id.endsWith('.md')) return
+          const escaped = code
+            .split(/(```[\s\S]*?```)/g)
+            .map((chunk) =>
+              chunk.startsWith('```')
+                ? chunk
+                : chunk.replace(/\{\{/g, "{'{{'}").replace(/\}\}/g, "{'}}'}")
+            )
+            .join('')
+          return escaped === code ? undefined : escaped
+        },
+      },
+    ],
     resolve: {
       dedupe: ['vue'],
       alias: [
@@ -179,12 +235,14 @@ export default defineConfig({
         logo: '//img.alicdn.com/imgextra/i2/O1CN01Kq3OHU1fph6LGqjIz_!!6000000004056-55-tps-1141-150.svg',
         nav: [
           { text: 'Guide', link: '/guide/' },
+          { text: 'API', link: '/api/' },
           { text: 'Basic Core Library', items: coreLibItems },
           { text: 'Component Ecology', items: ecologyItems },
           { text: 'Tools', items: toolsItems },
         ],
         sidebar: {
           '/guide/': sidebarGuideEn,
+          '/api/': sidebarGuideEn,
         },
       },
     },
@@ -197,12 +255,14 @@ export default defineConfig({
         logo: '//img.alicdn.com/imgextra/i2/O1CN01Kq3OHU1fph6LGqjIz_!!6000000004056-55-tps-1141-150.svg',
         nav: [
           { text: '指南', link: '/zh/guide/' },
+          { text: 'API', link: '/zh/api/' },
           { text: '基础核心库', items: coreLibItemsZh },
           { text: '组件生态', items: ecologyItemsZh },
           { text: '工具', items: toolsItemsZh },
         ],
         sidebar: {
           '/zh/guide/': sidebarGuideZh,
+          '/zh/api/': sidebarGuideZh,
         },
       },
     },

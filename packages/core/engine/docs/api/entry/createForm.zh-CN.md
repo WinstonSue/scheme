@@ -36,7 +36,7 @@ interface createForm {
 ## 用例
 
 ```ts
-import { createForm } from '@sue/schema-core'
+import { createForm } from '@w-sue/schema-core'
 
 const form = createForm({
   initialValues: {

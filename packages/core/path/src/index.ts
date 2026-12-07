@@ -32,9 +32,17 @@ const isAssignable = (val: any) =>
 const isNumberIndex = (val: any) =>
   isStr(val) ? /^\d+$/.test(val) : isNum(val)
 
+const UNSAFE_PATH_KEYS = new Set(['__proto__', 'prototype', 'constructor'])
+
+export const isUnsafePathKey = (key: any) => {
+  if (typeof key === 'symbol') return false
+  return UNSAFE_PATH_KEYS.has(String(key))
+}
+
 const getIn = (segments: Segments, source: any) => {
   for (let i = 0; i < segments.length; i++) {
     const index = segments[i]
+    if (isUnsafePathKey(index)) return
     const rules = getDestructor(index as string)
     if (!rules) {
       if (!isValid(source)) return
@@ -50,6 +58,7 @@ const getIn = (segments: Segments, source: any) => {
 const setIn = (segments: Segments, source: any, value: any) => {
   for (let i = 0; i < segments.length; i++) {
     const index = segments[i]
+    if (isUnsafePathKey(index)) return
     const rules = getDestructor(index as string)
     if (!rules) {
       if (!isValid(source) || !isAssignable(source)) return
@@ -79,6 +88,7 @@ const setIn = (segments: Segments, source: any, value: any) => {
 const deleteIn = (segments: Segments, source: any) => {
   for (let i = 0; i < segments.length; i++) {
     const index = segments[i]
+    if (isUnsafePathKey(index)) return
     const rules = getDestructor(index as string)
     if (!rules) {
       if (i === segments.length - 1 && isValid(source)) {
@@ -110,6 +120,7 @@ const existIn = (segments: Segments, source: any, start: number | Path) => {
   }
   for (let i = start; i < segments.length; i++) {
     const index = segments[i]
+    if (isUnsafePathKey(index)) return false
     const rules = getDestructor(index as string)
     if (!rules) {
       if (i === segments.length - 1) {

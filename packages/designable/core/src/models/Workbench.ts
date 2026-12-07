@@ -1,6 +1,6 @@
 import { Engine } from './Engine'
 import { Workspace, IWorkspaceProps } from './Workspace'
-import { observable, define, action } from '@sue/schema-core-reactive'
+import { observable, define, action } from '@w-sue/schema-core-reactive'
 import {
   AddWorkspaceEvent,
   RemoveWorkspaceEvent,

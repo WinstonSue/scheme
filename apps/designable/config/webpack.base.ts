@@ -32,7 +32,7 @@ const getAlias = () => {
   const schemaRoot = path.resolve(__dirname, '../../../packages')
   return {
     ...alias,
-    '@sue/schema-extend-react$': path.join(schemaRoot, 'extend/react/src'),
+    '@w-sue/schema-extend-react$': path.join(schemaRoot, 'extend/react/src'),
   }
 }
 export default {
@@ -57,10 +57,9 @@ export default {
     alias: getAlias(),
   },
   externals: {
-    '@sue/schema-reactive': 'Sue.Schema.Reactive',
     react: 'React',
     'react-dom': 'ReactDOM',
-    '@sue/design-web-react': 'SueDesignWebReact',
+    '@w-sue/design-web-react': 'SueDesignWebReact',
   },
   module: {
     rules: [

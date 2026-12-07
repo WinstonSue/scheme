@@ -6,9 +6,9 @@
 
 ```tsx
 import React from 'react'
-import { PreviewText, FormItem, FormLayout } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { PreviewText, FormItem, FormLayout } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -110,15 +110,15 @@ import {
   FormItem,
   FormLayout,
   FormButtonGroup,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
 import {
   FormProvider,
   mapReadPretty,
   connect,
   createSchemaField,
-} from '@sue/schema-view-react'
-import { Button, Input as AntdInput } from '@sue/design-web-react'
+} from '@w-sue/schema-view-react'
+import { Button, Input as AntdInput } from '@w-sue/design-web-react'
 
 const Input = connect(AntdInput, mapReadPretty(PreviewText.Input))
 
@@ -208,39 +208,39 @@ export default () => {
 
 ### PreviewText.Input
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### PreviewText.Select
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### PreviewText.TreeSelect
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### PreviewText.Cascader
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### PreviewText.DatePicker
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### PreviewText.DateRangePicker
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### PreviewText.TimePicker
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### PreviewText.TimeRangePicker
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### PreviewText.NumberPicker
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件
 
 ### PreviewText.Placeholder
 

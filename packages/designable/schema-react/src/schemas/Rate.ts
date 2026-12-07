@@ -1,4 +1,4 @@
-import { ISchema } from '@sue/schema-view-react'
+import { ISchema } from '@w-sue/schema-view-react'
 
 export const Rate: ISchema = {
   type: 'object',

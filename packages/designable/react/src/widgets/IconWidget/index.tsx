@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useRef } from 'react'
 import { isStr, isFn, isObj, isPlainObj } from '@designable/shared'
-import { observer } from '@sue/schema-view-react'
-import { Tooltip, TooltipProps } from '@sue/design-web-react'
+import { observer } from '@w-sue/schema-view-react'
+import { Tooltip, TooltipProps } from '@w-sue/design-web-react'
 import { usePrefix, useRegistry, useTheme } from '../../hooks'
 import cls from 'classnames'
 import './styles.less'
@@ -127,18 +127,24 @@ export const IconWidget: React.FC<IIconWidgetProps> & {
   )
 })
 
+const sanitizeSvg = (content = '') =>
+  String(content)
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
+    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/javascript\s*:/gi, '')
+
 IconWidget.ShadowSVG = (props) => {
   const ref = useRef<HTMLDivElement | undefined>(undefined)
   const width = isNumSize(props.width) ? `${props.width}px` : props.width
   const height = isNumSize(props.height) ? `${props.height}px` : props.height
   useEffect(() => {
-    if (ref.current) {
-      const root = ref.current.attachShadow({
-        mode: 'open',
-      })
-      root.innerHTML = `<svg viewBox="0 0 1024 1024" style="width:${width};height:${height}">${props.content}</svg>`
-    }
-  }, [])
+    const el = ref.current
+    if (!el) return
+    const root = el.shadowRoot ?? el.attachShadow({ mode: 'open' })
+    root.innerHTML = `<svg viewBox="0 0 1024 1024" style="width:${width};height:${height}">${sanitizeSvg(
+      props.content
+    )}</svg>`
+  }, [width, height, props.content])
   return <div ref={ref}></div>
 }
 

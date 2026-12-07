@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "engines": {
-    "npm": ">=3.0.0"
+    "node": ">=20.19.0"
   },
   "scripts": {
     "dev": "vite",
@@ -24,13 +24,13 @@
     "@designable/react-sandbox": "workspace:*",
     "@designable/react-settings-form": "workspace:*",
     "@designable/shared": "workspace:*",
-    "@sue/schema-extend-react": "workspace:*",
-    "@sue/schema-core": "workspace:*",
-    "@sue/schema-core-reactive": "workspace:*",
-    "@sue/schema-core-shared": "workspace:*",
-    "@sue/schema-view-react": "workspace:*",
-    "@sue/design-spec": "0.0.6",
-    "@sue/design-web-react": "0.0.6",
+    "@w-sue/schema-extend-react": "workspace:*",
+    "@w-sue/schema-core": "workspace:*",
+    "@w-sue/schema-core-reactive": "workspace:*",
+    "@w-sue/schema-core-shared": "workspace:*",
+    "@w-sue/schema-view-react": "workspace:*",
+    "@w-sue/design-spec": "0.3.0",
+    "@w-sue/design-web-react": "0.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-jss": "^10.4.0"

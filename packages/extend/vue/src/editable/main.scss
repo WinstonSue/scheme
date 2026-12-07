@@ -1,4 +1,4 @@
-.ant-schema-editable {
+.sue-schema-editable {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -6,10 +6,10 @@
   &-edit-btn,
   &-close-btn {
     cursor: pointer;
-    color: rgba(0, 0, 0, 0.45);
+    color: var(--schema-text-color-secondary, rgba(13,13,13,.65));
 
     &:hover {
-      color: rgba(0, 0, 0, 0.85);
+      color: var(--schema-text-color, rgba(13,13,13,.88));
     }
   }
 
@@ -20,6 +20,6 @@
 
   &-popover {
     cursor: pointer;
-    color: rgba(0, 0, 0, 0.45);
+    color: var(--schema-text-color-secondary, rgba(13,13,13,.65));
   }
 }

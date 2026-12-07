@@ -211,9 +211,9 @@ describe('compare', () => {
   expect(isEqual(regexpA, new RegExp(/test/))).toBeTruthy()
   expect(isEqual(regexpA, regexpB)).toBeFalsy()
   // URL
-  const urlA = new URL('')
+  const urlA = new URL('https://www.example.com')
   const urlB = new URL('https://www.taobao.com')
-  const urlC = new URL('')
+  const urlC = new URL('https://www.example.com')
   expect(isEqual(urlA, urlC)).toBeTruthy()
   expect(isEqual(urlA, urlB)).toBeFalsy()
   // object

@@ -10,13 +10,13 @@ import {
   isNumberLike,
   clone,
   toArr,
-} from '@sue/schema-core-shared'
-import type { FormPathPattern } from '@sue/schema-core-shared'
+} from '@w-sue/schema-core-shared'
+import type { FormPathPattern } from '@w-sue/schema-core-shared'
 import {
   ValidatorTriggerType,
   validate,
   parseValidatorDescriptions,
-} from '@sue/schema-core-validator'
+} from '@w-sue/schema-core-validator'
 import {
   autorun,
   batch,
@@ -26,7 +26,7 @@ import {
   DataChange,
   reaction,
   untracked,
-} from '@sue/schema-core-reactive'
+} from '@w-sue/schema-core-reactive'
 import { Field, ArrayField, Form, ObjectField } from '../models'
 import {
   ISpliceArrayStateProps,
@@ -40,7 +40,10 @@ import {
   LifeCycleTypes,
   FieldMatchPattern,
   FieldFeedbackTypes,
+  IFieldProps,
+  IVoidFieldProps,
 } from '../types'
+import { FormValidateError, isFormValidateError } from './errors'
 import {
   isArrayField,
   isObjectField,
@@ -335,8 +338,7 @@ export const setValidatorRule = (field: Field, name: string, value: any) => {
   if (hasRule) {
     field.validator = validators.map((desc: any) => {
       if (isPlainObj(desc) && hasOwnProperty.call(desc, name)) {
-        desc[name] = value
-        return desc
+        return { ...desc, [name]: value }
       }
       return desc
     })
@@ -840,6 +842,20 @@ export const batchSubmit = async <T>(
       LifeCycleTypes.ON_FORM_SUBMIT_VALIDATE_FAILED,
       LifeCycleTypes.ON_FIELD_SUBMIT_VALIDATE_FAILED
     )
+    if (!isFormValidateError(e)) {
+      target.setSubmitting(false)
+      notify(
+        target,
+        LifeCycleTypes.ON_FORM_SUBMIT_FAILED,
+        LifeCycleTypes.ON_FIELD_SUBMIT_FAILED
+      )
+      notify(
+        target,
+        LifeCycleTypes.ON_FORM_SUBMIT,
+        LifeCycleTypes.ON_FIELD_SUBMIT
+      )
+      throw e
+    }
   }
   notify(
     target,
@@ -849,7 +865,7 @@ export const batchSubmit = async <T>(
   let results: any
   try {
     if (target.invalid) {
-      throw target.errors
+      throw new FormValidateError(target.errors)
     }
     if (isFn(onSubmit)) {
       results = await onSubmit(getValues(target))
@@ -914,7 +930,7 @@ export const batchValidate = async (
       LifeCycleTypes.ON_FORM_VALIDATE_FAILED,
       LifeCycleTypes.ON_FIELD_VALIDATE_FAILED
     )
-    throw target.errors
+    throw new FormValidateError(target.errors)
   }
   notify(
     target,
@@ -1040,6 +1056,7 @@ export const getValidFieldDefaultValue = (value: any, initialValue: any) => {
 }
 
 export const allowAssignDefaultValue = (target: any, source: any) => {
+  if (target === '' || target === 0) return false
   const isValidTarget = !isUndef(target)
   const isValidSource = !isUndef(source)
   if (!isValidTarget) {
@@ -1059,12 +1076,19 @@ export const allowAssignDefaultValue = (target: any, source: any) => {
   return false
 }
 
+export const disposeReactions = (field: GeneralField) => {
+  field.form.removeEffects(field)
+  field.reactionDisposers.forEach((dispose) => dispose())
+  field.reactionDisposers = []
+}
+
 export const createReactions = (field: GeneralField) => {
+  disposeReactions(field)
   const reactions = toArr(field.props.reactions)
   field.form.addEffects(field, () => {
     reactions.forEach((reaction) => {
       if (isFn(reaction)) {
-        field.disposers.push(
+        field.reactionDisposers.push(
           autorun(
             batch.scope.bound(() => {
               if (field.destroyed) return
@@ -1075,6 +1099,43 @@ export const createReactions = (field: GeneralField) => {
       }
     })
   })
+}
+
+export const updateFieldProps = (
+  field: GeneralField,
+  props: Partial<IFieldProps> | Partial<IVoidFieldProps> = {}
+) => {
+  if (!field || !props) return
+  const previousReactions = field.props.reactions
+  field.props = {
+    ...field.props,
+    ...props,
+    name: field.props.name,
+    basePath: field.props.basePath,
+  }
+  if (isValid(props.title)) field.title = props.title
+  if (isValid(props.description)) field.description = props.description
+  if (isValid(props.display)) field.display = props.display
+  if (isValid(props.pattern)) field.pattern = props.pattern
+  if (isValid(props.hidden)) field.hidden = props.hidden
+  if (isValid(props.visible)) field.visible = props.visible
+  if (isValid(props.editable)) field.editable = props.editable
+  if (isValid(props.disabled)) field.disabled = props.disabled
+  if (isValid(props.readOnly)) field.readOnly = props.readOnly
+  if (isValid(props.readPretty)) field.readPretty = props.readPretty
+  if (isValid(props.content)) field.content = props.content
+  if (isValid(props.data)) field.data = props.data
+  if (isValid(props.decorator)) field.decorator = toArr(props.decorator)
+  if (isValid(props.component)) field.component = toArr(props.component)
+  if (!isVoidField(field)) {
+    const dataProps = props as IFieldProps
+    if (isValid(dataProps.dataSource)) field.dataSource = dataProps.dataSource
+    if (isValid(dataProps.validator)) field.validator = dataProps.validator
+    if (isValid(dataProps.required)) field.required = dataProps.required
+  }
+  if (isValid(props.reactions) && props.reactions !== previousReactions) {
+    createReactions(field)
+  }
 }
 
 export const createReaction = <T>(

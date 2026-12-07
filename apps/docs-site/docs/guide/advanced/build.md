@@ -1,10 +1,10 @@
 # Pack on Demand
 
-Sue Design Web ships a global stylesheet. Import it once at the app entry, then tree-shake `@sue/schema-extend-react` / `@sue/schema-extend-vue` with `babel-plugin-import` if you need component-level adapter styles.
+Sue Design Web ships a global stylesheet. Import it once at the app entry, then tree-shake `@w-sue/schema-extend-react` / `@w-sue/schema-extend-vue` with `babel-plugin-import` if you need component-level adapter styles.
 
 ```ts
-import '@sue/design-spec/reset.css'
-import '@sue/design-web-react/dist/sue.css' // or @sue/design-web-vue/dist/sue.css
+import '@w-sue/design-spec/reset.css'
+import '@w-sue/design-web-react/runtime component styles' // or @w-sue/design-web-vue/runtime component styles
 ```
 
 ## Based on Umi Development
@@ -31,11 +31,11 @@ export default {
     [
       'babel-plugin-import',
       {
-        libraryName: '@sue/schema-extend-react',
+        libraryName: '@w-sue/schema-extend-react',
         libraryDirectory: 'esm',
         style: true,
       },
-      '@sue/schema-extend-react',
+      '@w-sue/schema-extend-react',
     ],
   ],
 }
@@ -100,8 +100,8 @@ modify `config-overrides.js`
 -   return config;
 - };
 + module.exports = override(
-+   fixBabelImports('@sue/schema-extend-react', {
-+     libraryName: '@sue/schema-extend-react',
++   fixBabelImports('@w-sue/schema-extend-react', {
++     libraryName: '@w-sue/schema-extend-react',
 +     libraryDirectory: 'esm',
 +     style: true
 +   }),
@@ -130,11 +130,11 @@ Modify `.babelrc` or babel-loader
     [
       "import",
       {
-        "libraryName": "@sue/schema-extend-react",
+        "libraryName": "@w-sue/schema-extend-react",
         "libraryDirectory": "esm",
         "style": true
       },
-      "@sue/schema-extend-react"
+      "@w-sue/schema-extend-react"
     ]
   ]
 }

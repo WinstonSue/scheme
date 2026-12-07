@@ -1,7 +1,7 @@
 {
-  "name": "@sue/schema-skill",
+  "name": "@w-sue/schema-skill",
   "version": "0.0.3",
-  "description": "Cursor / AI agent skill for writing @sue/schema-* compatible JSON Schema",
+  "description": "Cursor / AI agent skill for writing @w-sue/schema-* compatible JSON Schema",
   "keywords": [
     "sue",
     "schema",
@@ -12,7 +12,7 @@
   ],
   "license": "UNLICENSED",
   "engines": {
-    "node": ">18"
+    "node": ">=20.19.0"
   },
   "bin": {
     "sue-schema-skill": "./bin/install.js"
@@ -22,7 +22,11 @@
     "skill",
     "README.md"
   ],
+  "scripts": {
+    "pack:check": "npm pack --dry-run"
+  },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

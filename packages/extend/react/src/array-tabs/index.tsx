@@ -1,14 +1,14 @@
 import React, { Fragment, useState } from 'react'
-import { Tabs, Badge } from '@sue/design-web-react'
-import { ArrayField } from '@sue/schema-core'
+import { Tabs, Badge } from '@w-sue/design-web-react'
+import { ArrayField } from '@w-sue/schema-core'
 import {
   useField,
   observer,
   useFieldSchema,
   RecursionField,
   ReactFC,
-} from '@sue/schema-view-react'
-import { TabsProps } from '@sue/design-web-react'
+} from '@w-sue/schema-view-react'
+import { TabsProps } from '@w-sue/design-web-react'
 
 interface IFeedbackBadgeProps {
   index: number

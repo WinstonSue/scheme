@@ -1,6 +1,6 @@
 import { Operation } from './Operation'
 import { TreeNode } from './TreeNode'
-import { observable, define, action } from '@sue/schema-core-reactive'
+import { observable, define, action } from '@w-sue/schema-core-reactive'
 import {
   calcDistanceOfPointToRect,
   calcDistancePointToEdge,

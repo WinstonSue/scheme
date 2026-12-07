@@ -6,9 +6,9 @@
 
 ```tsx
 import React from 'react'
-import { Radio, FormItem, FormButtonGroup, Submit } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { Radio, FormItem, FormButtonGroup, Submit } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -50,9 +50,9 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { Radio, FormItem, FormButtonGroup, Submit } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { Radio, FormItem, FormButtonGroup, Submit } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -99,9 +99,9 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { Radio, FormItem, FormButtonGroup, Submit } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, Field } from '@sue/schema-view-react'
+import { Radio, FormItem, FormButtonGroup, Submit } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, Field } from '@w-sue/schema-view-react'
 
 const form = createForm()
 
@@ -132,4 +132,4 @@ export default () => (
 
 ## API
 
-See the matching `@sue/design-web-react` component API
+See the matching `@w-sue/design-web-react` component API

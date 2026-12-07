@@ -1,7 +1,7 @@
 import React, { useRef, useState, useLayoutEffect } from 'react'
 import { TreeNode } from '@designable/core'
 import { Rect } from '@designable/shared'
-import { reaction } from '@sue/schema-core-reactive'
+import { reaction } from '@w-sue/schema-core-reactive'
 import { usePrefix, useViewport } from '../../hooks'
 import { Selector } from './Selector'
 import { Copy } from './Copy'

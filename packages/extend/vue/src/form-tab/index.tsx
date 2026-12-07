@@ -1,9 +1,8 @@
-// @ts-nocheck
 import { defineComponent, computed, PropType } from 'vue'
-import { Tabs, Badge } from '@sue/design-web-vue'
-import { model, markRaw } from '@sue/schema-core-reactive'
-import { useField, useFieldSchema, RecursionField } from '@sue/schema-view-vue'
-import { Schema, SchemaKey } from '@sue/schema-core-schema'
+import { Tabs, Badge } from '@w-sue/design-web-vue'
+import { model, markRaw } from '@w-sue/schema-core-reactive'
+import { useField, useFieldSchema, RecursionField } from '@w-sue/schema-view-vue'
+import { Schema, SchemaKey } from '@w-sue/schema-core-schema'
 import cls from 'classnames'
 import { usePrefixCls } from '../__builtins__'
 
@@ -46,7 +45,8 @@ export const FormTab = defineComponent({
     const field = useField() as any
     const schema = useFieldSchema()
 
-    const _formTab = props.formTab ?? createFormTab()
+    const fallbackTab = createFormTab()
+    const _formTab = computed(() => props.formTab ?? fallbackTab)
 
     const tabs = computed(() => {
       const list: { name: SchemaKey; props: any; schema: Schema }[] = []
@@ -69,7 +69,7 @@ export const FormTab = defineComponent({
 
     return () => {
       const prefixCls = usePrefixCls('schema-tab', props)
-      const activeKey = props.activeKey ?? _formTab?.activeKey
+      const activeKey = props.activeKey ?? _formTab.value?.activeKey
 
       const items = tabs.value.map(({ props: tabProps, schema: s, name }, index) => {
         const errors = field.value?.form?.queryFeedbacks({
@@ -83,10 +83,10 @@ export const FormTab = defineComponent({
         ) : tabProps.tab
 
         return {
-          key: String(index),
+          key: String(tabProps.key ?? index),
           label: tabLabel,
           forceRender: true,
-          children: <RecursionField schema={s} name={name} />,
+          content: <RecursionField schema={s} name={name} />,
         }
       })
 
@@ -98,7 +98,7 @@ export const FormTab = defineComponent({
           items={items}
           onChange={(key: string) => {
             props.onChange?.(key)
-            _formTab?.setActiveKey?.(key)
+            _formTab.value?.setActiveKey?.(key)
           }}
         />
       )

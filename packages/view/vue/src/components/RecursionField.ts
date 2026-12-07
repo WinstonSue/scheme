@@ -1,7 +1,7 @@
 import { inject, provide, watch, shallowRef, computed, markRaw } from 'vue'
-import { GeneralField } from '@sue/schema-core'
-import { isFn, isValid, lazyMerge } from '@sue/schema-core-shared'
-import { Schema } from '@sue/schema-core-schema'
+import { GeneralField } from '@w-sue/schema-core'
+import { isFn, isValid, lazyMerge } from '@w-sue/schema-core-shared'
+import { Schema } from '@w-sue/schema-core-schema'
 import {
   SchemaSymbol,
   SchemaOptionsSymbol,

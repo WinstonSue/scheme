@@ -1,5 +1,5 @@
 import React from 'react'
-import { ObjectField as ObjectFieldType } from '@sue/schema-core-engine'
+import { ObjectField as ObjectFieldType } from '@w-sue/schema-core-engine'
 import { useForm, useField } from '../hooks'
 import { useAttach } from '../hooks/useAttach'
 import { ReactiveField } from './ReactiveField'

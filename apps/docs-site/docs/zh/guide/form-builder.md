@@ -13,7 +13,7 @@ Designable 的核心理念是将设计器搭建变成模块化组合，一切可
 ## 安装
 
 ```bash
-npm install --save @designable/schema-react @sue/schema-extend-react @sue/design-web-react
+npm install --save @designable/schema-react @w-sue/schema-extend-react @w-sue/design-web-react
 ```
 
 ## 快速上手
@@ -21,7 +21,6 @@ npm install --save @designable/schema-react @sue/schema-extend-react @sue/design
 见本仓库 `apps/designable` 示例。
 
 ```tsx pure
-import '@sue/design-web-react/dist/sue.css'
 import React, { useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
 import {

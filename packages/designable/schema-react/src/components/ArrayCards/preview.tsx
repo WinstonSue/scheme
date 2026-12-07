@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react'
-import { Card, CardProps } from '@sue/design-web-react'
+import { Card, CardProps } from '@w-sue/design-web-react'
 import { TreeNode, createResource } from '@designable/core'
 import {
   useTreeNode,
@@ -8,8 +8,8 @@ import {
   useNodeIdProps,
   DnFC,
 } from '@designable/react'
-import { ArrayBase } from '@sue/schema-extend-react'
-import { observer } from '@sue/schema-view-react'
+import { ArrayBase } from '@w-sue/schema-extend-react'
+import { observer } from '@w-sue/schema-view-react'
 import { LoadTemplate } from '../../common/LoadTemplate'
 import { useDropTemplate } from '../../hooks'
 import {

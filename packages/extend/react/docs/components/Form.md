@@ -14,9 +14,9 @@ import {
   FormGrid,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { Field } from '@sue/schema-view-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { Field } from '@w-sue/schema-view-react'
 
 const form = createForm()
 

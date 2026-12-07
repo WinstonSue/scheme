@@ -1,6 +1,6 @@
 import React from 'react'
-import { Field, useField, observer } from '@sue/schema-view-react'
-import { Radio } from '@sue/schema-extend-react'
+import { Field, useField, observer } from '@w-sue/schema-view-react'
+import { Radio } from '@w-sue/schema-extend-react'
 import { usePrefix, IconWidget } from '@designable/react'
 import { InputItems } from '../InputItems'
 import cls from 'classnames'

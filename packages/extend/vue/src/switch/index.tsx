@@ -1,5 +1,5 @@
-import { connect, mapProps } from '@sue/schema-view-vue'
-import { Switch as AntdSwitch } from '@sue/design-web-vue'
+import { connect, mapProps } from '@w-sue/schema-view-vue'
+import { Switch as AntdSwitch } from '@w-sue/design-web-vue'
 
 export const Switch = connect(
   AntdSwitch,

@@ -1,4 +1,4 @@
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import React from 'react'
 import { useScreen, usePrefix, useTheme } from '../../hooks'
 

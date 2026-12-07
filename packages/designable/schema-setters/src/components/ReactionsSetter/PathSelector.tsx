@@ -1,7 +1,7 @@
 import React from 'react'
 import { TreeNode } from '@designable/core'
 import { useSelectedNode } from '@designable/react'
-import { TreeSelectProps, TreeSelect } from '@sue/design-web-react'
+import { TreeSelectProps, TreeSelect } from '@w-sue/design-web-react'
 
 export interface IPathSelectorProps
   extends Omit<TreeSelectProps<any>, 'onChange'> {

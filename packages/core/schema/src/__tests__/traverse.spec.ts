@@ -1,5 +1,5 @@
 import { traverse, traverseSchema } from '../shared'
-import { FormPath } from '@sue/schema-core-shared'
+import { FormPath } from '@w-sue/schema-core-shared'
 
 test('traverseSchema', () => {
   const visited = []

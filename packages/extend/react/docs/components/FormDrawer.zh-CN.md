@@ -14,9 +14,9 @@ import {
   Submit,
   Reset,
   FormButtonGroup,
-} from '@sue/schema-extend-react'
-import { createSchemaField } from '@sue/schema-view-react'
-import { Button } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { createSchemaField } from '@w-sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -110,9 +110,9 @@ import {
   Submit,
   Reset,
   FormButtonGroup,
-} from '@sue/schema-extend-react'
-import { createSchemaField } from '@sue/schema-view-react'
-import { Button } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { createSchemaField } from '@w-sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -206,9 +206,9 @@ import {
   Submit,
   Reset,
   FormButtonGroup,
-} from '@sue/schema-extend-react'
-import { Field } from '@sue/schema-view-react'
-import { Button } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { Field } from '@w-sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
 
 export default () => {
   return (
@@ -281,7 +281,7 @@ export default () => {
 ### FormDrawer
 
 ```ts pure
-import { IFormProps, Form } from '@sue/schema-core'
+import { IFormProps, Form } from '@w-sue/schema-core'
 
 type FormDrawerRenderer =
   | React.ReactElement
@@ -313,7 +313,7 @@ interface FormDrawer {
 }
 ```
 
-`DrawerProps` 使用 `@sue/design-web-react` Drawer 组件 API。
+`DrawerProps` 使用 `@w-sue/design-web-react` Drawer 组件 API。
 
 ### FormDrawer.Extra
 

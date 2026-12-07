@@ -19,7 +19,7 @@ interface raw<T extends object> {
 ## Example
 
 ```ts
-import { raw, observable } from '@sue/schema-reactive'
+import { raw, observable } from '@w-sue/schema-core-reactive'
 
 const obs = observable({})
 

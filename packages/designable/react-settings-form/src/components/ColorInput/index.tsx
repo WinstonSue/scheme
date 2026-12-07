@@ -1,6 +1,5 @@
-// @ts-nocheck
 import React, { useRef } from 'react'
-import { Input, Popover } from '@sue/design-web-react'
+import { Input, Popover } from '@w-sue/design-web-react'
 import { usePrefix } from '@designable/react'
 import { SketchPicker } from 'react-color'
 import './styles.less'
@@ -26,7 +25,7 @@ export const ColorInput: React.FC<IColorInputProps> = (props) => {
           <Popover
             autoAdjustOverflow
             trigger="click"
-            overlayInnerStyle={{ padding: 0 }}
+            styles={{ content: { padding: 0 } }}
             getPopupContainer={() => container.current as HTMLDivElement}
             content={
               <SketchPicker

@@ -1,6 +1,6 @@
 import React from 'react'
 import { useTransformHelper, useCursor, usePrefix } from '../../hooks'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { CursorStatus } from '@designable/core'
 import type { IRect } from '@designable/shared'
 

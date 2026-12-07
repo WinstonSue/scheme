@@ -1,4 +1,4 @@
-import { isFn, isValid } from '@sue/schema-core-shared'
+import { isFn, isValid } from '@w-sue/schema-core-shared'
 import { LifeCycle, Form } from '../models'
 import { AnyFunction } from '../types'
 import { isForm } from './checkers'

@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>UMD consumer fixture</title>
+  </head>
+  <body>
+    <script src="../../../packages/core/shared/dist/schema.shared.umd.production.js"></script>
+    <script src="../../../packages/view/grid/dist/schema.grid.umd.production.js"></script>
+    <script>
+      if (!window.FormilyGrid && !window.SchemaGrid && !window['@w-sue/schema-view-grid']) {
+        console.warn('Load the UMD build after `pnpm build:packages`.')
+      }
+    </script>
+  </body>
+</html>

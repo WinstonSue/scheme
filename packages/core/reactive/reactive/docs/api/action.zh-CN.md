@@ -17,7 +17,7 @@ interface action {
 ## 用例
 
 ```ts
-import { observable, action } from '@sue/schema-reactive'
+import { observable, action } from '@w-sue/schema-core-reactive'
 
 const obs = observable({})
 

@@ -1,4 +1,4 @@
-import { each } from '@sue/schema-core-shared'
+import { each } from '@w-sue/schema-core-shared'
 
 type VNodeData = Record<string, any>
 

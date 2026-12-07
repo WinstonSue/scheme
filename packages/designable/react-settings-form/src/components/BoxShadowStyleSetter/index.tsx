@@ -1,6 +1,6 @@
 import React from 'react'
 import { usePrefix } from '@designable/react'
-import { useField, observer } from '@sue/schema-view-react'
+import { useField, observer } from '@w-sue/schema-view-react'
 import { FoldItem } from '../FoldItem'
 import { ColorInput } from '../ColorInput'
 import { SizeInput } from '../SizeInput'

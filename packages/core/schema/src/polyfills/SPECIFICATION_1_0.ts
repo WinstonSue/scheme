@@ -1,5 +1,5 @@
 import { registerPolyfills } from '../patches'
-import { toArr, isArr, isStr, lowerCase, isValid } from '@sue/schema-core-shared'
+import { toArr, isArr, isStr, lowerCase, isValid } from '@w-sue/schema-core-shared'
 import { ISchema } from '../types'
 
 const VOID_COMPONENTS = [

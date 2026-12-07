@@ -3,7 +3,7 @@ const connections = {}
 
 // 处理扩展程序的连接请求
 chrome.runtime.onConnect.addListener(function (port) {
-  if (port.name === '@sue/schema-devtools-panel-script') {
+  if (port.name === '@w-sue/schema-devtools-panel-script') {
     const extensionListener = function (message) {
       // 原始的连接事件不包含开发者工具网页的标签页标识符，
       // 所以我们需要显式发送它。

@@ -4,7 +4,7 @@ import {
   useSortable,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
-import { ReactFC } from '@sue/schema-view-react'
+import { ReactFC } from '@w-sue/schema-view-react'
 import React, { createContext, useContext, useMemo } from 'react'
 
 export interface ISortableContainerProps {

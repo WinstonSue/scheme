@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
-import { createForm } from '@sue/schema-core'
-import { createSchemaField } from '@sue/schema-view-react'
+import { createForm } from '@w-sue/schema-core'
+import { createSchemaField } from '@w-sue/schema-view-react'
 import {
   Form,
   FormItem,
@@ -8,6 +8,12 @@ import {
   Checkbox,
   Cascader,
   Editable,
+  AutoComplete,
+  Mentions,
+  Segmented,
+  ColorPicker,
+  Slider,
+  Rate,
   Input,
   NumberPicker,
   Switch,
@@ -28,8 +34,8 @@ import {
   FormCollapse,
   ArrayTable,
   ArrayCards,
-} from '@sue/schema-extend-react'
-import { Card, Slider, Rate } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { Card } from '@w-sue/design-web-react'
 import { TreeNode } from '@designable/core'
 import { transformToSchema } from '@designable/schema-transformer'
 
@@ -56,6 +62,12 @@ const SchemaField = createSchemaField({
     Checkbox,
     Cascader,
     Editable,
+    AutoComplete,
+    Mentions,
+    Segmented,
+    ColorPicker,
+    Slider,
+    Rate,
     Input,
     Text,
     NumberPicker,
@@ -71,8 +83,6 @@ const SchemaField = createSchemaField({
     TreeSelect,
     Upload,
     Card,
-    Slider,
-    Rate,
   },
 })
 
@@ -89,4 +99,3 @@ export const PreviewWidget: React.FC<IPreviewWidgetProps> = (props) => {
     </Form>
   )
 }
-

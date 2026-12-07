@@ -1,4 +1,4 @@
-import { createForm, Form } from '@sue/schema-core'
+import { createForm, Form } from '@w-sue/schema-core'
 import { markRaw } from 'vue'
 
 const createRawForm = (...args: Parameters<typeof createForm>): Form => {

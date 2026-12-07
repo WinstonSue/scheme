@@ -6,9 +6,9 @@
 
 ```tsx
 import React from 'react'
-import { Input, FormItem, FormButtonGroup, Submit } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { Input, FormItem, FormButtonGroup, Submit } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -49,9 +49,9 @@ export default () => (
 
 ```tsx
 import React from 'react'
-import { Input, FormItem, FormButtonGroup, Submit } from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
+import { Input, FormItem, FormButtonGroup, Submit } from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
 
 const SchemaField = createSchemaField({
   components: {
@@ -102,7 +102,7 @@ export default () => (
 
 ## API
 
-Button-related API properties come from `@sue/design-web-react` Button; the rest are unique to Submit.
+Button-related API properties come from `@w-sue/design-web-react` Button; the rest are unique to Submit.
 
 | Property name   | Type                                                                                             | Description                                               | Default value |
 | --------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------- | ------------- |

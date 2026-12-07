@@ -5,9 +5,9 @@ import React, {
   createContext,
   useContext,
 } from 'react'
-import { createForm, IFormProps, Form } from '@sue/schema-core'
-import { toJS } from '@sue/schema-core-reactive'
-import { FormProvider, observer, ReactFC } from '@sue/schema-view-react'
+import { createForm, IFormProps, Form } from '@w-sue/schema-core'
+import { toJS } from '@w-sue/schema-core-reactive'
+import { FormProvider, observer, ReactFC } from '@w-sue/schema-view-react'
 import {
   isNum,
   isStr,
@@ -15,8 +15,8 @@ import {
   isFn,
   applyMiddleware,
   IMiddleware,
-} from '@sue/schema-core-shared'
-import { Modal, ModalProps } from '@sue/design-web-react'
+} from '@w-sue/schema-core-shared'
+import { Modal, ModalProps } from '@w-sue/design-web-react'
 import { loading, createPortalProvider, createPortalRoot } from '../__builtins__'
 
 type FormDialogRenderer =

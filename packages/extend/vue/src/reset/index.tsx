@@ -1,7 +1,7 @@
 import { defineComponent, PropType } from 'vue'
-import { Button } from '@sue/design-web-vue'
-import { IFieldResetOptions, IFormFeedback, isForm } from '@sue/schema-core'
-import { useParentForm } from '@sue/schema-view-vue'
+import { Button } from '@w-sue/design-web-vue'
+import { IFieldResetOptions, IFormFeedback, isForm } from '@w-sue/schema-core'
+import { useParentForm } from '@w-sue/schema-view-vue'
 
 export interface IResetProps extends IFieldResetOptions {
   onClick?: (e: MouseEvent) => any

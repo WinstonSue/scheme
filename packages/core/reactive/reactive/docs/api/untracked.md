@@ -15,7 +15,7 @@ interface untracked<T extends () => any> {
 ## Example
 
 ```ts
-import { observable, autorun, untracked } from '@sue/schema-reactive'
+import { observable, autorun, untracked } from '@w-sue/schema-core-reactive'
 
 const obs = observable({
   aa: 11,

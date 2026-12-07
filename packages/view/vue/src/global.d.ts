@@ -1,5 +1,5 @@
-/// <reference types="@sue/schema-core" />
-/// <reference types="@sue/schema-core-schema" />
+/// <reference types="@w-sue/schema-core" />
+/// <reference types="@w-sue/schema-core-schema" />
 import * as Types from './types'
 declare global {
   namespace Sue.Schema.Vue {

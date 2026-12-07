@@ -34,7 +34,7 @@ footer: Proprietary | Copyright © 2019-present<br />Powered by self
 ## Installation
 
 ```bash
-$ npm install --save @sue/schema-core
+$ npm install --save @w-sue/schema-core
 
 ```
 
@@ -42,7 +42,7 @@ $ npm install --save @sue/schema-core
 
 > The following case is to teach you step by step to implement a form from scratch
 >
-> @sue/schema-core brings you the following capabilities:
+> @w-sue/schema-core brings you the following capabilities:
 >
 > 1. Responsive computing capabilities
 > 2. Verification capability, verification internationalization capability
@@ -55,8 +55,8 @@ $ npm install --save @sue/schema-core
  * defaultShowCode: true
  */
 import React, { createContext, useMemo, useContext, useEffect } from 'react'
-import { createForm, setValidateLanguage } from '@sue/schema-core'
-import { observer } from '@sue/schema-view-react'
+import { createForm, setValidateLanguage } from '@w-sue/schema-core'
+import { observer } from '@w-sue/schema-view-react'
 
 //Create a context to facilitate Field consumption
 const FormContext = createContext()
@@ -152,7 +152,7 @@ const FormConsumer = observer((props) => {
 })
 
 /*
- * The above logic has been implemented in @sue/schema-react or @sue/schema-vue, and there is no need to rewrite it in actual use
+ * The above logic has been implemented in @w-sue/schema-view-react or @w-sue/schema-view-vue, and there is no need to rewrite it in actual use
  */
 
 //Switch the built-in check internationalization copy to English

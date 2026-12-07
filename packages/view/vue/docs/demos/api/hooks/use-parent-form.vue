@@ -12,14 +12,14 @@
 
 <script>
 import { defineComponent, h } from 'vue'
-import { createForm } from '@sue/schema-core'
+import { createForm } from '@w-sue/schema-core'
 import {
   FormProvider,
   ObjectField,
   VoidField,
   useParentForm,
-} from '@sue/schema-view-vue'
-import { observer } from '@sue/schema-view-vue'
+} from '@w-sue/schema-view-vue'
+import { observer } from '@w-sue/schema-view-vue'
 
 const Custom = observer(
   defineComponent({

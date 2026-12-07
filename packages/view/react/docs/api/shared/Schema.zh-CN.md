@@ -2,13 +2,13 @@
 
 ## 描述
 
-@sue/schema-react 协议驱动最核心的部分，Schema 在其中是一个通用 Class，用户可以自行使用，同时在 SchemaField 和 RecursionField 中都有依赖它，它主要有几个核心能力：
+@w-sue/schema-view-react 协议驱动最核心的部分，Schema 在其中是一个通用 Class，用户可以自行使用，同时在 SchemaField 和 RecursionField 中都有依赖它，它主要有几个核心能力：
 
 - 解析 json-schema 的能力
 - 将 json-schema 转换成 Field Model 的能力
 - 编译 json-schema 表达式的能力
 
-从@sue/schema-react 中可以导出 Schema 这个 Class，但是如果你不希望使用@sue/schema-react，你可以单独依赖@sue/schema-json-schema 这个包
+从@w-sue/schema-view-react 中可以导出 Schema 这个 Class，但是如果你不希望使用@w-sue/schema-view-react，你可以单独依赖@w-sue/schema-core-schema 这个包
 
 ## 构造器
 
@@ -332,7 +332,7 @@ interface toJSON {
 #### 签名
 
 ```ts
-import { IFieldFactoryProps } from '@sue/schema-core'
+import { IFieldFactoryProps } from '@w-sue/schema-core'
 
 interface toFieldProps {
   (): IFieldFactoryProps
@@ -417,13 +417,23 @@ interface isSchemaInstance {
 
 #### 描述
 
-注册表达式编译器
+注册表达式编译器。数据表达式**默认安全**：使用 Acorn AST 仅在传入的 scope 上求值。全局对象（`globalThis`、`window`、`document`、`eval`、`Function`）以及危险属性链（`constructor`、`prototype`、`__proto__`、`call`/`apply`/`bind`）会被拒绝。
+
+如果旧 Schema 需要任意 JavaScript，必须显式注册 `unsafeCompiler`，并自行承担 CSP/信任风险：
+
+```ts
+import { Schema, unsafeCompiler } from '@w-sue/schema-core-schema'
+
+Schema.registerCompiler(unsafeCompiler)
+```
+
+传入非函数（例如 `null`）会把编译器重置为安全默认实现。
 
 #### 签名
 
 ```ts
 interface registerCompiler {
-  (compiler: (expression: string, scope: any) => any): void
+  (compiler?: (expression: string, scope: any) => any | null): void
 }
 ```
 
@@ -460,7 +470,7 @@ interface registerVoidComponents {
 #### 用例
 
 ```ts
-import { Schema } from '@sue/schema-react'
+import { Schema } from '@w-sue/schema-view-react'
 
 Schema.registerVoidComponents(['card', 'tab', 'step'])
 ```
@@ -486,7 +496,7 @@ interface registerTypeDefaultComponents {
 #### 用例
 
 ```ts
-import { Schema } from '@sue/schema-react'
+import { Schema } from '@w-sue/schema-view-react'
 
 Schema.registerTypeDefaultComponents({
   string: 'Input',
@@ -518,7 +528,7 @@ interface registerPolyfills {
 #### 用例
 
 ```ts
-import { Schema } from '@sue/schema-react'
+import { Schema } from '@w-sue/schema-view-react'
 
 Schema.registerPolyfills('1.0', (schema) => {
   schema['x-decorator'] = 'FormItem'
@@ -551,7 +561,7 @@ interface enablePolyfills {
 #### 用例
 
 ```ts
-import { Schema } from '@sue/schema-react'
+import { Schema } from '@w-sue/schema-view-react'
 
 Schema.enablePolyfills(['1.0'])
 ```
@@ -637,7 +647,7 @@ FormPathPattern 路径语法文档看这里
 #### 签名
 
 ```ts
-import { IGeneralFieldState } from '@sue/schema-core'
+import { IGeneralFieldState } from '@w-sue/schema-core'
 
 type SchemaReactionEffect =
   | 'onFieldInit'

@@ -7,22 +7,22 @@ import React, {
   useContext,
   useCallback,
 } from 'react'
-import { Table, Pagination, Space, Select, Badge } from '@sue/design-web-react'
-import { PaginationProps } from '@sue/design-web-react'
-import { TableProps } from '@sue/design-web-react'
+import { Table, Pagination, Space, Select, Badge } from '@w-sue/design-web-react'
+import { PaginationProps } from '@w-sue/design-web-react'
+import { TableProps } from '@w-sue/design-web-react'
 import { ColumnProps } from '../sue-types'
-import { SelectProps } from '@sue/design-web-react'
+import { SelectProps } from '@w-sue/design-web-react'
 import cls from 'classnames'
-import { GeneralField, FieldDisplayTypes, ArrayField } from '@sue/schema-core'
+import { GeneralField, FieldDisplayTypes, ArrayField } from '@w-sue/schema-core'
 import {
   useField,
   observer,
   useFieldSchema,
   RecursionField,
   ReactFC,
-} from '@sue/schema-view-react'
-import { isArr, isBool, isFn } from '@sue/schema-core-shared'
-import { Schema } from '@sue/schema-core-schema'
+} from '@w-sue/schema-view-react'
+import { isArr, isBool, isFn } from '@w-sue/schema-core-shared'
+import { Schema } from '@w-sue/schema-core-schema'
 import {
   usePrefixCls,
   SortableContainer,

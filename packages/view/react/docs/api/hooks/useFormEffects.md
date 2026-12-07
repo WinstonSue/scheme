@@ -20,9 +20,9 @@ interface useFormEffects {
 
 ```tsx
 import React from 'react'
-import { createForm, onFieldReact } from '@sue/schema-core'
-import { FormProvider, Field, useFormEffects } from '@sue/schema-react'
-import { Input, Form } from '@sue/design-web-react'
+import { createForm, onFieldReact } from '@w-sue/schema-core'
+import { FormProvider, Field, useFormEffects } from '@w-sue/schema-view-react'
+import { Input, Form } from '@w-sue/design-web-react'
 
 const form = createForm({
   effects() {

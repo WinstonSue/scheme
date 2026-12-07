@@ -3,9 +3,9 @@ import { getParameters } from 'codesandbox/lib/api/define'
 const CodeSandBoxHTML = '<div id="app"></div>'
 const CodeSandBoxJS = `
 import { createApp } from 'vue'
-import SueDesign from '@sue/design-web-vue';
-import '@sue/design-spec/reset.css';
-import '@sue/design-web-vue/dist/sue.css';
+import SueDesign from '@w-sue/design-web-vue';
+import '@w-sue/design-spec/reset.css';
+import '@w-sue/design-web-vue/dist/sue.css';
 import App from './App.vue'
 
 createApp(App).use(SueDesign).mount('#app')`
@@ -59,11 +59,11 @@ export function createCodeSandBox(codeStr) {
             lint: 'vue-cli-service lint',
           },
           dependencies: {
-            '@sue/schema-core': 'latest',
-            '@sue/schema-vue': 'latest',
-            '@sue/schema-extend-vue': 'latest',
-            '@sue/design-web-vue': '0.0.6',
-            '@sue/design-spec': '0.0.6',
+            '@w-sue/schema-core': 'latest',
+            '@w-sue/schema-view-vue': 'latest',
+            '@w-sue/schema-extend-vue': 'latest',
+            '@w-sue/design-web-vue': '0.0.6',
+            '@w-sue/design-spec': '0.0.6',
             'core-js': '^3.6.5',
             vue: '^3.5.0',
           },

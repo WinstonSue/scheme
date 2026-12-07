@@ -4,10 +4,10 @@
 
 ### Install the Core Library
 
-To use Schema, you must use @sue/schema-core, which is responsible for managing the status of the form, form verification, linkage, and so on.
+To use Schema, you must use @w-sue/schema-core, which is responsible for managing the status of the form, form verification, linkage, and so on.
 
 ```bash
-$ npm install --save @sue/schema-core
+$ npm install --save @w-sue/schema-core
 ```
 
 ### Install UI Bridge Library
@@ -17,32 +17,34 @@ The kernel alone is not enough. We also need a UI library to access kernel data 
 **React users**
 
 ```bash
-$ npm install --save @sue/schema-view-react
+$ npm install --save @w-sue/schema-view-react
 ```
 
 **Vue users**
 
 ```bash
-$ npm install --save @sue/schema-view-vue
+$ npm install --save @w-sue/schema-view-vue
 ```
 
 ### Install component library
 
-Schema adapters wrap [Sue Design Web](https://www.npmjs.com/package/@sue/design-web-react) so forms can use the same `x-component` names while rendering Sue components. The adapters are **not** Ant Design compatible.
+Schema adapters wrap [Sue Design Web](https://www.npmjs.com/package/@w-sue/design-web-react) so forms can use the same `x-component` names while rendering Sue components. The adapters are **not** Ant Design compatible.
 
 **React users**
 
 ```bash
-$ npm install --save @sue/design-web-react @sue/design-spec @sue/schema-extend-react
+$ npm install --save @w-sue/design-web-react @w-sue/design-spec @w-sue/schema-extend-react
 ```
 
 **Vue users**
 
 ```bash
-$ npm install --save @sue/design-web-vue @sue/design-spec @sue/schema-extend-vue
+$ npm install --save @w-sue/design-web-vue @w-sue/design-spec @w-sue/schema-extend-vue
 ```
 
-Peer ranges: Vue `^3.5.0`, React `^19.0.0`, `@sue/design-web-*@^0.0.6`.
+Peer ranges: Vue `^3.5.0`, React `^19.0.0`, `@w-sue/design-web-*@^0.2.0`.
+
+Requires **Node.js >= 20.19** and pnpm 9. Install public `@w-sue` packages from the [official npm registry](/guide/private-registry).
 
 ## Import Dependencies
 
@@ -50,11 +52,10 @@ Use ES Module import syntax to import dependencies
 
 ```ts
 import React from 'react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, Field } from '@sue/schema-view-react'
-import { FormItem, Input } from '@sue/schema-extend-react'
-import '@sue/design-spec/reset.css'
-import '@sue/design-web-react/dist/sue.css'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, Field } from '@w-sue/schema-view-react'
+import { FormItem, Input } from '@w-sue/schema-extend-react'
+import '@w-sue/design-spec/reset.css'
 ```
 
 ## Example
@@ -62,21 +63,20 @@ import '@sue/design-web-react/dist/sue.css'
 ```tsx
 import React from 'react'
 import { createRoot } from 'react-dom/client'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, FormConsumer, Field } from '@sue/schema-view-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, FormConsumer, Field } from '@w-sue/schema-view-react'
 import {
   FormItem,
   FormLayout,
   Input,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import '@sue/design-spec/reset.css'
-import '@sue/design-web-react/dist/sue.css'
+} from '@w-sue/schema-extend-react'
+import '@w-sue/design-spec/reset.css'
 
 const form = createForm()
 
-export default () => {
+const App = () => {
   return (
     <FormProvider form={form}>
       <FormLayout layout="vertical">

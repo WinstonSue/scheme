@@ -6,7 +6,7 @@ import {
   merge as deepmerge,
   isFn,
   isStr,
-} from '@sue/schema-core-shared'
+} from '@w-sue/schema-core-shared'
 import {
   ValidatorFunctionResponse,
   ValidatorFunction,

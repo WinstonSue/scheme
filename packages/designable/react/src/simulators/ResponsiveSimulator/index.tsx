@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import {
   Engine,
   DragStartEvent,

@@ -1,4 +1,4 @@
-import { isFn } from '@sue/schema-core-shared'
+import { isFn } from '@w-sue/schema-core-shared'
 import { DataField, JSXComponent } from '..'
 import {
   Form,

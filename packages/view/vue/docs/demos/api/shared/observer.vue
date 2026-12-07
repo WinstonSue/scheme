@@ -14,12 +14,12 @@
 
 <script>
 import { defineComponent, h } from 'vue'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, Field, useForm } from '@sue/schema-view-vue'
-import { observer } from '@sue/schema-view-vue'
-import { Input, Space } from '@sue/design-web-vue'
-import '@sue/design-spec/reset.css'
-import '@sue/design-web-vue/dist/sue.css'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, Field, useForm } from '@w-sue/schema-view-vue'
+import { observer } from '@w-sue/schema-view-vue'
+import { Input, Space } from '@w-sue/design-web-vue'
+import '@w-sue/design-spec/reset.css'
+import '@w-sue/design-web-vue/dist/sue.css'
 
 const FormPreviewer = observer(
   defineComponent({

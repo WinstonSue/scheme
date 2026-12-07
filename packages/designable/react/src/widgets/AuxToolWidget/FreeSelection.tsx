@@ -1,6 +1,6 @@
 import React from 'react'
 import { useCursor, usePrefix, useViewport, useOperation } from '../../hooks'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { CursorDragType, CursorStatus } from '@designable/core'
 import { calcRectByStartEndPoint } from '@designable/shared'
 import cls from 'classnames'

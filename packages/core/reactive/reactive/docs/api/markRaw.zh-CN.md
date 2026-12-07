@@ -17,7 +17,7 @@ interface markRaw<T> {
 ## 用例
 
 ```ts
-import { observable, autorun, markRaw } from '@sue/schema-reactive'
+import { observable, autorun, markRaw } from '@w-sue/schema-core-reactive'
 
 class A {
   property = ''

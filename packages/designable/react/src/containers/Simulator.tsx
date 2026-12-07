@@ -1,7 +1,7 @@
 import React from 'react'
 import { ScreenType } from '@designable/core'
 import { requestIdle } from '@designable/shared'
-import { observer } from '@sue/schema-view-react'
+import { observer } from '@w-sue/schema-view-react'
 import { useScreen } from '../hooks'
 import {
   MobileSimulator,

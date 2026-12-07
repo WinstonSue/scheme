@@ -23,7 +23,7 @@ interface isForm {
 #### Example
 
 ```ts
-import { createForm, isForm } from '@sue/schema-core'
+import { createForm, isForm } from '@w-sue/schema-core'
 
 const form = createForm()
 
@@ -47,7 +47,7 @@ interface isField {
 #### Example
 
 ```ts
-import { createForm, isField } from '@sue/schema-core'
+import { createForm, isField } from '@w-sue/schema-core'
 
 const form = createForm()
 
@@ -73,7 +73,7 @@ interface isArrayField {
 #### Example
 
 ```ts
-import { createForm, isArrayField } from '@sue/schema-core'
+import { createForm, isArrayField } from '@w-sue/schema-core'
 
 const form = createForm()
 
@@ -99,7 +99,7 @@ interface isObjectField {
 #### Example
 
 ```ts
-import { createForm, isObjectField } from '@sue/schema-core'
+import { createForm, isObjectField } from '@w-sue/schema-core'
 
 const form = createForm()
 
@@ -125,7 +125,7 @@ interface isVoidField {
 #### Example
 
 ```ts
-import { createForm, isVoidField } from '@sue/schema-core'
+import { createForm, isVoidField } from '@w-sue/schema-core'
 
 const form = createForm()
 
@@ -151,7 +151,7 @@ interface isGeneralField {
 #### Example
 
 ```ts
-import { createForm, isGeneralField } from '@sue/schema-core'
+import { createForm, isGeneralField } from '@w-sue/schema-core'
 
 const form = createForm()
 
@@ -184,7 +184,7 @@ interface isDataField {
 #### Example
 
 ```ts
-import { createForm, isDataField } from '@sue/schema-core'
+import { createForm, isDataField } from '@w-sue/schema-core'
 
 const form = createForm()
 
@@ -217,7 +217,7 @@ interface isFormState {
 #### Example
 
 ```ts
-import { createForm, isFormState } from '@sue/schema-core'
+import { createForm, isFormState } from '@w-sue/schema-core'
 
 const form = createForm()
 
@@ -242,7 +242,7 @@ interface isFieldState {
 #### Example
 
 ```ts
-import { createForm, isFieldState } from '@sue/schema-core'
+import { createForm, isFieldState } from '@w-sue/schema-core'
 
 const form = createForm()
 const field = form.createField({
@@ -270,7 +270,7 @@ interface isArrayFieldState {
 #### Example
 
 ```ts
-import { createForm, isArrayFieldState } from '@sue/schema-core'
+import { createForm, isArrayFieldState } from '@w-sue/schema-core'
 
 const form = createForm()
 const field = form.createArrayField({
@@ -298,7 +298,7 @@ interface isObjectFieldState {
 #### Example
 
 ```ts
-import { createForm, isObjectFieldState } from '@sue/schema-core'
+import { createForm, isObjectFieldState } from '@w-sue/schema-core'
 
 const form = createForm()
 const field = form.createObjectField({
@@ -326,7 +326,7 @@ interface isVoidFieldState {
 #### Example
 
 ```ts
-import { createForm, isVoidFieldState } from '@sue/schema-core'
+import { createForm, isVoidFieldState } from '@w-sue/schema-core'
 
 const form = createForm()
 const field = form.createVoidField({
@@ -358,7 +358,7 @@ interface isGeneralFieldState {
 #### Example
 
 ```ts
-import { createForm, isGeneralFieldState } from '@sue/schema-core'
+import { createForm, isGeneralFieldState } from '@w-sue/schema-core'
 
 const form = createForm()
 
@@ -395,7 +395,7 @@ interface isDataFieldState {
 #### Example
 
 ```ts
-import { createForm, isDataFieldState } from '@sue/schema-core'
+import { createForm, isDataFieldState } from '@w-sue/schema-core'
 
 const form = createForm()
 
@@ -432,7 +432,7 @@ interface isQuery {
 #### Example
 
 ```ts
-import { createForm, isQuery } from '@sue/schema-core'
+import { createForm, isQuery } from '@w-sue/schema-core'
 
 const form = createForm()
 console.log(isQuery(form.query('target'))) //true

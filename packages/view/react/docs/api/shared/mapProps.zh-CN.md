@@ -7,7 +7,7 @@
 ## 签名
 
 ```ts
-import { Field, GeneralField } from '@sue/schema-core'
+import { Field, GeneralField } from '@w-sue/schema-core'
 type IStateMapper<Props> =
   | {
       [key in keyof Field]?: keyof Props | boolean
@@ -26,15 +26,15 @@ interface mapProps<T extends React.FC> {
 
 ```tsx
 import React, { useMemo } from 'react'
-import { createForm } from '@sue/schema-core'
+import { createForm } from '@w-sue/schema-core'
 import {
   FormProvider,
   FormConsumer,
   Field,
   connect,
   mapProps,
-} from '@sue/schema-react'
-import { Input, Form, Button } from '@sue/design-web-react'
+} from '@w-sue/schema-view-react'
+import { Input, Form, Button } from '@w-sue/design-web-react'
 
 // FormItem UI组件
 const FormItem = connect(

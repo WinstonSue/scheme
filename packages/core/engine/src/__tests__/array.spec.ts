@@ -145,6 +145,34 @@ test('array field children state exchanges', () => {
   expect(form.query('array.2.value').get('value')).toEqual(55)
 })
 
+test('array field shift syncs child field graph', () => {
+  const form = attach(createForm())
+  const array = attach(
+    form.createArrayField({
+      name: 'array',
+    })
+  )
+  array.push({ value: 11 }, { value: 22 })
+  attach(
+    form.createField({
+      name: 'value',
+      basePath: 'array.0',
+    })
+  )
+  attach(
+    form.createField({
+      name: 'value',
+      basePath: 'array.1',
+    })
+  )
+  expect(form.query('array.0.value').get('value')).toEqual(11)
+  expect(form.query('array.1.value').get('value')).toEqual(22)
+  array.shift()
+  expect(array.value).toEqual([{ value: 22 }])
+  expect(form.query('array.0.value').get('value')).toEqual(22)
+  expect(form.query('array.1.value').get('value')).toBeUndefined()
+})
+
 test('array field move up/down then fields move', () => {
   const form = attach(createForm())
   const array = attach(

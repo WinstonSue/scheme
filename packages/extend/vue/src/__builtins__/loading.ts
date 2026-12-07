@@ -1,4 +1,4 @@
-import { message } from '@sue/design-web-vue'
+import { message } from '@w-sue/design-web-vue'
 
 export const loading = async (
   title: string = 'Loading...',

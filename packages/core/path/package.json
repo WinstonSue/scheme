@@ -1,5 +1,5 @@
 {
-  "name": "@sue/schema-core-path",
+  "name": "@w-sue/schema-core-path",
   "version": "0.0.1",
   "main": "lib",
   "module": "esm",
@@ -7,14 +7,17 @@
   "jsnext:main": "esm",
   "types": "esm/index.d.ts",
   "engines": {
-    "npm": ">=3.0.0"
+    "node": ">=20.19.0"
   },
   "scripts": {
-    "build": "rimraf -rf lib esm dist && npm run build:cjs && npm run build:esm && npm run build:umd",
+    "build": "rimraf -rf lib esm dist && pnpm run build:cjs && pnpm run build:esm && pnpm run build:umd",
     "build:cjs": "tsc --project tsconfig.build.json",
-    "build:esm": "tsc --project tsconfig.build.json --module es2015 --outDir esm",
+    "build:esm": "tsc --project tsconfig.build.json --module es2015 --outDir esm && node ../../../scripts/finalize-esm.cjs",
     "build:umd": "rollup --config",
-    "benchmark": "ts-node ./benchmark"
+    "benchmark": "ts-node ./benchmark",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "pack:check": "npm pack --dry-run"
   },
   "devDependencies": {
     "benny": "^3.6.15",
@@ -22,7 +25,23 @@
     "react-dom": "^19.0.0"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "files": [
+    "README.md",
+    "dist",
+    "esm",
+    "lib"
+  ],
+  "exports": {
+    ".": {
+      "types": "./esm/index.d.ts",
+      "import": "./esm/index.js",
+      "require": "./lib/index.js"
+    },
+    "./package.json": "./package.json",
+    "./dist/*": "./dist/*"
+  }
 }

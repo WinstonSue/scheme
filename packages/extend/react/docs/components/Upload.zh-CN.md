@@ -14,10 +14,10 @@ import {
   FormLayout,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
-import { Button } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
 import { UploadOutlined, InboxOutlined } from '../__builtins__/icons'
 
 const NormalUpload = (props) => {
@@ -124,10 +124,10 @@ import {
   FormLayout,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, createSchemaField } from '@sue/schema-view-react'
-import { Button } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, createSchemaField } from '@w-sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
 import { UploadOutlined, InboxOutlined } from '../__builtins__/icons'
 
 const NormalUpload = (props) => {
@@ -239,10 +239,10 @@ import {
   FormLayout,
   FormButtonGroup,
   Submit,
-} from '@sue/schema-extend-react'
-import { createForm } from '@sue/schema-core'
-import { FormProvider, Field } from '@sue/schema-view-react'
-import { Button } from '@sue/design-web-react'
+} from '@w-sue/schema-extend-react'
+import { createForm } from '@w-sue/schema-core'
+import { FormProvider, Field } from '@w-sue/schema-view-react'
+import { Button } from '@w-sue/design-web-react'
 import { UploadOutlined, InboxOutlined } from '../__builtins__/icons'
 
 const NormalUpload = (props) => {
@@ -330,4 +330,4 @@ export default () => (
 
 ## API
 
-其余 API 参考 `@sue/design-web-react` 对应组件
+其余 API 参考 `@w-sue/design-web-react` 对应组件

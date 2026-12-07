@@ -11,7 +11,7 @@ import {
   IRect,
   isRectInRect,
 } from '@designable/shared'
-import { action, define, observable } from '@sue/schema-core-reactive'
+import { action, define, observable } from '@w-sue/schema-core-reactive'
 import { Workspace } from './Workspace'
 import { Engine } from './Engine'
 import { TreeNode } from './TreeNode'
@@ -249,6 +249,7 @@ export class Viewport {
   }
 
   detachEvents() {
+    cancelIdle(this.attachRequest)
     if (this.isIframe) {
       this.workspace.detachEvents(this.contentWindow)
       this.workspace.detachEvents(this.viewportElement)

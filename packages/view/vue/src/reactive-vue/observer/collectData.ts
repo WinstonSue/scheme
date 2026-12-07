@@ -6,7 +6,7 @@
  * @since 2018-06-08 10:16
  */
 
-import { isObservable } from '@sue/schema-core-reactive'
+import { isObservable } from '@w-sue/schema-core-reactive'
 
 export default function collectData(vm: any, data?: any) {
   const dataDefinition =

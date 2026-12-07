@@ -1,7 +1,7 @@
-# @sue/schema-extend-react
+# @w-sue/schema-extend-react
 
 ### Install
 
 ```bash
-npm install --save @sue/schema-extend-react
+npm install --save @w-sue/schema-extend-react
 ```
