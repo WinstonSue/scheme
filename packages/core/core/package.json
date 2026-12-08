@@ -1,6 +1,11 @@
 {
   "name": "@w-sue/schema-core",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WinstonSue/scheme.git",
+    "directory": "packages/core/core"
+  },
   "main": "lib",
   "module": "esm",
   "jsnext:main": "esm",

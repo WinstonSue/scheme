@@ -1,6 +1,11 @@
 {
   "name": "@w-sue/schema-core-engine",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WinstonSue/scheme.git",
+    "directory": "packages/core/engine"
+  },
   "main": "lib",
   "module": "esm",
   "umd:main": "dist/schema.core.umd.production.js",

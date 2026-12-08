@@ -1,6 +1,11 @@
 {
   "name": "@w-sue/schema-core-reactive",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WinstonSue/scheme.git",
+    "directory": "packages/core/reactive"
+  },
   "main": "lib",
   "module": "esm",
   "umd:main": "dist/schema.reactive.umd.production.js",

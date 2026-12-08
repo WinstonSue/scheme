@@ -1,6 +1,11 @@
 {
   "name": "@w-sue/schema-view-react",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WinstonSue/scheme.git",
+    "directory": "packages/view/react"
+  },
   "main": "lib",
   "module": "esm",
   "umd:main": "dist/schema.react.umd.production.js",

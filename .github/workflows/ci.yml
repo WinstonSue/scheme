@@ -66,6 +66,7 @@ jobs:
     environment: release
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -73,22 +74,14 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
-          node-version: '20.19'
+          node-version: '24'
           package-manager-cache: false
-          registry-url: https://registry.npmjs.org/
       - name: Install
         run: pnpm install --frozen-lockfile
       - name: Build packages
         run: pnpm build:packages
-      - name: Publish Schema to npm
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPMJS_TOKEN }}
-        run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::error::The NPMJS_TOKEN Actions secret is unavailable to this repository."
-            exit 1
-          fi
-          node scripts/publish-ci.cjs npm
+      - name: Publish Schema with npm Trusted Publishing
+        run: node scripts/publish-ci.cjs npm
 
   release_designable:
     if: github.event_name == 'workflow_dispatch' && inputs.registry == 'aliyun'

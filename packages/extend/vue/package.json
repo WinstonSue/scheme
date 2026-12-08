@@ -1,6 +1,11 @@
 {
   "name": "@w-sue/schema-extend-vue",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WinstonSue/scheme.git",
+    "directory": "packages/extend/vue"
+  },
   "main": "lib",
   "module": "esm",
   "umd:main": "dist/schema.vue.adapter.umd.production.js",

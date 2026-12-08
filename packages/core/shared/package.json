@@ -1,6 +1,11 @@
 {
   "name": "@w-sue/schema-core-shared",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WinstonSue/scheme.git",
+    "directory": "packages/core/shared"
+  },
   "main": "lib",
   "module": "esm",
   "umd:main": "dist/schema.shared.umd.production.js",

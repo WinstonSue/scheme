@@ -25,8 +25,6 @@ pnpm add @designable/core
 
 ## CI 发布
 
-在 GitHub 组织的 **Settings → Secrets and variables → Actions** 中创建名为 `NPMJS_TOKEN` 的组织级 Secret，并授权给 Schema 和其他需要发包的仓库。同名的仓库或环境 Secret 优先于组织级 Secret。 [GitHub 组织级 Secret](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets#creating-secrets-for-an-organization)
+在 npm 创建包后，将 GitHub Actions 添加为该包的 [Trusted Publisher](https://docs.npmjs.com/trusted-publishers/)。GitHub 所有者填 `WinstonSue`，仓库填 `scheme`，工作流文件填 `ci.yml`，环境填 `release`。启用 **Allow npm publish**。
 
-使用对目标包有发布权限的 npm granular access token，并启用 **Bypass two-factor authentication**，以便 CI 自动发布。令牌到期后更新这一处 Secret。 [npm 访问令牌](https://docs.npmjs.com/creating-and-viewing-access-tokens/)
-
-手动运行 **CI** 工作流，选择 `npm`。工作流会将 `secrets.NPMJS_TOKEN` 作为 `NODE_AUTH_TOKEN` 传给 npm。选择 `aliyun` 则用 `NPM_TOKEN` 发布 `@designable/*`。
+手动运行 **CI** 工作流，选择 `npm` 通过 OIDC 发布。添加绑定后，两天内完成首次成功的 OIDC 发布。选择 `aliyun` 则用 `NPM_TOKEN` 发布 `@designable/*`。
